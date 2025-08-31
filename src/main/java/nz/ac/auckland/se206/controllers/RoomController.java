@@ -1,32 +1,32 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
-import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.speech.TextToSpeech;
+import nz.ac.auckland.se206.App;
 
 /**
  * Controller class for the room view. Handles user interactions within the room where the user can
  * chat with customers and guess their profession.
  */
 public class RoomController {
+  @FXML private Pane root;
+  @FXML private Rectangle rectManager;
+  @FXML private Rectangle rectControlPanel;
+  @FXML private Rectangle rectRobot;
+  @FXML private TimerController timerController;
+  @FXML private StackPane popup;
 
-  @FXML private Rectangle rectCashier;
-  @FXML private Rectangle rectPerson1;
-  @FXML private Rectangle rectPerson2;
-  @FXML private Rectangle rectPerson3;
-  @FXML private Rectangle rectWaitress;
-  @FXML private Label lblProfession;
-  @FXML private Button btnGuess;
+  @FXML private Pane guessPopup;
 
-  private static boolean isFirstTimeInit = true;
-  private static GameStateContext context = new GameStateContext();
+  private boolean isFirstTimeInit = true;
+  private boolean escapedInstructions = false;
+  private boolean isGuessing = false;
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -35,12 +35,27 @@ public class RoomController {
   @FXML
   public void initialize() {
     if (isFirstTimeInit) {
-      TextToSpeech.speak(
-          "Chat with the three customers, and guess who is the "
-              + context.getProfessionToGuess());
-      isFirstTimeInit = false;
+      App.getGameData()
+          .getDynamicTimeString()
+          .addCallback(
+              ((oldValue, newValue) -> {
+                timerController.setTime(newValue);
+                return true;
+              }),
+              true);
+
+      isFirstTimeInit = true;
+
+      root.setFocusTraversable(true);
+      root.setOnKeyPressed(this::onKeyPressed);
+      guessPopup.setVisible(false);
     }
-    lblProfession.setText(context.getProfessionToGuess());
+  }
+
+  public void configureForcedGuess() {
+    popup.setVisible(false);
+    guessPopup.setVisible(true);
+    isGuessing = true;
   }
 
   /**
@@ -50,7 +65,17 @@ public class RoomController {
    */
   @FXML
   public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
+    if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ESCAPE) {
+      if (!escapedInstructions) {
+        popup.setVisible(false);
+        escapedInstructions = true;
+      }
+
+      if (isGuessing && !App.getGameData().mustGuess()) {
+        guessPopup.setVisible(false);
+        isGuessing = false;
+      }
+    }
   }
 
   /**
@@ -71,18 +96,38 @@ public class RoomController {
    */
   @FXML
   private void handleRectangleClick(MouseEvent event) throws IOException {
+    if (!escapedInstructions || isGuessing) {
+      return;
+    }
     Rectangle clickedRectangle = (Rectangle) event.getSource();
-    context.handleRectangleClick(event, clickedRectangle.getId());
+    // context.handleRectangleClick(event, clickedRectangle.getId());
+    if (clickedRectangle.getId().equals("rectControlPanel")) {
+      App.openEnviroguardFlashback(event);
+    } else if (clickedRectangle.getId().equals("rectRobot")) {
+      App.openAxel7Flashback(event);
+    } else if (clickedRectangle.getId().equals("rectManager")) {
+      App.openManagerFlashback(event);
+    }
   }
 
-  /**
-   * Handles the guess button click event.
-   *
-   * @param event the action event triggered by clicking the guess button
-   * @throws IOException if there is an I/O error
-   */
   @FXML
-  private void handleGuessClick(ActionEvent event) throws IOException {
-    context.handleGuessClick();
+  private void openGuessPopup(MouseEvent event) {
+    if (!escapedInstructions || isGuessing) {
+      return;
+    }
+
+    popup.setVisible(false);
+    guessPopup.setVisible(true);
+    isGuessing = true;
+  }
+
+  @FXML
+  private void guessWrong(MouseEvent event) {
+    App.endGame("You guessed wrong!");
+  }
+
+  @FXML
+  private void guessRight(MouseEvent event) {
+    App.endGame("You guessed right!");
   }
 }

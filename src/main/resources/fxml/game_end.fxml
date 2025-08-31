@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label layoutX="288.0" layoutY="189.0" text="Game Ended!">
+         <font>
+            <Font size="48.0" />
+         </font>
+      </Label>
+      <Label fx:id="verdict" alignment="CENTER" layoutX="-70.0" layoutY="334.0" prefWidth="1000.0" text="You didn't guess in time!" textAlignment="CENTER">
+         <font>
+            <Font size="48.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>

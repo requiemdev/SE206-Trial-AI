@@ -1,0 +1,111 @@
+package nz.ac.auckland.se206;
+
+import java.util.ArrayList;
+import java.util.List;
+import javafx.application.Platform;
+import javafx.concurrent.ScheduledService;
+import javafx.concurrent.Task;
+import javafx.util.Duration;
+import nz.ac.auckland.se206.util.DynamicValue;
+
+/**
+ * Context class for managing the state of the game. Handles transitions between different game
+ * states and maintains game data such as the professions and rectangle IDs.
+ */
+public class GameData {
+  public static class ChatEntry {
+    private final String sender;
+    private final String message;
+
+    public ChatEntry(String sender, String message) {
+      this.sender = sender;
+      this.message = message;
+    }
+
+    public String getSender() {
+      return sender;
+    }
+
+    public String getMessage() {
+      return message;
+    }
+  }
+
+  private final long startTimeNanos = System.nanoTime();
+  private final DynamicValue<String> timeString = new DynamicValue<>("2:00");
+
+  private final List<ChatEntry> globalChatHistory = new ArrayList<>();
+
+  private boolean openedGuessing = false;
+
+  /** Constructs a new GameStateContext and initializes the game states and professions. */
+  public GameData() {
+    launchTimeUpdateLoop();
+  }
+
+  private void launchTimeUpdateLoop() {
+    // Make the time string get updated every second
+    ScheduledService<Void> scheduledService =
+        new ScheduledService<Void>() {
+          @Override
+          protected Task<Void> createTask() {
+            return new Task<Void>() {
+              @Override
+              protected Void call() throws Exception {
+                // Get the number of seconds elapsed
+                double timeElapsed = GameData.this.getSecondsElapsed();
+                int secondsElapsed = (int) Math.round(timeElapsed);
+
+                // Calculate the seconds left in the game
+                int secondsLeft = 120 - secondsElapsed;
+
+                if (secondsLeft <= 0) {
+                  // If the time is up, force the player to make a guess
+                  secondsLeft += 10;
+                  if (!openedGuessing) {
+                    Platform.runLater(App::forceOpenGuess);
+                    openedGuessing = true;
+                  }
+                }
+
+                if (secondsLeft <= 0) {
+                  // If the time is up and the player didn't make a guess, end the game
+                  App.endGame("You didn't make a guess in time!");
+                }
+
+                // Format the time string as "MM:SS"
+                String timeString = String.format("%d:%02d", secondsLeft / 60, secondsLeft % 60);
+
+                // Update the dynamic time string
+                Platform.runLater(() -> GameData.this.timeString.setValue(timeString));
+
+                return null;
+              }
+            };
+          }
+        };
+
+    scheduledService.setPeriod(Duration.seconds(1));
+    scheduledService.start();
+  }
+
+  public double getSecondsElapsed() {
+    return (System.nanoTime() - this.startTimeNanos) / 1_000_000_000.0;
+  }
+
+  public DynamicValue<String> getDynamicTimeString() {
+    return timeString;
+  }
+
+  public void addChatEntry(String author, String message) {
+    globalChatHistory.add(new ChatEntry(author, message));
+  }
+
+  public List<ChatEntry> getChatHistory() {
+    return globalChatHistory;
+  }
+
+  public boolean mustGuess() {
+    return openedGuessing;
+  }
+}

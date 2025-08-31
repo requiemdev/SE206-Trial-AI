@@ -1,22 +1,29 @@
 package nz.ac.auckland.se206;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import nz.ac.auckland.se206.controllers.ChatController;
+import nz.ac.auckland.se206.controllers.RoomController;
+import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
  * This is the entry point of the JavaFX application. This class initializes and runs the JavaFX
  * application.
  */
 public class App extends Application {
+  private static final Map<String, Parent> rootLookup = new HashMap<>();
 
   private static Scene scene;
+  private static final GameData gameData = new GameData();
+
+  private static boolean gameOver = false;
 
   /**
    * The main method that launches the JavaFX application.
@@ -34,7 +41,18 @@ public class App extends Application {
    * @throws IOException if the FXML file is not found
    */
   public static void setRoot(String fxml) throws IOException {
-    scene.setRoot(loadFxml(fxml));
+    if (gameOver) {
+      return;
+    }
+
+    if (rootLookup.containsKey(fxml)) {
+      Parent root = rootLookup.get(fxml);
+      scene.setRoot(root);
+    } else {
+      Parent root = loadFxml(fxml);
+      rootLookup.put(fxml, root);
+      scene.setRoot(root);
+    }
   }
 
   /**
@@ -45,28 +63,70 @@ public class App extends Application {
    * @return the root node of the FXML file
    * @throws IOException if the FXML file is not found
    */
-  private static Parent loadFxml(final String fxml) throws IOException {
+  public static Parent loadFxml(final String fxml) throws IOException {
     return new FXMLLoader(App.class.getResource("/fxml/" + fxml + ".fxml")).load();
   }
 
-  /**
-   * Opens the chat view and sets the profession in the chat controller.
-   *
-   * @param event the mouse event that triggered the method
-   * @param profession the profession to set in the chat controller
-   * @throws IOException if the FXML file is not found
-   */
-  public static void openChat(MouseEvent event, String profession) throws IOException {
-    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
-    Parent root = loader.load();
+  public static void openEnviroguardFlashback(MouseEvent event) throws IOException {
+    if (gameOver) {
+      return;
+    }
 
-    ChatController chatController = loader.getController();
-    chatController.setProfession(profession);
+    setRoot("enviroguard_flashback");
+  }
 
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    scene = new Scene(root);
-    stage.setScene(scene);
-    stage.show();
+  public static void openAxel7Flashback(MouseEvent event) throws IOException {
+    if (gameOver) {
+      return;
+    }
+
+    setRoot("axel7_flashback");
+  }
+
+  public static void openManagerFlashback(MouseEvent event) throws IOException {
+    if (gameOver) {
+      return;
+    }
+
+    setRoot("manager_flashback");
+  }
+
+  public static void forceOpenGuess() {
+    if (gameOver) {
+      return;
+    }
+
+    try {
+      TextToSpeech.stopSpeaking();
+      FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/room.fxml"));
+      Parent root = loader.load();
+
+      RoomController roomController = loader.getController();
+      roomController.configureForcedGuess();
+
+      scene.setRoot(root);
+    } catch (IOException e) {
+      throw new RuntimeException("Failed to open room scene", e);
+    }
+  }
+
+  public static void endGame(String verdict) {
+    if (gameOver) {
+      return;
+    }
+
+    try {
+      setRoot("game_end");
+    } catch (IOException e) {
+      throw new RuntimeException("Failed to load game end scene", e);
+    }
+
+    ((Label) scene.getRoot().lookup("#verdict")).setText(verdict);
+    gameOver = true;
+  }
+
+  public static GameData getGameData() {
+    return gameData;
   }
 
   /**
@@ -78,9 +138,15 @@ public class App extends Application {
   @Override
   public void start(final Stage stage) throws IOException {
     Parent root = loadFxml("room");
+    rootLookup.put("room", root);
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();
     root.requestFocus();
+
+    stage.setTitle("EnviroGuard Flashback");
+
+    // Make the stage non-resizable
+    stage.setResizable(false);
   }
 }

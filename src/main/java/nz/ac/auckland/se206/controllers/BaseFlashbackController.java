@@ -1,0 +1,412 @@
+package nz.ac.auckland.se206.controllers;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
+import javafx.scene.control.Control;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
+import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
+import nz.ac.auckland.apiproxy.chat.openai.Choice;
+import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
+import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GameData;
+import nz.ac.auckland.se206.prompts.PromptEngineering;
+import nz.ac.auckland.se206.speech.TextToSpeech;
+
+public abstract class BaseFlashbackController {
+  private static final boolean LLM_ENABLED = true;
+  private static final boolean TTS_ENABLED = true;
+  private Label currentSpeechBubble = null;
+  private double characterAnchorX;
+  private double characterAnchorY;
+  private ScrollPane chatScrollPane;
+  private VBox chatOuterVbox;
+  private VBox chatInnerVbox;
+  private TextField chatInputField;
+  private String characterName;
+  private boolean awaitingLlmResponse = false;
+
+  protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
+    // Close any existing speech bubble
+    closeSpeechBubble();
+
+    // Create the speech bubble
+    currentSpeechBubble = new Label(content);
+
+    // Setup the look and layout of the speech bubble
+    currentSpeechBubble.setStyle(
+        "-fx-background-color: white; -fx-border-color: black; -fx-padding: 10px; "
+            + "-fx-font-size: 14px;");
+    currentSpeechBubble.setWrapText(true);
+    currentSpeechBubble.setMaxWidth(240.0);
+
+    // Add it to the root pane
+    getRootPane().getChildren().add(currentSpeechBubble);
+    currentSpeechBubble.toFront();
+    currentSpeechBubble.setVisible(false);
+
+    // Once the text size is computed, we can position it
+    Runnable runAfterSizeComputer =
+        () -> {
+          double computedWidth = currentSpeechBubble.getWidth();
+          double computedHeight = currentSpeechBubble.getHeight();
+
+          currentSpeechBubble.setLayoutX(characterAnchorX - computedWidth / 2.0 - 50);
+          currentSpeechBubble.setLayoutY(characterAnchorY - computedHeight - 20);
+
+          currentSpeechBubble.setVisible(true);
+
+          System.out.println("Positioning Info:");
+          System.out.println("Character Anchor X: " + characterAnchorX);
+          System.out.println("Character Anchor Y: " + characterAnchorY);
+          System.out.println("Computed Width: " + computedWidth);
+          System.out.println("Computed Height: " + computedHeight);
+          System.out.println("Speech Bubble X: " + currentSpeechBubble.getLayoutX());
+          System.out.println("Speech Bubble Y: " + currentSpeechBubble.getLayoutY());
+        };
+
+    // Add listeners to the width and height properties of the speech bubble
+    // So that we can position it correctly once the size is computed
+    currentSpeechBubble
+        .widthProperty()
+        .addListener(
+            (observable, oldValue, newValue) -> {
+              Platform.runLater(runAfterSizeComputer);
+            });
+
+    currentSpeechBubble
+        .heightProperty()
+        .addListener(
+            (observable, oldValue, newValue) -> {
+              // It may run twice but oh well
+              Platform.runLater(runAfterSizeComputer);
+            });
+
+    // Then, speak the content
+    return speak(content, 3.0);
+  }
+
+  protected void closeSpeechBubble() {
+    if (currentSpeechBubble != null) {
+      if (!getRootPane().getChildren().remove(currentSpeechBubble)) {
+        System.out.println("Failed to remove speech bubble from root pane.");
+      }
+      currentSpeechBubble = null;
+    }
+  }
+
+  protected void initialiseFlashback(String imagePath, String promptFile, String characterName) {
+    this.characterName = characterName;
+
+    Image characterIconImage = new Image(imagePath);
+    ImageView characterIcon = new ImageView(characterIconImage);
+
+    characterIcon.setFitWidth(100);
+    characterIcon.setPreserveRatio(true);
+
+    // Compute actual size of image, so we can make a border around the image by placing a rectangle
+    // behind it
+    double imageWidth = characterIcon.getImage().getWidth();
+    double imageHeight = characterIcon.getImage().getHeight();
+
+    double imageWidthOnScreen = characterIcon.getFitWidth();
+    double imageHeightOnScreen = (imageHeight / imageWidth) * imageWidthOnScreen;
+
+    // Create a rectangle to serve as a border
+    final double borderSize = 10;
+    Rectangle border =
+        new Rectangle(imageWidthOnScreen + borderSize * 2, imageHeightOnScreen + borderSize * 2);
+    // Make it white, with a thin black border
+    border.setFill(Color.WHITE);
+    border.setStroke(Color.BLACK);
+    border.setStrokeWidth(2);
+
+    StackPane iconContainer = new StackPane();
+    iconContainer.getChildren().addAll(border, characterIcon);
+
+    // Position relative to bottom right corner of the target pane
+    iconContainer.setLayoutX(
+        getRootPane().getPrefWidth() - imageWidthOnScreen - borderSize * 2 - 20);
+    iconContainer.setLayoutY(
+        getRootPane().getPrefHeight() - imageHeightOnScreen - borderSize * 2 - 20);
+
+    characterAnchorX = iconContainer.getLayoutX() + (imageWidthOnScreen + borderSize * 2.0) / 2.0;
+    characterAnchorY = iconContainer.getLayoutY();
+
+    // Make the icon container have a hand cursor when hovered
+    iconContainer.setStyle("-fx-cursor: hand;");
+    iconContainer.setOnMouseClicked(
+        event -> {
+          System.out.println("Character icon clicked at: " + event.getX() + ", " + event.getY());
+          littleGuyClicked(event);
+        });
+
+    // Add the icon container to the root pane
+    getRootPane().getChildren().add(iconContainer);
+
+    // Create chat area
+    // VBox -> (Title Label, ScrollPane with VBox for chat messages, TextField for input)
+    chatOuterVbox = new VBox();
+    chatOuterVbox.setStyle(
+        "-fx-background-color: rgba(255, 255, 255, 0.8); -fx-padding: 10px; -fx-border-color: "
+            + "black; -fx-border-width: 1px;");
+    Label chatTitle = new Label("Chat with " + characterName);
+    // Center text
+    chatTitle.setStyle(
+        "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: black; -fx-alignment: center;");
+    chatOuterVbox.getChildren().add(chatTitle);
+    chatScrollPane = new ScrollPane();
+    chatScrollPane.setFitToWidth(true);
+    chatScrollPane.setFitToHeight(true);
+    chatInnerVbox = new VBox();
+    chatInnerVbox.setStyle("-fx-background-color: transparent; -fx-padding: 5px;");
+    chatScrollPane.setContent(chatInnerVbox);
+    chatOuterVbox.getChildren().add(chatScrollPane);
+    chatOuterVbox.setLayoutX(100);
+    chatOuterVbox.setLayoutY(100);
+    chatOuterVbox.setPrefWidth(getRootPane().getPrefWidth() - 200);
+    chatOuterVbox.setPrefHeight(getRootPane().getPrefHeight() - 200);
+    getRootPane().getChildren().add(chatOuterVbox);
+
+    // Create input field
+    chatInputField = new TextField();
+    chatInputField.setPromptText("Type your message here...");
+    chatInputField.setOnKeyPressed(
+        keyEvent -> {
+          if (keyEvent.getCode() == KeyCode.ENTER) {
+            String message = chatInputField.getText().trim();
+            if (!message.isEmpty() && !awaitingLlmResponse) {
+              addChatMessage("You", "Player", message);
+              chatInputField.clear();
+              sendLlmRequest(promptFile);
+            }
+          }
+        });
+    chatInputField.setFont(Font.font(18));
+    chatOuterVbox.getChildren().add(chatInputField);
+
+    // Make vertical scrollbar always visible
+    chatScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+
+    // Make chatScrollPane have most of the height
+    chatScrollPane.setPrefHeight(chatOuterVbox.getPrefHeight() - 40); // 40px for the input field
+
+    // Hide the chat area initially
+    chatOuterVbox.setVisible(false);
+
+    chatOuterVbox.setFocusTraversable(true);
+    chatOuterVbox.setOnKeyPressed(this::handleChatKeyPress);
+  }
+
+  protected void addChatMessage(String characterName, String message) {
+    addChatMessage(characterName, characterName, message);
+  }
+
+  protected void addChatMessage(String characterName, String internalName, String message) {
+    App.getGameData().addChatEntry(internalName, message);
+
+    // Make the name bold and the message normal
+    String timestamp = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+    Label messageObject = new Label("[" + timestamp + "] " + characterName + ": " + message);
+    // messageObject.setStyle("-fx-background-color: #e0e0e0; -fx-padding: 5px; -fx-border-color:
+    // black;
+    // -fx-border-width: 1px; -fx-font-size: 14px;");
+    messageObject.setWrapText(true);
+    messageObject.setFont(Font.font("Arial", 18));
+    // messageObject.setStyle("-fx-font-weight: bold; -fx-text-fill: black;");
+    chatInnerVbox.getChildren().add(messageObject);
+
+    // Disable label clipping
+    // Set min and max width to pref width
+    messageObject.setMinHeight(Control.USE_PREF_SIZE);
+    // Set max width for line wrapping
+
+    // chatScrollPane.setVvalue(1.0); // Scroll to the bottom
+    Task<Void> bruh =
+        new Task() {
+          @Override
+          protected Void call() throws Exception {
+            Thread.sleep(25);
+            Platform.runLater(
+                () -> {
+                  chatScrollPane.setVvalue(1.0); // Scroll to the bottom
+                });
+            return null;
+          }
+        };
+
+    Thread updateThread = new Thread(bruh);
+    updateThread.setDaemon(true);
+    updateThread.start();
+  }
+
+  protected abstract Pane getRootPane();
+
+  protected abstract void littleGuyClicked(MouseEvent mouseEvent);
+
+  protected void showChat() {
+    chatOuterVbox.setVisible(true);
+    chatInputField.requestFocus();
+  }
+
+  protected void hideChat() {
+    chatOuterVbox.setVisible(false);
+  }
+
+  protected void handleChatKeyPress(KeyEvent keyEvent) {
+    if (keyEvent.getCode() == KeyCode.ESCAPE) {
+      hideChatRequest();
+    }
+  }
+
+  protected void sendLlmRequest(String promptFile) {
+    try {
+      // Enable this flag so that the user can't send any more messages
+      awaitingLlmResponse = true;
+
+      if (!LLM_ENABLED) {
+        // To save tokens, we can just not do LLM queries
+        Platform.runLater(
+            () -> {
+              addChatMessage(characterName, "[LLM Queries Disabled]");
+              awaitingLlmResponse = false;
+            });
+      } else {
+        // Setup the chat settings
+        ChatCompletionRequest chatCompletionRequest =
+            new ChatCompletionRequest(ApiProxyConfig.readConfig())
+                .setN(1)
+                .setTemperature(0.2)
+                .setTopP(0.5)
+                .setModel(ChatCompletionRequest.Model.GPT_4_1_MINI)
+                .setMaxTokens(100);
+
+        // Join all the previous messages together to form the chat history
+        StringBuilder chatHistoryBuilder = new StringBuilder();
+
+        for (GameData.ChatEntry message : App.getGameData().getChatHistory()) {
+          chatHistoryBuilder
+              .append(message.getSender())
+              .append(": ")
+              .append(message.getMessage())
+              .append("\n\n");
+        }
+
+        // Add the chat history into the promp
+        String prompt =
+            PromptEngineering.getPrompt(
+                promptFile, Map.of("chatHistory", chatHistoryBuilder.toString()));
+        chatCompletionRequest.addMessage(new ChatMessage("system", prompt));
+
+        // Schedule it to run in the background
+        Task<Void> task =
+            new Task<Void>() {
+              @Override
+              protected Void call() throws Exception {
+                ChatCompletionResult result = chatCompletionRequest.execute();
+                Choice choice = result.getChoices().iterator().next();
+
+                System.out.println(choice.getChatMessage().getContent());
+
+                Platform.runLater(
+                    () -> {
+                      addChatMessage(characterName, choice.getChatMessage().getContent());
+                      awaitingLlmResponse = false;
+                    });
+                return null;
+              }
+            };
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+      }
+    } catch (ApiProxyException e) {
+      throw new RuntimeException(e);
+    } catch (Throwable e) {
+      System.err.println("Error sending LLM request: " + e.getMessage());
+      e.printStackTrace();
+    }
+  }
+
+  protected boolean isChatOpen() {
+    return chatOuterVbox.isVisible();
+  }
+
+  protected abstract void hideChatRequest();
+
+  protected void returnToMainScene() {
+    try {
+      TextToSpeech.stopSpeaking();
+      App.setRoot("room");
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
+  }
+
+  protected List<String> loadLines(String file) {
+    try {
+      InputStream inputStream = App.class.getResourceAsStream(file);
+      String content = new String(inputStream.readAllBytes());
+      String[] base = content.split("\n");
+
+      List<String> res = new ArrayList<>();
+      for (String line : base) {
+        if (!line.trim().isEmpty()) {
+          res.add(line.trim());
+        }
+      }
+
+      return res;
+    } catch (IOException e) {
+      throw new RuntimeException("Failed to load lines from file: " + file, e);
+    }
+  }
+
+  protected TextToSpeech.TtsWaiter speak(String message, double debugWaitSeconds) {
+    if (TTS_ENABLED) {
+      return TextToSpeech.speak(message);
+    } else {
+      System.out.println("TTS is disabled, not speaking: " + message);
+      TextToSpeech.TtsWaiter ttsWaiter = new TextToSpeech.TtsWaiter();
+
+      Task<Void> debugWaitTask =
+          new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+              Thread.sleep((long) (debugWaitSeconds * 1000));
+              ttsWaiter.complete(false); // Notify that speaking is finished
+              return null;
+            }
+          };
+
+      Thread debugWaitThread = new Thread(debugWaitTask);
+      debugWaitThread.setDaemon(true);
+      debugWaitThread.start();
+
+      return ttsWaiter;
+    }
+  }
+}
