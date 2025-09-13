@@ -47,6 +47,7 @@ public abstract class BaseFlashbackController {
   private TextField chatInputField;
   private String characterName;
   private boolean awaitingLlmResponse = false;
+  private boolean chatted = false;
 
   protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
     // Close any existing speech bubble
@@ -200,6 +201,7 @@ public abstract class BaseFlashbackController {
             if (!message.isEmpty() && !awaitingLlmResponse) {
               addChatMessage("You", "Player", message);
               chatInputField.clear();
+              onQuestionAsked();
               sendLlmRequest(promptFile);
             }
           }
@@ -279,6 +281,14 @@ public abstract class BaseFlashbackController {
     if (keyEvent.getCode() == KeyCode.ESCAPE) {
       hideChatRequest();
     }
+  }
+
+  protected void onQuestionAsked() {
+    this.chatted = true;
+  }
+
+  public boolean hasChatted() {
+    return chatted;
   }
 
   protected void sendLlmRequest(String promptFile) {

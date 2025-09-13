@@ -2,6 +2,8 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -23,6 +25,9 @@ public class RoomController {
   @FXML private StackPane popup;
 
   @FXML private Pane guessPopup;
+  @FXML private Label haveNotChattedLabel;
+  @FXML private Button guessYesButton;
+  @FXML private Button guessNoButton;
 
   private boolean isFirstTimeInit = true;
   private boolean escapedInstructions = false;
@@ -114,6 +119,16 @@ public class RoomController {
   private void openGuessPopup(MouseEvent event) {
     if (!escapedInstructions || isGuessing) {
       return;
+    }
+
+    if (!App.haveAllChatted()) {
+      guessNoButton.setDisable(true);
+      guessYesButton.setDisable(true);
+      haveNotChattedLabel.setVisible(true);
+    } else {
+      guessNoButton.setDisable(false);
+      guessYesButton.setDisable(false);
+      haveNotChattedLabel.setVisible(false);
     }
 
     popup.setVisible(false);

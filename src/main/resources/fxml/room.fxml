@@ -56,16 +56,21 @@
                   <Font size="36.0" />
                </font>
             </Label>
-            <Button layoutX="56.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessWrong" prefHeight="141.0" prefWidth="159.0" text="Yes">
+            <Button fx:id="guessYesButton" layoutX="56.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessWrong" prefHeight="141.0" prefWidth="159.0" text="Yes">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
-            <Button layoutX="417.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessRight" prefHeight="141.0" prefWidth="159.0" text="No">
+            <Button fx:id="guessNoButton" layoutX="417.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessRight" prefHeight="141.0" prefWidth="159.0" text="No">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
+            <Label fx:id="haveNotChattedLabel" layoutX="48.0" layoutY="116.0" text="You have not talked to all parties yet" textFill="RED" visible="false">
+               <font>
+                  <Font size="36.0" />
+               </font>
+            </Label>
          </children>
       </Pane>
    </children>
