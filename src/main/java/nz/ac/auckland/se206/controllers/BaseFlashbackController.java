@@ -287,7 +287,7 @@ public abstract class BaseFlashbackController {
     this.chatted = true;
   }
 
-  protected boolean hasChatted() {
+  public boolean hasChatted() {
     return chatted;
   }
 

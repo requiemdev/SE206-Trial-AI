@@ -172,4 +172,13 @@ public class App extends Application {
     // Make the stage non-resizable
     stage.setResizable(false);
   }
+
+  public static boolean haveAllChatted() {
+    return axel7FlashbackController != null
+        && axel7FlashbackController.hasChatted()
+        && managerFlashbackController != null
+        && managerFlashbackController.hasChatted()
+        && enviroGuardFlashbackController != null
+        && enviroGuardFlashbackController.hasChatted();
+  }
 }

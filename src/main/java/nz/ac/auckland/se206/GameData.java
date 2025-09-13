@@ -63,7 +63,11 @@ public class GameData {
                   // If the time is up, force the player to make a guess
                   secondsLeft += 10;
                   if (!openedGuessing) {
-                    Platform.runLater(App::forceOpenGuess);
+                    if (App.haveAllChatted()) {
+                      Platform.runLater(App::forceOpenGuess);
+                    } else {
+                      App.endGame("You didn't talk to all parties!");
+                    }
                     openedGuessing = true;
                   }
                 }
