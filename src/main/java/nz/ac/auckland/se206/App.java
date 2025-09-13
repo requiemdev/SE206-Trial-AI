@@ -10,6 +10,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
+import nz.ac.auckland.se206.controllers.Axel7FlashbackController;
+import nz.ac.auckland.se206.controllers.BaseFlashbackController;
+import nz.ac.auckland.se206.controllers.EnviroGuardFlashbackController;
+import nz.ac.auckland.se206.controllers.ManagerFlashbackController;
 import nz.ac.auckland.se206.controllers.RoomController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
@@ -24,6 +28,10 @@ public class App extends Application {
   private static final GameData gameData = new GameData();
 
   private static boolean gameOver = false;
+
+  private static Axel7FlashbackController axel7FlashbackController;
+  private static EnviroGuardFlashbackController enviroGuardFlashbackController;
+  private static ManagerFlashbackController managerFlashbackController;
 
   /**
    * The main method that launches the JavaFX application.
@@ -49,9 +57,27 @@ public class App extends Application {
       Parent root = rootLookup.get(fxml);
       scene.setRoot(root);
     } else {
-      Parent root = loadFxml(fxml);
+      FXMLLoader loader = loadFxml(fxml);
+      Parent root = loader.load();
+      setFlashbackController(fxml, loader.getController());
       rootLookup.put(fxml, root);
       scene.setRoot(root);
+    }
+  }
+
+  private static void setFlashbackController(String fxml, BaseFlashbackController controller) {
+    switch (fxml) {
+      case "enviroguard_flashback":
+        App.enviroGuardFlashbackController = (EnviroGuardFlashbackController) controller;
+        break;
+      case "axel7_flashback":
+        App.axel7FlashbackController = (Axel7FlashbackController) controller;
+        break;
+      case "manager_flashback":
+        App.managerFlashbackController = (ManagerFlashbackController) controller;
+        break;
+      default:
+        return;
     }
   }
 
@@ -63,15 +89,14 @@ public class App extends Application {
    * @return the root node of the FXML file
    * @throws IOException if the FXML file is not found
    */
-  public static Parent loadFxml(final String fxml) throws IOException {
-    return new FXMLLoader(App.class.getResource("/fxml/" + fxml + ".fxml")).load();
+  public static FXMLLoader loadFxml(final String fxml) throws IOException {
+    return new FXMLLoader(App.class.getResource("/fxml/" + fxml + ".fxml"));
   }
 
   public static void openEnviroguardFlashback(MouseEvent event) throws IOException {
     if (gameOver) {
       return;
     }
-
     setRoot("enviroguard_flashback");
   }
 
@@ -79,7 +104,6 @@ public class App extends Application {
     if (gameOver) {
       return;
     }
-
     setRoot("axel7_flashback");
   }
 
@@ -87,7 +111,6 @@ public class App extends Application {
     if (gameOver) {
       return;
     }
-
     setRoot("manager_flashback");
   }
 
@@ -137,7 +160,7 @@ public class App extends Application {
    */
   @Override
   public void start(final Stage stage) throws IOException {
-    Parent root = loadFxml("room");
+    Parent root = loadFxml("room").load();
     rootLookup.put("room", root);
     scene = new Scene(root);
     stage.setScene(scene);
