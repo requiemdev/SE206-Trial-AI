@@ -31,8 +31,13 @@ public class GameData {
     }
   }
 
+  private static final int GAME_DURATION_SECONDS = 300;
+  private static final int GUESSING_EXTENSION_SECONDS = 60;
+
   private final long startTimeNanos = System.nanoTime();
-  private final DynamicValue<String> timeString = new DynamicValue<>("2:00");
+  private final DynamicValue<String> timeString = new DynamicValue<>(
+      String.format("%d:%02d", GAME_DURATION_SECONDS / 60, GAME_DURATION_SECONDS % 60)
+  );
 
   private final List<ChatEntry> globalChatHistory = new ArrayList<>();
 
@@ -57,11 +62,11 @@ public class GameData {
                 int secondsElapsed = (int) Math.round(timeElapsed);
 
                 // Calculate the seconds left in the game
-                int secondsLeft = 120 - secondsElapsed;
+                int secondsLeft = GAME_DURATION_SECONDS - secondsElapsed;
 
                 if (secondsLeft <= 0) {
                   // If the time is up, force the player to make a guess
-                  secondsLeft += 10;
+                  secondsLeft += GUESSING_EXTENSION_SECONDS;
                   if (!openedGuessing) {
                     if (App.haveAllChatted()) {
                       Platform.runLater(App::forceOpenGuess);
