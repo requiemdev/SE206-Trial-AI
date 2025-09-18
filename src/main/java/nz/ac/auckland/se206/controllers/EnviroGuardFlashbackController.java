@@ -12,9 +12,12 @@ import javafx.fxml.FXML;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.effect.GaussianBlur;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
@@ -40,6 +43,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
   @FXML private Pane lineChartPopup;
   @FXML private LineChart<String, Double> lineChart;
   @FXML private TimerController timerController;
+  @FXML private Button nextButton;
+  @FXML private ImageView flashbackImage;
   private boolean inPopup = false;
   private boolean firstInit = true;
   private boolean firstLineChartOpen = true;
@@ -56,6 +61,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
       blurArea.setFocusTraversable(true);
       blurArea.setOnKeyPressed(this::handleKeyPress);
 
+      blurArea.setVisible(false);
+
       try {
         // Load the environmental laws and factory log content from files
         environmentalLaws =
@@ -70,6 +77,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
       textPopup.setFocusTraversable(true);
       lineChartPopup.setFocusTraversable(true);
 
+      List<String> lines = loadLines("/data/enviroguard_lines.txt");
+
       // Bind the timer object to the dynamic time string
       App.getGameData()
           .getDynamicTimeString()
@@ -80,35 +89,17 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
               }),
               true);
 
+      FlashbackSequence sequence = new FlashbackSequence();
+      sequence.addFrame(new FlashbackFrame("/images/enviroguard-temp-1.png", lines.get(0)));
+      sequence.addFrame(new FlashbackFrame("/images/enviroguard-temp-2.png", lines.get(1) + " Click on my icon if you want to chat!"));
+
       // Setup the base flashback info
       this.initialiseFlashback(
-          "/images/trial_ai_enviroguard.jpg", "enviroguard.txt", "EnviroGuard");
-
-      List<String> lines = loadLines("/data/enviroguard_lines.txt");
+          "/images/trial_ai_enviroguard.jpg", "enviroguard.txt",
+          "EnviroGuard", sequence, nextButton
+      );
 
       addChatMessage("EnviroGuard", lines.get(0) + " " + lines.get(1));
-
-      // Preload the TTS messages
-      TextToSpeech.load(lines.get(0));
-      TextToSpeech.load(lines.get(1) + " You can also click on me to chat!");
-
-      // Setup the actual flashback actions
-      setSpeechBubbleContent(lines.get(0))
-          .onComplete(
-              cancelled1 -> {
-                if (cancelled1) {
-                  Platform.runLater(this::closeSpeechBubble);
-                  return;
-                }
-                Platform.runLater(
-                    () -> {
-                      setSpeechBubbleContent(lines.get(1) + " You can also click on me to chat!")
-                          .onComplete(
-                              cancelled2 -> {
-                                Platform.runLater(this::closeSpeechBubble);
-                              });
-                    });
-              });
     }
 
     closePopup();
@@ -286,6 +277,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
   @Override
   protected void littleGuyClicked(MouseEvent mouseEvent) {
+    if (isFlashbackOngoing()) return;
+
     if (mouseEvent.getButton() == MouseButton.PRIMARY) {
       if (!inPopup) {
         System.out.println("Opening chat from EnviroGuard Flashback");
@@ -293,6 +286,17 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
         showChat();
       }
     }
+  }
+
+  @Override
+  protected void setImage(String imagePath) {
+    flashbackImage.setImage(new Image(App.class.getResourceAsStream(imagePath)));
+  }
+
+  @Override
+  protected void flashbackEnd() {
+    flashbackImage.setVisible(false);
+    blurArea.setVisible(true);
   }
 
   @Override

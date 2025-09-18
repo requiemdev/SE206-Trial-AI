@@ -9,10 +9,7 @@ import java.util.List;
 import java.util.Map;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
-import javafx.scene.control.Control;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -36,8 +33,41 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public abstract class BaseFlashbackController {
-  private static final boolean LLM_ENABLED = true;
-  private static final boolean TTS_ENABLED = true;
+  protected class FlashbackFrame {
+    private final String imagePath;
+    private final String dialogue;
+
+    public FlashbackFrame(String imagePath, String dialogue) {
+      this.imagePath = imagePath;
+      this.dialogue = dialogue;
+    }
+
+    public String getImagePath() {
+      return imagePath;
+    }
+
+    public String getDialogue() {
+      return dialogue;
+    }
+  }
+  protected class FlashbackSequence {
+    private final List<FlashbackFrame> frames;
+
+    public FlashbackSequence() {
+      this.frames = new ArrayList<>();
+    }
+
+    public void addFrame(FlashbackFrame frame) {
+      frames.add(frame);
+    }
+
+    public List<FlashbackFrame> getFrames() {
+      return frames;
+    }
+  }
+
+  private static final boolean LLM_ENABLED = false;
+  private static final boolean TTS_ENABLED = false;
   private Label currentSpeechBubble = null;
   private double characterAnchorX;
   private double characterAnchorY;
@@ -48,6 +78,10 @@ public abstract class BaseFlashbackController {
   private String characterName;
   private boolean awaitingLlmResponse = false;
   private boolean chatted = false;
+
+  private FlashbackSequence flashbackSequence;
+  private int currentFrameIndex = 0;
+  private Button nextFrameButton;
 
   protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
     // Close any existing speech bubble
@@ -118,8 +152,23 @@ public abstract class BaseFlashbackController {
     }
   }
 
-  protected void initialiseFlashback(String imagePath, String promptFile, String characterName) {
+  protected void initialiseFlashback(
+      String imagePath, String promptFile, String characterName,
+      FlashbackSequence flashbackSequence, Button nextFrameButton
+  ) {
     this.characterName = characterName;
+    this.flashbackSequence = flashbackSequence;
+    this.currentFrameIndex = 0;
+    this.setFlashbackFrame(0);
+
+    this.nextFrameButton = nextFrameButton;
+
+    if (nextFrameButton != null) {
+      nextFrameButton.setOnAction(
+          event -> {
+            this.setFlashbackFrame(this.currentFrameIndex + 1);
+          });
+    }
 
     Image characterIconImage = new Image(imagePath);
     ImageView characterIcon = new ImageView(characterIconImage);
@@ -267,6 +316,12 @@ public abstract class BaseFlashbackController {
   protected abstract Pane getRootPane();
 
   protected abstract void littleGuyClicked(MouseEvent mouseEvent);
+
+  protected abstract void setImage(String imagePath);
+
+  protected void flashbackEnd() {
+
+  }
 
   protected void showChat() {
     chatOuterVbox.setVisible(true);
@@ -418,5 +473,29 @@ public abstract class BaseFlashbackController {
 
       return ttsWaiter;
     }
+  }
+
+  protected boolean isFlashbackOngoing() {
+    System.out.println("Current frame index: " + currentFrameIndex);
+    System.out.println("Total frames: " + flashbackSequence.getFrames().size());
+    return currentFrameIndex < flashbackSequence.getFrames().size();
+  }
+
+  private void setFlashbackFrame(int idx) {
+    if (idx >= flashbackSequence.getFrames().size() && this.currentFrameIndex < flashbackSequence.getFrames().size()) {
+      if (nextFrameButton != null) {
+        nextFrameButton.setDisable(true);
+        nextFrameButton.setVisible(false);
+      }
+      flashbackEnd();
+      this.closeSpeechBubble();
+      this.currentFrameIndex = flashbackSequence.getFrames().size();
+      return;
+    }
+
+    FlashbackFrame frame = flashbackSequence.getFrames().get(idx);
+    setImage(frame.getImagePath());
+    setSpeechBubbleContent(frame.getDialogue());
+    this.currentFrameIndex = idx;
   }
 }

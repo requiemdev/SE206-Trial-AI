@@ -3,6 +3,7 @@ package nz.ac.auckland.se206.controllers;
 import java.util.List;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -19,13 +20,20 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   @FXML private TimerController timerController;
 
   @FXML private ImageView flashbackImage;
+  @FXML private Button nextButton;
 
   private boolean firstInit = true;
 
   @FXML
   public void initialize() {
     if (firstInit) {
-      initialiseFlashback("/images/guy.jpg", "manager.txt", "Manager");
+      List<String> lines = loadLines("/data/manager_lines.txt");
+
+      FlashbackSequence sequence = new FlashbackSequence();
+      sequence.addFrame(new FlashbackFrame("/images/factory_thing_1_cropped.png", lines.get(0)));
+      sequence.addFrame(new FlashbackFrame("/images/factory_thing_2.png", lines.get(1) + " Click on my icon if you want to chat!"));
+
+      initialiseFlashback("/images/guy.jpg", "manager.txt", "Manager", sequence, nextButton);
 
       // Setup the timer to update properly
       App.getGameData()
@@ -43,36 +51,10 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       blurArea.setOnKeyPressed(this::handleKeyPress);
       blurArea.setFocusTraversable(true);
 
-      List<String> lines = loadLines("/data/manager_lines.txt");
+      // Hide blurArea for flashback
+      blurArea.setVisible(false);
 
       addChatMessage("Manager", lines.get(0) + " " + lines.get(1));
-
-      // Pre-load the text-to-speech messages
-      TextToSpeech.load(lines.get(0));
-      TextToSpeech.load(lines.get(1) + " Click on my icon if you want to chat!");
-
-      // Setup the speech and image changing schedule
-      setSpeechBubbleContent(lines.get(0))
-          .onComplete(
-              cancelled1 -> {
-                if (cancelled1) {
-                  Platform.runLater(() -> {
-                    closeSpeechBubble();
-                    loadNextImage();
-                  });
-                  return;
-                }
-                Platform.runLater(
-                    () -> {
-                      setSpeechBubbleContent(
-                              lines.get(1) + " Click on my icon if you want to chat!")
-                          .onComplete(
-                              cancelled2 -> {
-                                Platform.runLater(this::closeSpeechBubble);
-                              });
-                      loadNextImage();
-                    });
-              });
     }
   }
 
@@ -90,11 +72,6 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     }
   }
 
-  private void loadNextImage() {
-    final String resourcePath = "/images/factory_thing_2.png";
-    flashbackImage.setImage(new Image(App.class.getResourceAsStream(resourcePath)));
-  }
-
   @Override
   protected Pane getRootPane() {
     return rootPane;
@@ -110,8 +87,22 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
   @Override
   protected void littleGuyClicked(MouseEvent mouseEvent) {
+    if (isFlashbackOngoing()) {
+      return;
+    }
     showChat();
     blurFlashback();
+  }
+
+  @Override
+  protected void setImage(String imagePath) {
+    flashbackImage.setImage(new Image(App.class.getResourceAsStream(imagePath)));
+  }
+
+  @Override
+  protected void flashbackEnd() {
+    flashbackImage.setVisible(false);
+    blurArea.setVisible(true);
   }
 
   @Override
