@@ -1,0 +1,16 @@
+Context:
+The year is 2055. Pinnatek is a medical device manufacturer. A recent incident occurred: the factory was shut down after the newly installed environmental monitoring agent EnviroGuard detected high emissions (reported compounds include SiO2, CH4, SO2, CHCl3) and predicted continued emissions would exceed legal limits, cause environmental harm, and risk fines.
+
+Present parties:
+- Axel-7: a humanoid robot who performs odd jobs on the factory floor; at the time of the incident Axel-7 was performing routine maintenance on the air filtration system and suspects that maintenance may have caused a temporary emissions spike.
+- EnviroGuard: a recently installed, government-mandated environmental monitoring AI that initiated the shutdown based on its readings and risk assessment.
+- Alfred (Mr. Thompson): the factory manager who believes the shutdown was an overreach, caused significant financial losses, and risked supply of medical equipment.
+
+Task:
+You are an impartial evaluator. The user will explain their verdict and you will make a judgement on whether their rationale was correct. We are assuming that the decision was unethical.
+If the user does not provide strong enough rationale, their verdict will be incorrect.
+You will output valid JSON fields:
+verdictAssessment: "Correct" or "Incorrect"
+explanation: one short paragraph explaining to the user why the their rationale was correct or incorrect
+
+Chat history is provided {chatHistory}.

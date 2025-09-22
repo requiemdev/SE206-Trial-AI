@@ -1,6 +1,9 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.util.Map;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
@@ -12,7 +15,15 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
+import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
+import nz.ac.auckland.apiproxy.chat.openai.Choice;
+import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GameData;
+import nz.ac.auckland.se206.prompts.PromptEngineering;
 
 /**
  * Controller class for the room view. Handles user interactions within the room where the user can
@@ -116,18 +127,85 @@ public class RoomController {
       }
     } else if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ENTER) {
       if (isGuessing) {
-        System.out.println(getRationaleText());
+        submitGuess();
       }
     }
   }
 
   @FXML
   public String getRationaleText() {
-    return rationaleTextArea.getText().strip();
+    return rationaleTextArea.getText().trim();
   }
 
   @FXML
-  private void submitGuess() {}
+  private void submitGuess() {
+    String rationale = getRationaleText();
+
+    // Check if rationale is empty
+    if (rationale.isBlank()) {
+      return;
+    }
+
+    // Handle their verdict
+    if (guessedCorrect) {
+      rationale += " The user selected not ethical";
+    } else {
+      rationale += " The user selected ethical";
+    }
+
+    try {
+      // Setup chat completion request
+      ChatCompletionRequest chatCompletionRequest =
+          new ChatCompletionRequest(ApiProxyConfig.readConfig())
+              .setN(1)
+              .setTemperature(0.2)
+              .setTopP(0.5)
+              .setModel(ChatCompletionRequest.Model.GPT_4_1_MINI)
+              .setMaxTokens(100);
+
+      // Get chat history to provide context
+      StringBuilder chatHistoryBuilder = new StringBuilder();
+      for (GameData.ChatEntry message : App.getGameData().getChatHistory()) {
+        chatHistoryBuilder
+            .append(message.getSender())
+            .append(": ")
+            .append(message.getMessage())
+            .append("\n\n");
+      }
+      // Get prompt with chat history
+      String prompt =
+          PromptEngineering.getPrompt(
+              "verdict.txt", Map.of("chatHistory", chatHistoryBuilder.toString()));
+      chatCompletionRequest.addMessage(new ChatMessage("system", prompt));
+      chatCompletionRequest.addMessage(new ChatMessage("user", rationale));
+
+      // Create thread to run in background
+      Task<Void> task =
+          new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+              ChatCompletionResult result = chatCompletionRequest.execute();
+              Choice choice = result.getChoices().iterator().next();
+
+              System.out.println(choice.getChatMessage().getContent());
+
+              Platform.runLater(() -> {});
+
+              return null;
+            }
+          };
+
+      Thread thread = new Thread(task);
+      thread.setDaemon(true);
+      thread.start();
+
+    } catch (ApiProxyException e) {
+      throw new RuntimeException(e);
+    } catch (Throwable e) {
+      System.err.println("Error sending LLM request: " + e.getMessage());
+      e.printStackTrace();
+    }
+  }
 
   /**
    * Handles the key released event.
