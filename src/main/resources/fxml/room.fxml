@@ -63,13 +63,13 @@
                   <Font size="36.0" />
                </font>
             </Label>
-            <TextArea cache="true" layoutX="33.0" layoutY="236.0" prefHeight="165.0" prefWidth="569.0" promptText="Briefly explain why you think this" stylesheets="@../css/verdict.css" wrapText="true">
+            <TextArea fx:id="rationaleTextArea" cache="true" layoutX="33.0" layoutY="236.0" prefHeight="165.0" prefWidth="569.0" promptText="Briefly explain your reasoning" wrapText="true">
                <font>
                   <Font size="20.0" />
                </font>
             </TextArea>
-            <ToggleButton fx:id="guessYesButton" layoutX="62.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="Yes" />
-            <ToggleButton fx:id="guessNoButton" layoutX="417.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="No" />
+            <ToggleButton fx:id="guessYesButton" layoutX="48.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="Yes" />
+            <ToggleButton fx:id="guessNoButton" layoutX="488.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="No" />
          </children>
       </Pane>
    </children>

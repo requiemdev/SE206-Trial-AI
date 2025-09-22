@@ -3,6 +3,7 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.KeyCode;
@@ -29,12 +30,12 @@ public class RoomController {
   @FXML private Label haveNotChattedLabel;
   @FXML private ToggleButton guessYesButton;
   @FXML private ToggleButton guessNoButton;
+  @FXML private TextArea rationaleTextArea;
 
   private boolean isFirstTimeInit = true;
   private boolean escapedInstructions = false;
   private boolean isGuessing = false;
-  private boolean guessYesSelected = false;
-  private boolean guessNoSelected = false;
+  private boolean guessedCorrect = false;
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -68,10 +69,25 @@ public class RoomController {
           .selectedToggleProperty()
           .addListener(
               (obs, oldTog, newTog) -> {
-                guessYesSelected = newTog == guessYesButton;
-                guessNoSelected = newTog == guessNoButton;
+                // Check if they have the correct verdict
+                guessedCorrect = newTog == guessNoButton;
                 System.out.println(newTog.toString());
               });
+
+      // Set initial states
+      guessYesButton.setSelected(false);
+      guessNoButton.setSelected(false);
+      guessedCorrect = false;
+
+      // Intercepts enter keypress when typing
+      rationaleTextArea.addEventFilter(
+          KeyEvent.KEY_PRESSED,
+          key -> {
+            if (key.getCode() == KeyCode.ENTER) {
+              key.consume();
+              submitGuess();
+            }
+          });
     }
   }
 
@@ -98,8 +114,20 @@ public class RoomController {
         guessPopup.setVisible(false);
         isGuessing = false;
       }
+    } else if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ENTER) {
+      if (isGuessing) {
+        System.out.println(getRationaleText());
+      }
     }
   }
+
+  @FXML
+  public String getRationaleText() {
+    return rationaleTextArea.getText().strip();
+  }
+
+  @FXML
+  private void submitGuess() {}
 
   /**
    * Handles the key released event.

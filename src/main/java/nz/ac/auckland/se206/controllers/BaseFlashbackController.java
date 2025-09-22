@@ -36,7 +36,7 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public abstract class BaseFlashbackController {
-  private static final boolean LLM_ENABLED = true;
+  private static final boolean LLM_ENABLED = false;
   private static final boolean TTS_ENABLED = true;
   private Label currentSpeechBubble = null;
   private double characterAnchorX;
