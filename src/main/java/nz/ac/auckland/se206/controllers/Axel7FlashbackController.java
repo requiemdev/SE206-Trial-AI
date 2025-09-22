@@ -1,16 +1,14 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.InputStream;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
+import javafx.scene.control.Slider;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -23,6 +21,64 @@ import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class Axel7FlashbackController extends BaseFlashbackController {
+  private static class Point {
+    double x;
+    double y;
+
+    Point(double x, double y) {
+      this.x = x;
+      this.y = y;
+    }
+  }
+
+  private static class PathFrame {
+    Point point;
+    double t; // Time at which to reach this point
+
+    PathFrame(Point point, double t) {
+      this.point = point;
+      this.t = t;
+    }
+  }
+
+  private static class Path {
+    List<PathFrame> frames;
+
+    public Path(List<PathFrame> frames) {
+      this.frames = frames;
+    }
+
+    public Point getPositionAtTime(double time) {
+      if (frames.isEmpty()) {
+        throw new IllegalStateException("No frames in path");
+      }
+
+      int lo = 0;
+      int hi = frames.size() - 1;
+
+      while (lo < hi) {
+        int mid = (lo + hi) / 2 + 1;
+        if (frames.get(mid).t <= time) {
+          lo = mid;
+        } else {
+          hi = mid - 1;
+        }
+      }
+
+      if (lo == frames.size() - 1) {
+        return frames.get(lo).point;
+      }
+
+      PathFrame start = frames.get(lo);
+      PathFrame end = frames.get(lo + 1);
+      double ratio = (time - start.t) / (end.t - start.t);
+      double x = start.point.x + ratio * (end.point.x - start.point.x);
+      double y = start.point.y + ratio * (end.point.y - start.point.y);
+
+      return new Point(x, y);
+    }
+  }
+
   @FXML private Pane rootPane;
   @FXML private Pane blurArea;
   @FXML private TimerController timerController;
@@ -30,8 +86,12 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML private ImageView flashbackImage;
   @FXML private Button nextButton;
   @FXML private Canvas mapCanvas;
+  @FXML private Slider timeControl;
 
   private boolean firstInit = true;
+
+  List<Path> paths = new ArrayList<>();
+  private double maxTime = 160.0;
 
   @FXML
   public void initialize() {
@@ -65,71 +125,101 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       blurArea.setVisible(false);
 
       addChatMessage("Axel-7", lines.get(0) + " " + lines.get(1) + " " + lines.get(2));
+
+      InputStream is = App.class.getResourceAsStream("/data/map_points.txt");
+      Scanner scanner = new Scanner(is);
+
+      Map<Integer, Point> points = new HashMap<>();
+
+      while (scanner.hasNextInt()) {
+        int id = scanner.nextInt();
+        double x = scanner.nextDouble();
+        double y = scanner.nextDouble();
+
+        points.put(id, new Point(x, y));
+      }
+
+      scanner.close();
+
+      InputStream pathIs = App.class.getResourceAsStream("/data/map_paths.txt");
+      Scanner pathScanner = new Scanner(pathIs);
+
+      int numPaths = pathScanner.nextInt();
+
+      for (int i = 0; i < numPaths; i++) {
+        int numFrames = pathScanner.nextInt();
+        List<PathFrame> frames = new ArrayList<>();
+
+        for (int j = 0; j < numFrames; j++) {
+          int pointId = pathScanner.nextInt();
+          double t = pathScanner.nextDouble();
+
+          Point p = points.get(pointId);
+          if (p == null) {
+            throw new IllegalStateException("No point with id " + pointId);
+          }
+
+          frames.add(new PathFrame(p, t));
+        }
+
+        paths.add(new Path(frames));
+      }
+
+      pathScanner.close();
+
+      timeControl.setMin(0);
+      timeControl.setMax(maxTime);
+
+      final double finalMaxTime = maxTime;
+
+      timeControl.valueProperty().addListener((obs, oldVal, newVal) -> drawMapAtTime(newVal.doubleValue()));
+
+      drawMapAtTime(0.0);
+
+      mapCanvas.setOnMouseClicked(event -> {
+        // Print the nearest point to the click
+        double clickX = event.getX();
+        double clickY = event.getY();
+        double nearestDist = Double.MAX_VALUE;
+        int nearestId = -1;
+        Point nearestPoint = null;
+        for (Map.Entry<Integer, Point> entry : points.entrySet()) {
+          int id = entry.getKey();
+          Point p = entry.getValue();
+          double dist = Math.hypot(p.x - clickX, p.y - clickY);
+          if (dist < nearestDist) {
+            nearestDist = dist;
+            nearestId = id;
+            nearestPoint = p;
+          }
+        }
+
+        if (nearestPoint != null) {
+          System.out.println("Nearest point to click: " + nearestId + " at (" + nearestPoint.x + ", " + nearestPoint.y + ")");
+        }
+      });
     }
+  }
 
-    InputStream is = App.class.getResourceAsStream("/data/map_points.txt");
-    Scanner scanner = new Scanner(is);
-
+  private void drawMapAtTime(double time) {
     GraphicsContext ctx = mapCanvas.getGraphicsContext2D();
     ctx.clearRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
 
-    Map<Integer, double[]> points = new HashMap<>();
+    for (int i = 0; i < paths.size(); i++) {
+      Path path = paths.get(i);
+      Point p = path.getPositionAtTime(time);
 
-    while (scanner.hasNextInt()) {
-      int id = scanner.nextInt();
-      double x = scanner.nextDouble();
-      double y = scanner.nextDouble();
+      double radius = 4.0;
+      ctx.setFill(Color.hsb(i * 360.0 / paths.size(), 1.0, 1.0, 0.2));
 
-      ctx.fillOval(x - 5, y - 5, 10, 10);
-
-      points.put(id, new double[] {x, y});
-    }
-
-    InputStream is2 = App.class.getResourceAsStream("/data/map_edges.txt");
-    Scanner scanner2 = new Scanner(is2);
-
-    ctx.setStroke(Color.RED);
-
-    while (scanner2.hasNextInt()) {
-      int id1 = scanner2.nextInt();
-      int id2 = scanner2.nextInt();
-
-      double[] p1 = points.get(id1);
-      double[] p2 = points.get(id2);
-
-      if (p1 != null && p2 != null) {
-        ctx.strokeLine(p1[0], p1[1], p2[0], p2[1]);
-        System.out.println("Drawing line from " + id1 + " to " + id2);
-      } else {
-        System.out.println("Point not found for ids: " + id1 + ", " + id2);
+      boolean isAxel7Path = (i == 0);
+      if (isAxel7Path) {
+        radius = 8.0;
+        ctx.setFill(Color.rgb(255, 20, 20, 0.8));
       }
+
+      ctx.fillOval(p.x - radius, p.y - radius, radius * 2, radius * 2);
     }
-
-    // Make it so when you click on the canvas it prints the coordinates (relative to the canvas)
-    mapCanvas.setOnMouseClicked(
-        event -> {
-          double x = event.getX();
-          double y = event.getY();
-          System.out.println("Clicked at: " + x + ", " + y);
-
-          // Find the nearest point
-          double minDist = Double.MAX_VALUE;
-          int nearestId = -1;
-          for (Map.Entry<Integer, double[]> entry : points.entrySet()) {
-            double dx = entry.getValue()[0] - x;
-            double dy = entry.getValue()[1] - y;
-            double dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < minDist) {
-              minDist = dist;
-              nearestId = entry.getKey();
-            }
-          }
-
-          if (nearestId != -1) {
-            double[] p = points.get(nearestId);
-            System.out.println("Nearest point ID: " + nearestId + " at (" + p[0] + ", " + p[1] + ")");
-          }
-        });
   }
 
   @FXML
