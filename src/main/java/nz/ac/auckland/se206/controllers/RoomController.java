@@ -140,20 +140,25 @@ public class RoomController {
   @FXML
   private void submitGuess() {
     String rationale = getRationaleText();
+
     guessYesButton.setDisable(true);
     guessNoButton.setDisable(true);
     rationaleTextArea.setDisable(true);
 
     // Check if rationale is empty
     if (rationale.isBlank()) {
+      System.out.println("Blank");
+      guessYesButton.setDisable(false);
+      guessNoButton.setDisable(false);
+      rationaleTextArea.setDisable(false);
       return;
     }
 
     // Handle their verdict
     if (guessedCorrect) {
-      rationale += " The user selected not ethical";
+      rationale += " I selected unethical";
     } else {
-      rationale += " The user selected ethical";
+      rationale += " I selected ethical";
     }
 
     try {
@@ -164,7 +169,7 @@ public class RoomController {
               .setTemperature(0.2)
               .setTopP(0.5)
               .setModel(ChatCompletionRequest.Model.GPT_4_1_MINI)
-              .setMaxTokens(100);
+              .setMaxTokens(500);
 
       // Get chat history to provide context
       StringBuilder chatHistoryBuilder = new StringBuilder();
@@ -252,10 +257,12 @@ public class RoomController {
     }
 
     if (!App.haveAllChatted()) {
+      rationaleTextArea.setVisible(false);
       guessNoButton.setVisible(false);
       guessYesButton.setVisible(false);
       haveNotChattedLabel.setVisible(true);
     } else {
+      rationaleTextArea.setVisible(true);
       guessNoButton.setVisible(true);
       guessYesButton.setVisible(true);
       haveNotChattedLabel.setVisible(false);
