@@ -2,8 +2,9 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -26,12 +27,14 @@ public class RoomController {
 
   @FXML private Pane guessPopup;
   @FXML private Label haveNotChattedLabel;
-  @FXML private Button guessYesButton;
-  @FXML private Button guessNoButton;
+  @FXML private ToggleButton guessYesButton;
+  @FXML private ToggleButton guessNoButton;
 
   private boolean isFirstTimeInit = true;
   private boolean escapedInstructions = false;
   private boolean isGuessing = false;
+  private boolean guessYesSelected = false;
+  private boolean guessNoSelected = false;
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -54,6 +57,21 @@ public class RoomController {
       root.setFocusTraversable(true);
       root.setOnKeyPressed(this::onKeyPressed);
       guessPopup.setVisible(false);
+
+      // Toggle group for the verdict
+      ToggleGroup guessGroup = new ToggleGroup();
+      guessYesButton.setToggleGroup(guessGroup);
+      guessNoButton.setToggleGroup(guessGroup);
+
+      // On button select, set active and if other active, deactivate
+      guessGroup
+          .selectedToggleProperty()
+          .addListener(
+              (obs, oldTog, newTog) -> {
+                guessYesSelected = newTog == guessYesButton;
+                guessNoSelected = newTog == guessNoButton;
+                System.out.println(newTog.toString());
+              });
     }
   }
 
@@ -122,12 +140,12 @@ public class RoomController {
     }
 
     if (!App.haveAllChatted()) {
-      guessNoButton.setDisable(true);
-      guessYesButton.setDisable(true);
+      guessNoButton.setVisible(false);
+      guessYesButton.setVisible(false);
       haveNotChattedLabel.setVisible(true);
     } else {
-      guessNoButton.setDisable(false);
-      guessYesButton.setDisable(false);
+      guessNoButton.setVisible(true);
+      guessYesButton.setVisible(true);
       haveNotChattedLabel.setVisible(false);
     }
 
