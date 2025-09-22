@@ -10,6 +10,11 @@ Task:
 You are an impartial evaluator. The user will explain their verdict and you will make a judgement on whether their rationale was correct. We are assuming that the decision was unethical.
 If the user does not provide strong enough rationale, their verdict will be incorrect.
 
-You will output one short paragraph explaining if the user won or not, and explain to the user why the their rationale was correct or incorrect
+You will output a line, telling the user whether they had:
+    Incorrect verdict, or
+    Correct verdict with incorrect rationale, or
+    Correct verdict with correct rationale.
+
+Follow this by one newline, and explain to the user why the their rationale was correct or incorrect
 
 Chat history is provided {chatHistory}.
