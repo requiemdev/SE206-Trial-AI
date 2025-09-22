@@ -140,6 +140,9 @@ public class RoomController {
   @FXML
   private void submitGuess() {
     String rationale = getRationaleText();
+    guessYesButton.setDisable(true);
+    guessNoButton.setDisable(true);
+    rationaleTextArea.setDisable(true);
 
     // Check if rationale is empty
     if (rationale.isBlank()) {
@@ -186,10 +189,14 @@ public class RoomController {
             protected Void call() throws Exception {
               ChatCompletionResult result = chatCompletionRequest.execute();
               Choice choice = result.getChoices().iterator().next();
+              String response = choice.getChatMessage().getContent();
 
-              System.out.println(choice.getChatMessage().getContent());
+              System.out.println(response);
 
-              Platform.runLater(() -> {});
+              Platform.runLater(
+                  () -> {
+                    App.endGame(response);
+                  });
 
               return null;
             }
@@ -198,7 +205,6 @@ public class RoomController {
       Thread thread = new Thread(task);
       thread.setDaemon(true);
       thread.start();
-
     } catch (ApiProxyException e) {
       throw new RuntimeException(e);
     } catch (Throwable e) {
