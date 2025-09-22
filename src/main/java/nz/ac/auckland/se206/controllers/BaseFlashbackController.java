@@ -82,6 +82,7 @@ public abstract class BaseFlashbackController {
   private FlashbackSequence flashbackSequence;
   private int currentFrameIndex = 0;
   private Button nextFrameButton;
+  private StackPane iconContainer;
 
   protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
     // Close any existing speech bubble
@@ -193,7 +194,7 @@ public abstract class BaseFlashbackController {
     border.setStroke(Color.BLACK);
     border.setStrokeWidth(2);
 
-    StackPane iconContainer = new StackPane();
+    iconContainer = new StackPane();
     iconContainer.getChildren().addAll(border, characterIcon);
 
     // Position relative to bottom right corner of the target pane
@@ -206,7 +207,6 @@ public abstract class BaseFlashbackController {
     characterAnchorY = iconContainer.getLayoutY();
 
     // Make the icon container have a hand cursor when hovered
-    iconContainer.setStyle("-fx-cursor: hand;");
     iconContainer.setOnMouseClicked(
         event -> {
           System.out.println("Character icon clicked at: " + event.getX() + ", " + event.getY());
@@ -490,6 +490,7 @@ public abstract class BaseFlashbackController {
       flashbackEnd();
       this.closeSpeechBubble();
       this.currentFrameIndex = flashbackSequence.getFrames().size();
+      iconContainer.setStyle("-fx-cursor: hand;");
       return;
     }
 
