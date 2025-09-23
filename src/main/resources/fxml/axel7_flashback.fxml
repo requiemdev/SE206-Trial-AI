@@ -37,12 +37,22 @@
                </font>
             </Label>
             <Canvas fx:id="mapCanvas" height="328.0" layoutX="145.0" layoutY="255.0" width="355.0" />
-            <Slider fx:id="timeControl" layoutX="202.0" layoutY="594.0" prefHeight="14.0" prefWidth="298.0" />
+            <Slider fx:id="timeControl" layoutX="218.0" layoutY="595.0" prefHeight="14.0" prefWidth="298.0" />
             <Text fx:id="factoryLog" fill="#00e1ff" layoutX="521.0" layoutY="267.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" wrappingWidth="185.13671875">
                <font>
                   <Font name="Courier New" size="12.0" />
                </font>
             </Text>
+            <Label fx:id="timeLabel" layoutX="128.0" layoutY="591.0" text="09:00:00" textFill="#00eeff">
+               <font>
+                  <Font name="Courier New Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label layoutX="105.0" layoutY="14.0" text="Robot Tracking System" textFill="#00ff66">
+               <font>
+                  <Font size="64.0" />
+               </font>
+            </Label>
          </children>
       </Pane>
    </children>

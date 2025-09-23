@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
@@ -106,12 +107,13 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML private Canvas mapCanvas;
   @FXML private Slider timeControl;
   @FXML private Text factoryLog;
+  @FXML private Label timeLabel;
 
   private boolean firstInit = true;
 
   private List<Path> paths = new ArrayList<>();
   private List<LogEntry> logEntries = new ArrayList<>();
-  private double maxTime = 160.0;
+  private double maxTime = 150.0;
 
   @FXML
   public void initialize() {
@@ -194,8 +196,6 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
       timeControl.valueProperty().addListener((obs, oldVal, newVal) -> drawMapAtTime(newVal.doubleValue()));
 
-      drawMapAtTime(0.0);
-
       mapCanvas.setOnMouseClicked(event -> {
         // Print the nearest point to the click
         double clickX = event.getX();
@@ -230,6 +230,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
           logEntries.add(new LogEntry(message, timeString));
         }
       }
+
+      drawMapAtTime(0.0);
     }
   }
 
@@ -237,7 +239,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     GraphicsContext ctx = mapCanvas.getGraphicsContext2D();
     ctx.clearRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
 
-    System.out.println("Drawing map at time: " + time);
+    //System.out.println("Drawing map at time: " + time);
 
     for (int i = 0; i < paths.size(); i++) {
       Path path = paths.get(i);
@@ -271,6 +273,12 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     }
 
     factoryLog.setText(logText.toString());
+
+    int totalSeconds = (int) (time * 60);
+    int hours = 9 + totalSeconds / 3600;
+    int minutes = (totalSeconds % 3600) / 60;
+    int seconds = totalSeconds % 60;
+    timeLabel.setText(String.format("%02d:%02d:%02d", hours, minutes, seconds));
   }
 
   @FXML
