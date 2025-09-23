@@ -116,6 +116,12 @@ public class RoomController {
   @FXML
   public void onKeyPressed(KeyEvent event) {
     if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ESCAPE) {
+      if (isGuessing) {
+        if (guessYesButton.isSelected() || guessNoButton.isSelected()) {
+          return;
+        }
+      }
+
       if (!escapedInstructions) {
         popup.setVisible(false);
         escapedInstructions = true;
@@ -125,6 +131,7 @@ public class RoomController {
         guessPopup.setVisible(false);
         isGuessing = false;
       }
+
     } else if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ENTER) {
       if (isGuessing) {
         submitGuess();
