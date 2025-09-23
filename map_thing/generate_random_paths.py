@@ -2,7 +2,7 @@ from collections import defaultdict
 import heapq
 import random
 
-random.seed(1)
+random.seed(4)
 
 POINTS_FILE = "src/main/resources/data/map_points.txt"
 EDGES_FILE = "src/main/resources/data/map_edges.txt"
@@ -96,7 +96,7 @@ out = open(PATHS_FILE, "w")
 def print_to_file(*args, **kwargs):
     print(*args, file=out, **kwargs)
 
-def generate_path(stops, pauses):
+def generate_path(stops, pauses, v=False):
     path = [(stops[0], 0)]
     t = 0
 
@@ -119,6 +119,9 @@ def generate_path(stops, pauses):
             dist = ((prev[0] - curr[0]) ** 2 + (prev[1] - curr[1]) ** 2) ** 0.5
             t += dist / 50.0
             path.append((pid, t))
+
+        if v:
+            print(f"Reached {end} at time {t:.2f}")
 
         pause = pauses.pop(0) if pauses else random.random() * 5 + 5
         t += pause
@@ -152,7 +155,7 @@ AXEL_7_STOPS = [
 
 pauses = [2, 3, 2, 1, 7, 5, 5, 5, 1, 1, 1, 20]
 
-axel_7_path = generate_path(AXEL_7_STOPS, pauses)
+axel_7_path = generate_path(AXEL_7_STOPS, pauses, True)
 print_path(axel_7_path)
 
 

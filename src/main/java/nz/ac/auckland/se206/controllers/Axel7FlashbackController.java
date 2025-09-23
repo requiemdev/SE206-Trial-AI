@@ -17,6 +17,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
@@ -79,6 +80,23 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     }
   }
 
+  private static class LogEntry {
+    String message;
+    String timeString;
+    double time; // Time in whatever units (minutes since 09:00:00)
+
+    LogEntry(String message, String timeString) {
+      this.message = message;
+      this.timeString = timeString;
+
+      String[] parts = timeString.split(":");
+      int hours = Integer.parseInt(parts[0]);
+      int minutes = Integer.parseInt(parts[1]);
+      int seconds = Integer.parseInt(parts[2]);
+      this.time = (hours - 9) * 60 + minutes + seconds / 60.0;
+    }
+  }
+
   @FXML private Pane rootPane;
   @FXML private Pane blurArea;
   @FXML private TimerController timerController;
@@ -87,10 +105,12 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML private Button nextButton;
   @FXML private Canvas mapCanvas;
   @FXML private Slider timeControl;
+  @FXML private Text factoryLog;
 
   private boolean firstInit = true;
 
-  List<Path> paths = new ArrayList<>();
+  private List<Path> paths = new ArrayList<>();
+  private List<LogEntry> logEntries = new ArrayList<>();
   private double maxTime = 160.0;
 
   @FXML
@@ -198,12 +218,26 @@ public class Axel7FlashbackController extends BaseFlashbackController {
           System.out.println("Nearest point to click: " + nearestId + " at (" + nearestPoint.x + ", " + nearestPoint.y + ")");
         }
       });
+
+      InputStream logIs = App.class.getResourceAsStream("/data/factory_log.txt");
+      Scanner logScanner = new Scanner(logIs);
+      while (logScanner.hasNextLine()) {
+        String line = logScanner.nextLine();
+        int sep = line.indexOf(',');
+        if (sep != -1) {
+          String timeString = line.substring(0, sep);
+          String message = line.substring(sep + 1);
+          logEntries.add(new LogEntry(message, timeString));
+        }
+      }
     }
   }
 
   private void drawMapAtTime(double time) {
     GraphicsContext ctx = mapCanvas.getGraphicsContext2D();
     ctx.clearRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
+
+    System.out.println("Drawing map at time: " + time);
 
     for (int i = 0; i < paths.size(); i++) {
       Path path = paths.get(i);
@@ -220,6 +254,23 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
       ctx.fillOval(p.x - radius, p.y - radius, radius * 2, radius * 2);
     }
+
+    List<LogEntry> entriesToShow = new ArrayList<>();
+    for (LogEntry entry : logEntries) {
+      if (entry.time <= time) {
+        entriesToShow.add(entry);
+      }
+    }
+
+    entriesToShow.sort(Comparator.comparingDouble(e -> -e.time));
+
+    StringBuilder logText = new StringBuilder();
+    for (int i = 0; i < Math.min(7, entriesToShow.size()); i++) {
+      LogEntry entry = entriesToShow.get(i);
+      logText.append(entry.timeString).append(" — ").append(entry.message).append("\n\n");
+    }
+
+    factoryLog.setText(logText.toString());
   }
 
   @FXML

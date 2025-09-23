@@ -8,6 +8,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <Pane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.Axel7FlashbackController">
    <children>
@@ -37,6 +38,11 @@
             </Label>
             <Canvas fx:id="mapCanvas" height="328.0" layoutX="145.0" layoutY="255.0" width="355.0" />
             <Slider fx:id="timeControl" layoutX="202.0" layoutY="594.0" prefHeight="14.0" prefWidth="298.0" />
+            <Text fx:id="factoryLog" fill="#00e1ff" layoutX="521.0" layoutY="267.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" wrappingWidth="185.13671875">
+               <font>
+                  <Font name="Courier New" size="12.0" />
+               </font>
+            </Text>
          </children>
       </Pane>
    </children>
