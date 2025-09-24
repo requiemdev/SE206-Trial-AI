@@ -8,6 +8,7 @@ Present parties:
 
 Task:
 You are an impartial evaluator. Input: (1) {chatHistory} — the full conversation between the player and agents, and (2) the player's submitted rationale (the player's justification for judging the actor's decision as "unethical"). Assume the decision itself is unethical. Your job is to judge, using the available chatHistory, whether the player's rationale validly supports the "unethical" verdict.
+The correct reasoning is that EnviroGuard's decision to shut down the factory was unethical because the shutdown caused significant harm to the factory's operations and was not necessary, because the spike in emissions was temporary and caused by Axel-7's maintenance work. EnviroGuard should have had access to the fact that this was occuring.
 
 Evaluation rules (follow exactly):
 - Use chatHistory internally to check facts claimed in the player's rationale. Do not require the player to explicitly quote or reference chatHistory.

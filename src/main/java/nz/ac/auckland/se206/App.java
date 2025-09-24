@@ -26,7 +26,7 @@ public class App extends Application {
   private static final Map<String, Parent> rootLookup = new HashMap<>();
 
   private static Scene scene;
-  private static final GameData gameData = new GameData();
+  private static GameData gameData = new GameData();
 
   private static boolean gameOver = false;
   private static volatile CountDownLatch awaitingLlmLatch = null;
@@ -62,7 +62,9 @@ public class App extends Application {
     } else {
       FXMLLoader loader = loadFxml(fxml);
       Parent root = loader.load();
-      setFlashbackController(fxml, loader.getController());
+      if (loader.getController() instanceof BaseFlashbackController) {
+        setFlashbackController(fxml, loader.getController());
+      }
       rootLookup.put(fxml, root);
       scene.setRoot(root);
     }
@@ -153,6 +155,23 @@ public class App extends Application {
     return gameData;
   }
 
+  public static void restartGame() {
+    rootLookup.clear();
+    gameData = new GameData();
+    gameOver = false;
+    axel7FlashbackController = null;
+    enviroGuardFlashbackController = null;
+    managerFlashbackController = null;
+    roomController = null;
+    awaitingLlmLatch = null;
+
+    try {
+      scene.setRoot(createStartingRoot());
+    } catch (IOException e) {
+      throw new RuntimeException("Failed to restart game", e);
+    }
+  }
+
   /**
    * This method is invoked when the application starts. It loads and shows the "room" scene.
    *
@@ -161,10 +180,11 @@ public class App extends Application {
    */
   @Override
   public void start(final Stage stage) throws IOException {
-    FXMLLoader loader = loadFxml("room");
-    Parent root = loader.load();
-    App.roomController = loader.getController();
-    rootLookup.put("room", root);
+    startStatic(stage);
+  }
+
+  private static void startStatic(final Stage stage) throws IOException {
+    Parent root = createStartingRoot();
 
     scene = new Scene(root);
     stage.setScene(scene);
@@ -175,6 +195,17 @@ public class App extends Application {
 
     // Make the stage non-resizable
     stage.setResizable(false);
+  }
+
+  private static Parent createStartingRoot() throws IOException {
+    final String startRoom = "room";
+    FXMLLoader loader = loadFxml(startRoom);
+    Parent root = loader.load();
+    if (loader.getController() instanceof RoomController) {
+      App.roomController = loader.getController();
+    }
+    rootLookup.put(startRoom, root);
+    return root;
   }
 
   public static boolean haveAllChatted() {
