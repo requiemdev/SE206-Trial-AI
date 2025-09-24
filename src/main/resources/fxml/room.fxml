@@ -10,14 +10,14 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
+<Pane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
    <children>
       <ImageView fitHeight="610" fitWidth="865" layoutY="137.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/main_interrogation.jpg" />
          </image>
       </ImageView>
-      <Label layoutX="86" layoutY="77.0" text="Click on a character to hear their story and chat!">
+      <Label layoutX="108.0" layoutY="83.0" text="Click on a character to hear their story and chat!">
          <font>
             <Font size="32.0" />
          </font>
@@ -43,7 +43,7 @@
             </Label>
          </children>
       </StackPane>
-      <Button fx:id="guessButton" layoutX="682.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="47.0" prefWidth="139.0" text="Make a guess!">
+      <Button id="guessButton" fx:id="guessButton" layoutX="682.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="71.0" prefWidth="159.0" text="Make a guess!" textAlignment="CENTER" wrapText="true">
          <font>
             <Font size="18.0" />
          </font>
@@ -56,12 +56,12 @@
                   <Font size="36.0" />
                </font>
             </Label>
-            <Button fx:id="guessYesButton" layoutX="56.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessWrong" prefHeight="141.0" prefWidth="159.0" text="Yes">
+            <Button id="verdictButton" fx:id="guessYesButton" layoutX="56.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessWrong" prefHeight="141.0" prefWidth="159.0" text="Yes">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
-            <Button fx:id="guessNoButton" layoutX="417.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessRight" prefHeight="141.0" prefWidth="159.0" text="No">
+            <Button id="verdictButton" fx:id="guessNoButton" layoutX="417.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessRight" prefHeight="141.0" prefWidth="159.0" text="No">
                <font>
                   <Font size="36.0" />
                </font>
