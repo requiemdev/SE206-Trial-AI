@@ -7,7 +7,11 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.ArcTo?>
+<?import javafx.scene.shape.ClosePath?>
+<?import javafx.scene.shape.LineTo?>
+<?import javafx.scene.shape.MoveTo?>
+<?import javafx.scene.shape.Path?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
@@ -20,12 +24,24 @@
                   <Image url="@../images/manager-memory%20-cropped.png" />
                </image>
             </ImageView>
-            <Label layoutX="180.0" layoutY="38.0" text="Factory Manager Memory">
-               <font>
-                  <Font name="Berlin Sans FB" size="48.0" />
-               </font>
-            </Label>
-            <Rectangle fx:id="rules" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="153.0" layoutX="46.0" layoutY="544.0" onMouseClicked="#openEnvironmentalRulesPopup" opacity="0.0" stroke="BLACK" strokeType="INSIDE" style="-fx-cursor: hand;" width="377.0" />
+            <Path fx:id="bookShape" fill="#00ff2200" layoutX="175.0" layoutY="577.0" onMouseClicked="#openEnvironmentalRulesPopup" stroke="#00ff22" strokeLineCap="ROUND" strokeType="INSIDE" strokeWidth="5.0" style="-fx-cursor: hand;">
+                <elements>
+                    <MoveTo x="12.0" />
+                  <LineTo x="-125.0" y="70.0" />
+                  <ArcTo radiusX="300.0" radiusY="400.0" sweepFlag="true" x="-50.0" y="58.0" />
+                  <ArcTo radiusX="250.0" radiusY="500.0" sweepFlag="true" y="70.0" />
+                  <LineTo x="15.0" y="77.0" />
+                  <ArcTo radiusX="300.0" radiusY="500.0" sweepFlag="true" x="90.0" y="70.0" />
+                  <ArcTo radiusX="400.0" radiusY="200.0" sweepFlag="true" x="160.0" y="85.0" />
+                  <LineTo x="225.0" y="38.0" />
+                  <ArcTo radiusX="500.0" radiusY="90.0" sweepFlag="true" x="230.0" y="15.0" />
+                  <ArcTo radiusX="150.0" radiusY="90.0" x="160.0" />
+                  <ArcTo radiusX="100.0" radiusY="90.0" x="110.0" y="10.0" />
+                  <ArcTo radiusX="100.0" radiusY="50.0" x="60.0" y="-6.0" />
+                  <ArcTo radiusX="300.0" radiusY="500.0" x="10.0" />
+                    <ClosePath />
+                </elements>
+            </Path>
          </children>
       </Pane>
       <ImageView fx:id="flashbackImage" fitWidth="859.0" preserveRatio="true">
