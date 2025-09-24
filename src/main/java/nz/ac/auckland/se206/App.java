@@ -145,6 +145,15 @@ public class App extends Application {
     }
 
     ((Label) scene.getRoot().lookup("#verdict")).setText(verdict);
+
+    boolean gameResult = RoomController.getUserVerdict();
+
+    if (gameResult == true) {
+      ((Label) scene.getRoot().lookup("#result")).setText("You won!");
+    } else {
+      ((Label) scene.getRoot().lookup("#result")).setText("You lost!");
+    }
+
     gameOver = true;
   }
 

@@ -11,9 +11,14 @@
             <Font size="48.0" />
          </font>
       </Label>
-      <Label fx:id="verdict" alignment="CENTER" layoutX="14.0" layoutY="95.0" prefHeight="623.0" prefWidth="829.0" text="You didn't guess in time!" textAlignment="CENTER" wrapText="true">
+      <Label fx:id="verdict" alignment="CENTER" layoutX="14.0" layoutY="181.0" prefHeight="537.0" prefWidth="829.0" text="You didn't guess in time!" textAlignment="CENTER" wrapText="true">
          <font>
             <Font size="30.0" />
+         </font>
+      </Label>
+      <Label fx:id="result" layoutX="333.0" layoutY="89.0" text="You Lost!">
+         <font>
+            <Font size="48.0" />
          </font>
       </Label>
    </children>

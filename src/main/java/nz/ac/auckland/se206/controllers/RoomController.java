@@ -1,6 +1,7 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.io.StringReader;
 import java.util.Map;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
@@ -15,6 +16,9 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
+import javax.json.Json;
+import javax.json.JsonObject;
+import javax.json.JsonReader;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -46,7 +50,7 @@ public class RoomController {
   private boolean isFirstTimeInit = true;
   private boolean escapedInstructions = false;
   private boolean isGuessing = false;
-  private boolean guessedCorrect = false;
+  private static boolean guessedCorrect = false;
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -161,13 +165,6 @@ public class RoomController {
       return;
     }
 
-    // Handle their verdict
-    if (guessedCorrect) {
-      rationale += " I selected unethical";
-    } else {
-      rationale += " I selected ethical";
-    }
-
     try {
       // Setup chat completion request
       ChatCompletionRequest chatCompletionRequest =
@@ -192,7 +189,8 @@ public class RoomController {
           PromptEngineering.getPrompt(
               "verdict.txt", Map.of("chatHistory", chatHistoryBuilder.toString()));
       chatCompletionRequest.addMessage(new ChatMessage("system", prompt));
-      chatCompletionRequest.addMessage(new ChatMessage("user", rationale));
+      chatCompletionRequest.addMessage(
+          new ChatMessage("user", "The user's rationale is: " + rationale));
 
       // Create thread to run in background
       Task<Void> task =
@@ -205,9 +203,20 @@ public class RoomController {
 
               System.out.println(response);
 
+              JsonReader jsonReader = Json.createReader(new StringReader(response));
+              JsonObject jsonObject = jsonReader.readObject();
+              jsonReader.close();
+
+              String evaluation = jsonObject.getString("evaluation");
+              String explanation = jsonObject.getString("explanation");
+
+              if (evaluation.equals("incorrect")) {
+                guessedCorrect = false;
+              }
+
               Platform.runLater(
                   () -> {
-                    App.endGame(response);
+                    App.endGame(explanation);
                   });
 
               return null;
@@ -223,6 +232,10 @@ public class RoomController {
       System.err.println("Error sending LLM request: " + e.getMessage());
       e.printStackTrace();
     }
+  }
+
+  public static boolean getUserVerdict() {
+    return guessedCorrect;
   }
 
   /**
