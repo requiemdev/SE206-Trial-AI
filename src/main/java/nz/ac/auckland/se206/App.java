@@ -130,7 +130,7 @@ public class App extends Application {
     }
   }
 
-  public static void endGame(String verdict) {
+  public static void endGame(String title, String verdict) {
     if (gameOver) {
       return;
     }
@@ -142,14 +142,7 @@ public class App extends Application {
     }
 
     ((Label) scene.getRoot().lookup("#verdict")).setText(verdict);
-
-    boolean gameResult = RoomController.getUserVerdict();
-
-    if (gameResult == true) {
-      ((Label) scene.getRoot().lookup("#result")).setText("You won!");
-    } else {
-      ((Label) scene.getRoot().lookup("#result")).setText("You lost!");
-    }
+    ((Label) scene.getRoot().lookup("#result")).setText(title);
 
     gameOver = true;
   }

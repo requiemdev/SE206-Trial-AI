@@ -209,14 +209,21 @@ public class RoomController {
 
               String evaluation = jsonObject.getString("evaluation");
               String explanation = jsonObject.getString("explanation");
+              String title;
 
-              if (evaluation.equals("incorrect")) {
-                guessedCorrect = false;
+              if (evaluation.equals("correct") && guessedCorrect) {
+                title = "You won! You made the correct verdict and rationale!";
+              } else if (evaluation.equals("correct") && !guessedCorrect) {
+                title = "You lost! You made the wrong verdict";
+              } else if (evaluation.equals("incorrect") && guessedCorrect) {
+                title = "You lost! You made the correct verdict but the wrong rationale!";
+              } else {
+                title = "You lost! You made the wrong verdict";
               }
 
               Platform.runLater(
                   () -> {
-                    App.endGame(explanation);
+                    App.endGame(title, explanation);
                   });
 
               return null;
@@ -232,10 +239,6 @@ public class RoomController {
       System.err.println("Error sending LLM request: " + e.getMessage());
       e.printStackTrace();
     }
-  }
-
-  public static boolean getUserVerdict() {
-    return guessedCorrect;
   }
 
   /**
@@ -293,13 +296,13 @@ public class RoomController {
     isGuessing = true;
   }
 
-  @FXML
-  private void guessWrong(MouseEvent event) {
-    App.endGame("You guessed wrong!");
-  }
+  // @FXML
+  // private void guessWrong(MouseEvent event) {
+  //   App.endGame("You guessed wrong!");
+  // }
 
-  @FXML
-  private void guessRight(MouseEvent event) {
-    App.endGame("You guessed right!");
-  }
+  // @FXML
+  // private void guessRight(MouseEvent event) {
+  //   App.endGame("You guessed right!");
+  // }
 }
