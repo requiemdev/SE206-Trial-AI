@@ -4,18 +4,30 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label layoutX="288.0" layoutY="189.0" text="Game Ended!">
+      <Label layoutX="295.0" layoutY="29.0" text="Game Ended!">
          <font>
             <Font size="48.0" />
          </font>
       </Label>
-      <Label fx:id="verdict" alignment="CENTER" layoutX="-70.0" layoutY="334.0" prefWidth="1000.0" text="You didn't guess in time!" textAlignment="CENTER">
+      <Label fx:id="verdict" alignment="CENTER" layoutX="14.0" layoutY="237.0" prefHeight="481.0" prefWidth="829.0" text="You didn't guess in time!" textAlignment="CENTER" wrapText="true">
          <font>
-            <Font size="48.0" />
+            <Font size="30.0" />
          </font>
+      </Label>
+      <Label fx:id="result"
+             layoutX="0.0"
+             layoutY="89.0"
+             prefWidth="859.0"
+             prefHeight="153.0"
+             text="You Lost!"
+             textAlignment="CENTER"
+             alignment="CENTER"
+             wrapText="true">
+        <font>
+          <Font size="48.0" />
+        </font>
       </Label>
    </children>
 </Pane>

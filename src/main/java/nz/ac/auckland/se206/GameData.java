@@ -35,9 +35,9 @@ public class GameData {
   private static final int GUESSING_EXTENSION_SECONDS = 60;
 
   private final long startTimeNanos = System.nanoTime();
-  private final DynamicValue<String> timeString = new DynamicValue<>(
-      String.format("%d:%02d", GAME_DURATION_SECONDS / 60, GAME_DURATION_SECONDS % 60)
-  );
+  private final DynamicValue<String> timeString =
+      new DynamicValue<>(
+          String.format("%d:%02d", GAME_DURATION_SECONDS / 60, GAME_DURATION_SECONDS % 60));
 
   private final List<ChatEntry> globalChatHistory = new ArrayList<>();
 
@@ -71,7 +71,7 @@ public class GameData {
                     if (App.haveAllChatted()) {
                       Platform.runLater(App::forceOpenGuess);
                     } else {
-                      App.endGame("You didn't talk to all parties!");
+                      App.endGame("You Lose!", "You didn't talk to all parties!");
                     }
                     openedGuessing = true;
                   }
@@ -79,7 +79,8 @@ public class GameData {
 
                 if (secondsLeft <= 0) {
                   // If the time is up and the player didn't make a guess, end the game
-                  App.endGame("You didn't make a guess in time!");
+                  App.awaitLlmResponse();
+                  App.endGame("You Lose!", "You didn't make a guess in time!");
                 }
 
                 // Format the time string as "MM:SS"

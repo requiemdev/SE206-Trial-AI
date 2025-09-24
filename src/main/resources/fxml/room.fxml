@@ -2,6 +2,8 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -51,26 +53,23 @@
       <Pane fx:id="guessPopup" layoutX="107.0" layoutY="179.0" prefHeight="431.0" prefWidth="635.0">
          <children>
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="431.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="3.0" width="635.0" />
-            <Label layoutX="21.0" layoutY="52.0" text="Was EnviroGuard's reasoning ethical?">
+            <Label layoutX="32.0" layoutY="39.0" text="Was EnviroGuard's reasoning ethical?">
                <font>
                   <Font size="36.0" />
                </font>
             </Label>
-            <Button fx:id="guessYesButton" layoutX="56.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessWrong" prefHeight="141.0" prefWidth="159.0" text="Yes">
-               <font>
-                  <Font size="36.0" />
-               </font>
-            </Button>
-            <Button fx:id="guessNoButton" layoutX="417.0" layoutY="191.0" mnemonicParsing="false" onMouseClicked="#guessRight" prefHeight="141.0" prefWidth="159.0" text="No">
-               <font>
-                  <Font size="36.0" />
-               </font>
-            </Button>
             <Label fx:id="haveNotChattedLabel" layoutX="48.0" layoutY="116.0" text="You have not talked to all parties yet" textFill="RED" visible="false">
                <font>
                   <Font size="36.0" />
                </font>
             </Label>
+            <TextArea fx:id="rationaleTextArea" cache="true" layoutX="33.0" layoutY="236.0" prefHeight="165.0" prefWidth="569.0" promptText="Briefly explain your reasoning" wrapText="true">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </TextArea>
+            <ToggleButton fx:id="guessYesButton" layoutX="48.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="Yes" />
+            <ToggleButton fx:id="guessNoButton" layoutX="488.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="No" />
          </children>
       </Pane>
    </children>
