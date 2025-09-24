@@ -31,13 +31,13 @@ public class GameData {
     }
   }
 
-  private static final int GAME_DURATION_SECONDS = 300;
-  private static final int GUESSING_EXTENSION_SECONDS = 60;
+  private static final int GAME_DURATION_SECONDS = 20;
+  private static final int GUESSING_EXTENSION_SECONDS = 10;
 
   private final long startTimeNanos = System.nanoTime();
-  private final DynamicValue<String> timeString = new DynamicValue<>(
-      String.format("%d:%02d", GAME_DURATION_SECONDS / 60, GAME_DURATION_SECONDS % 60)
-  );
+  private final DynamicValue<String> timeString =
+      new DynamicValue<>(
+          String.format("%d:%02d", GAME_DURATION_SECONDS / 60, GAME_DURATION_SECONDS % 60));
 
   private final List<ChatEntry> globalChatHistory = new ArrayList<>();
 
