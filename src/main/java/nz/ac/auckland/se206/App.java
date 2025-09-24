@@ -3,6 +3,7 @@ package nz.ac.auckland.se206;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -28,7 +29,7 @@ public class App extends Application {
   private static final GameData gameData = new GameData();
 
   private static boolean gameOver = false;
-  private static boolean awaitingLlmResponse = false;
+  private static volatile CountDownLatch awaitingLlmLatch = null;
 
   private static Axel7FlashbackController axel7FlashbackController;
   private static EnviroGuardFlashbackController enviroGuardFlashbackController;
@@ -185,11 +186,25 @@ public class App extends Application {
         && enviroGuardFlashbackController.hasChatted();
   }
 
-  public static void updateAwaitingLlmResponse(boolean bool) {
-    awaitingLlmResponse = bool;
+  public static void startAwaitingLlmResponse() {
+    // Create a countdown latch with count 1 for 1 request
+    awaitingLlmLatch = new CountDownLatch(1);
   }
 
-  public static boolean getAwaitingLlmResponse() {
-    return awaitingLlmResponse;
+  public static void awaitLlmResponse() {
+    if (awaitingLlmLatch != null) {
+      try {
+        awaitingLlmLatch.await();
+      } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+      }
+    }
+  }
+
+  public static void finishAwaitingLlmResponse() {
+    if (awaitingLlmLatch != null) {
+      awaitingLlmLatch.countDown();
+      awaitingLlmLatch = null;
+    }
   }
 }

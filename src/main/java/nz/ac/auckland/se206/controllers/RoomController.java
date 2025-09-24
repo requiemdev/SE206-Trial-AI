@@ -228,7 +228,7 @@ public class RoomController {
 
               Platform.runLater(
                   () -> {
-                    App.updateAwaitingLlmResponse(false);
+                    App.finishAwaitingLlmResponse();
                     App.endGame(title, explanation);
                   });
 
@@ -238,11 +238,13 @@ public class RoomController {
 
       Thread thread = new Thread(task);
       thread.setDaemon(true);
-      App.updateAwaitingLlmResponse(true);
+      App.startAwaitingLlmResponse();
       thread.start();
     } catch (ApiProxyException e) {
+      App.finishAwaitingLlmResponse();
       throw new RuntimeException(e);
     } catch (Throwable e) {
+      App.finishAwaitingLlmResponse();
       System.err.println("Error sending LLM request: " + e.getMessage());
       e.printStackTrace();
     }
