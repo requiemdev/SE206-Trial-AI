@@ -21,7 +21,7 @@
          <children>
             <ImageView fitHeight="758.0" fitWidth="866.0" layoutY="-6.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../images/manager-memory%20-cropped.png" />
+                  <Image url="@../images/manager-memory-cropped.png" />
                </image>
             </ImageView>
             <Path fx:id="bookShape" fill="#00ff2200" layoutX="175.0" layoutY="577.0" onMouseClicked="#openEnvironmentalRulesPopup" stroke="#00ff22" strokeLineCap="ROUND" strokeType="INSIDE" strokeWidth="5.0" style="-fx-cursor: hand;">
@@ -49,7 +49,7 @@
             <Image url="@../images/factory_thing_1_cropped.png" />
          </image>
       </ImageView>
-      <ScrollPane fx:id="textPopup" layoutX="235.0" layoutY="190.0" onKeyPressed="#handleKeyPress" prefHeight="409.0" prefWidth="436.0" visible="false">
+      <ScrollPane fx:id="textPopup" layoutX="225.0" layoutY="180.0" onKeyPressed="#handleKeyPress" prefHeight="409.0" prefWidth="436.0" visible="false">
          <content>
             <AnchorPane minHeight="0.0" minWidth="0.0" onKeyPressed="#handleKeyPress" prefWidth="420.0">
                <children>
