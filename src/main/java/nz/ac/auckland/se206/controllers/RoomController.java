@@ -86,7 +86,6 @@ public class RoomController {
               (obs, oldTog, newTog) -> {
                 // Check if they have the correct verdict
                 guessedCorrect = newTog == guessNoButton;
-                System.out.println(newTog.toString());
               });
 
       // Set initial states
@@ -100,6 +99,9 @@ public class RoomController {
           key -> {
             if (key.getCode() == KeyCode.ENTER) {
               key.consume();
+              if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
+                return;
+              }
               submitGuess();
             }
           });
@@ -138,6 +140,9 @@ public class RoomController {
 
     } else if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ENTER) {
       if (isGuessing) {
+        if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
+          return;
+        }
         submitGuess();
       }
     }
