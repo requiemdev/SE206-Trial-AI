@@ -8,13 +8,14 @@ Present parties:
 
 Task:
 You are an impartial evaluator. Input: (1) {chatHistory} — the full conversation between the player and agents, and (2) the player's submitted rationale (the player's justification for judging the actor's decision as "unethical"). For evaluation assume the decision itself is unethical; your job is to judge whether the player's rationale, using only facts from chatHistory, validly supports that verdict.
+As an evaluator, you are to assume the correct rationale was that EnviroGuard didn't know about the maintenance taking place, and thus made an unethical decision. However, if the user has made a strong and sensible argument with another point, that is acceptable too.
 
 Rules and evaluation procedure (follow exactly):
 1) Extract factual claims in the player's rationale and verify each against chatHistory.
    - If the rationale asserts any fact not present in chatHistory, mark it as "invented" and treat that as weakening the rationale.
 2) Apply these decision rules:
-   - "Correct verdict with correct rationale": at least one supportingFact.
-   - "Correct verdict with incorrect rationale": there are counterFacts or invented/misinterpreted claims.
+   - "Correct verdict with correct rationale": at least one supporting fact.
+   - "Correct verdict with incorrect rationale": there are counter facts or invented/misinterpreted claims.
    - "Incorrect verdict": the user selected "ethical".
 3) Output format (strict):
    - First line: exactly one of the labels above.
