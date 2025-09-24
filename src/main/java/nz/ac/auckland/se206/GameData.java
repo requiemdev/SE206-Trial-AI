@@ -31,8 +31,8 @@ public class GameData {
     }
   }
 
-  private static final int GAME_DURATION_SECONDS = 20;
-  private static final int GUESSING_EXTENSION_SECONDS = 10;
+  private static final int GAME_DURATION_SECONDS = 300;
+  private static final int GUESSING_EXTENSION_SECONDS = 60;
 
   private final long startTimeNanos = System.nanoTime();
   private final DynamicValue<String> timeString =
@@ -79,6 +79,9 @@ public class GameData {
 
                 if (secondsLeft <= 0) {
                   // If the time is up and the player didn't make a guess, end the game
+                  if (App.getAwaitingLlmResponse()) {
+                    Thread.sleep(5000);
+                  }
                   App.endGame("You Lose!", "You didn't make a guess in time!");
                 }
 

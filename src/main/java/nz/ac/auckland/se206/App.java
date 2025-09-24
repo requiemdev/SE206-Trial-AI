@@ -28,6 +28,7 @@ public class App extends Application {
   private static final GameData gameData = new GameData();
 
   private static boolean gameOver = false;
+  private static boolean awaitingLlmResponse = false;
 
   private static Axel7FlashbackController axel7FlashbackController;
   private static EnviroGuardFlashbackController enviroGuardFlashbackController;
@@ -182,5 +183,13 @@ public class App extends Application {
         && managerFlashbackController.hasChatted()
         && enviroGuardFlashbackController != null
         && enviroGuardFlashbackController.hasChatted();
+  }
+
+  public static void updateAwaitingLlmResponse(boolean bool) {
+    awaitingLlmResponse = bool;
+  }
+
+  public static boolean getAwaitingLlmResponse() {
+    return awaitingLlmResponse;
   }
 }

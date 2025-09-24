@@ -223,6 +223,7 @@ public class RoomController {
 
               Platform.runLater(
                   () -> {
+                    App.updateAwaitingLlmResponse(false);
                     App.endGame(title, explanation);
                   });
 
@@ -232,6 +233,7 @@ public class RoomController {
 
       Thread thread = new Thread(task);
       thread.setDaemon(true);
+      App.updateAwaitingLlmResponse(true);
       thread.start();
     } catch (ApiProxyException e) {
       throw new RuntimeException(e);
