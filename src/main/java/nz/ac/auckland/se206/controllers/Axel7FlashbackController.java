@@ -110,6 +110,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML private Label timeLabel;
 
   private boolean firstInit = true;
+  private boolean firstTimeSliding = true;
 
   private List<Path> paths = new ArrayList<>();
   private List<LogEntry> logEntries = new ArrayList<>();
@@ -292,6 +293,14 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
       returnToMainScene();
+    }
+  }
+  
+  @FXML
+  public void sliderMoved() {
+    if (firstTimeSliding) {
+      addChatMessage("Axel-7", "You can use this slider to explore the factory log and see where I was throughout the day.");
+      firstTimeSliding = false;
     }
   }
 

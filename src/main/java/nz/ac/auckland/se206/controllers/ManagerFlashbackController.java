@@ -42,6 +42,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   private boolean inPopup = false;
   private boolean firstInit = true;
   private String environmentalLaws;
+  private boolean firstTimeOpeningPopup = true;
 
   @FXML
   public void initialize() {
@@ -161,6 +162,10 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   public void openEnvironmentalRulesPopup() {
     if (inPopup || isChatOpen()) {
       return;
+    }
+    if (firstTimeOpeningPopup) {
+      addChatMessage("Manager", "Here are the environmental laws you should know about.");
+      firstTimeOpeningPopup = false;
     }
 
     this.blurFlashback();
