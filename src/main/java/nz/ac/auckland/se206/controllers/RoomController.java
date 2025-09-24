@@ -228,8 +228,8 @@ public class RoomController {
 
               Platform.runLater(
                   () -> {
-                    App.finishAwaitingLlmResponse();
                     App.endGame(title, explanation);
+                    App.finishAwaitingLlmResponse();
                   });
 
               return null;
