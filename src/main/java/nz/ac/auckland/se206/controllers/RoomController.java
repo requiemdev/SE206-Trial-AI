@@ -215,6 +215,8 @@ public class RoomController {
               String evaluation = jsonObject.getString("evaluation");
               String explanation = jsonObject.getString("explanation");
               String title;
+              //String evaluation = "correct";
+              //String explanation = "Debug mode - no explanation provided";
 
               if (evaluation.equals("correct") && guessedCorrect) {
                 title = "You won! You made the correct verdict and rationale!";
