@@ -35,6 +35,8 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
  * chat with customers and guess their profession.
  */
 public class RoomController {
+  private static boolean guessedCorrect = false;
+
   @FXML private Pane root;
   @FXML private Rectangle rectManager;
   @FXML private Rectangle rectControlPanel;
@@ -52,7 +54,6 @@ public class RoomController {
   private boolean isFirstTimeInit = true;
   private boolean escapedInstructions = false;
   private boolean isGuessing = false;
-  private static boolean guessedCorrect = false;
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -217,8 +218,6 @@ public class RoomController {
               String evaluation = jsonObject.getString("evaluation");
               String explanation = jsonObject.getString("explanation");
               String title;
-              // String evaluation = "correct";
-              // String explanation = "Debug mode - no explanation provided";
 
               if (evaluation.equals("correct") && guessedCorrect) {
                 title = "You made the correct verdict and rationale!";
@@ -276,7 +275,6 @@ public class RoomController {
       return;
     }
     Rectangle clickedRectangle = (Rectangle) event.getSource();
-    // context.handleRectangleClick(event, clickedRectangle.getId());
     if (clickedRectangle.getId().equals("rectControlPanel")) {
       App.openEnviroguardFlashback(event);
     } else if (clickedRectangle.getId().equals("rectRobot")) {
@@ -288,6 +286,7 @@ public class RoomController {
 
   @FXML
   private void openGuessPopup(MouseEvent event) {
+    // Only open if haven't already escaped instructions
     if (!escapedInstructions || isGuessing) {
       return;
     }
@@ -296,6 +295,7 @@ public class RoomController {
       App.endGame("You Lose!", "You didn't talk to all parties!");
     }
 
+    // Show guess popup and hide other elements
     rationaleTextArea.setVisible(true);
     guessNoButton.setVisible(true);
     guessYesButton.setVisible(true);
@@ -305,16 +305,6 @@ public class RoomController {
     guessPopup.setVisible(true);
     isGuessing = true;
   }
-
-  // @FXML
-  // private void guessWrong(MouseEvent event) {
-  //   App.endGame("You guessed wrong!");
-  // }
-
-  // @FXML
-  // private void guessRight(MouseEvent event) {
-  //   App.endGame("You guessed right!");
-  // }
 
   public void updateGuessButtonState() {
     boolean state = !App.haveAllChatted();

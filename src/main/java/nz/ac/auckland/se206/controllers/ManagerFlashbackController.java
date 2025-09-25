@@ -131,11 +131,13 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   public void handleKeyPress(KeyEvent keyEvent) {
     System.out.println("Key pressed: " + keyEvent.getCode());
 
+    // Handle key presses in chats
     if (isChatOpen()) {
       handleChatKeyPress(keyEvent);
       return;
     }
 
+    // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
       if (inPopup) {
         closePopup();
@@ -163,11 +165,15 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     if (inPopup || isChatOpen()) {
       return;
     }
+
+    // Only show the environmental laws in chat the first time the popup is opened
     if (firstTimeOpeningPopup) {
-      addChatMessage("Manager Memory", "The environmental laws are as follows: \n" + environmentalLaws);
+      addChatMessage(
+          "Manager Memory", "The environmental laws are as follows: \n" + environmentalLaws);
       firstTimeOpeningPopup = false;
     }
 
+    // Show the popup
     this.blurFlashback();
     textPopup.setVisible(true);
     textPopup.requestFocus();

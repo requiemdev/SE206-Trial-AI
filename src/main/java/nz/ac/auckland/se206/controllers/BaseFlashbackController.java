@@ -9,7 +9,11 @@ import java.util.List;
 import java.util.Map;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Control;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -432,6 +436,7 @@ public abstract class BaseFlashbackController {
 
                 System.out.println(choice.getChatMessage().getContent());
 
+                // Update the UI in the JavaFX Application Thread
                 Platform.runLater(
                     () -> {
                       addChatMessage(characterName, choice.getChatMessage().getContent());
@@ -474,6 +479,7 @@ public abstract class BaseFlashbackController {
       String content = new String(inputStream.readAllBytes());
       String[] base = content.split("\n");
 
+      // Trim whitespace and ignore empty lines
       List<String> res = new ArrayList<>();
       for (String line : base) {
         if (!line.trim().isEmpty()) {
@@ -522,6 +528,7 @@ public abstract class BaseFlashbackController {
     if (idx >= flashbackSequence.getFrames().size()
         && this.currentFrameIndex < flashbackSequence.getFrames().size()) {
       if (nextFrameButton != null) {
+        // Disable the next frame button if we are at the end
         nextFrameButton.setDisable(true);
         nextFrameButton.setVisible(false);
       }

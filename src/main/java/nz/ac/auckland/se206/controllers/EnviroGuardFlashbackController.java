@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Random;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -28,7 +27,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class EnviroGuardFlashbackController extends BaseFlashbackController {
   private final boolean isFlashbackOver = true;
@@ -91,13 +89,18 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
       FlashbackSequence sequence = new FlashbackSequence();
       sequence.addFrame(new FlashbackFrame("/images/enviroguard-temp-1.png", lines.get(0)));
-      sequence.addFrame(new FlashbackFrame("/images/enviroguard-temp-2.png", lines.get(1) + " Click on my icon if you want to chat!"));
+      sequence.addFrame(
+          new FlashbackFrame(
+              "/images/enviroguard-temp-2.png",
+              lines.get(1) + " Click on my icon if you want to chat!"));
 
       // Setup the base flashback info
       this.initialiseFlashback(
-          "/images/trial_ai_enviroguard.jpg", "enviroguard.txt",
-          "EnviroGuard", sequence, nextButton
-      );
+          "/images/trial_ai_enviroguard.jpg",
+          "enviroguard.txt",
+          "EnviroGuard",
+          sequence,
+          nextButton);
 
       addChatMessage("EnviroGuard", lines.get(0) + " " + lines.get(1));
     }
@@ -109,11 +112,13 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
   public void handleKeyPress(KeyEvent keyEvent) {
     System.out.println("Key pressed: " + keyEvent.getCode());
 
+    // Handle key presses in chats
     if (isChatOpen()) {
       handleChatKeyPress(keyEvent);
       return;
     }
 
+    // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
       if (inPopup) {
         closePopup();
@@ -133,10 +138,12 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
   @FXML
   public void openEnvironmentalRulesPopup() {
+    // do nothing if already in a popup or chat is open
     if (inPopup || isChatOpen()) {
       return;
     }
 
+    // Show the popup
     this.enableBlur();
     textPopup.setVisible(true);
     textPopup.requestFocus();
@@ -152,10 +159,12 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
   @FXML
   public void openFactoryLogPopup() {
+    // do nothing if already in a popup or chat is open
     if (inPopup || isChatOpen()) {
       return;
     }
 
+    // Show the popup
     this.enableBlur();
     textPopup.setVisible(true);
     textPopup.requestFocus();
@@ -184,7 +193,10 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
     // If it's the first time this is being opened
     if (firstLineChartOpen) {
-      addChatMessage("EnviroGuard Memory", "The emission data shows a significant rise in pollutants around the time of the incident.");
+      addChatMessage(
+          "EnviroGuard Memory",
+          "The emission data shows a significant rise in pollutants around the time of the"
+              + " incident.");
       firstLineChartOpen = false;
 
       // Create data
@@ -278,8 +290,11 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
   @Override
   protected void littleGuyClicked(MouseEvent mouseEvent) {
-    if (isFlashbackOngoing()) return;
+    if (isFlashbackOngoing()) {
+      return;
+    }
 
+    // Handle mouse click on chat icon
     if (mouseEvent.getButton() == MouseButton.PRIMARY) {
       if (!inPopup) {
         System.out.println("Opening chat from EnviroGuard Flashback");
