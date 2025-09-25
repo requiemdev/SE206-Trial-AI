@@ -54,7 +54,9 @@ public class RoomController {
   private boolean escapedInstructions = false;
   private boolean isGuessing = false;
   private static boolean guessedCorrect = false;
+  // Ensure that LLM submit only runs once
   private final AtomicBoolean timeExpiredHandled = new AtomicBoolean(false);
+  private final AtomicBoolean submitInProgress = new AtomicBoolean(false);
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -161,22 +163,30 @@ public class RoomController {
   private void submitGuess(boolean isForced) {
     String rationale = getRationaleText();
 
+    // Ensure only one submit runs at a time
+    if (!submitInProgress.compareAndSet(false, true)) {
+      System.out.println("submit already in progress, ignoring duplicate request");
+      return;
+    }
+
     guessYesButton.setDisable(true);
     guessNoButton.setDisable(true);
     rationaleTextArea.setDisable(true);
 
     if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
       App.endGame("You lost!", "You didn't make a verdict in time!");
+      submitInProgress.set(false);
       return;
     }
 
     if (rationale.isBlank() && isForced) {
-      // do nothing
+      // do nothing (forced allows blank)
     } else if (rationale.isBlank()) {
       System.out.println("Blank");
       guessYesButton.setDisable(false);
       guessNoButton.setDisable(false);
       rationaleTextArea.setDisable(false);
+      submitInProgress.set(false);
       return;
     }
 
@@ -242,6 +252,8 @@ public class RoomController {
                   () -> {
                     App.endGame(title, explanation);
                     App.finishAwaitingLlmResponse();
+                    // Reset submit guard when LLM response handling is complete
+                    submitInProgress.set(false);
                   });
 
               return null;
@@ -254,9 +266,11 @@ public class RoomController {
       thread.start();
     } catch (ApiProxyException e) {
       App.finishAwaitingLlmResponse();
+      submitInProgress.set(false);
       throw new RuntimeException(e);
     } catch (Throwable e) {
       App.finishAwaitingLlmResponse();
+      submitInProgress.set(false);
       System.err.println("Error sending LLM request: " + e.getMessage());
       e.printStackTrace();
     }
