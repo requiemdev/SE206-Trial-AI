@@ -182,8 +182,9 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
     lineChartPopup.requestFocus();
     inPopup = true;
 
-    // If it's the first time this is being ope
+    // If it's the first time this is being opened
     if (firstLineChartOpen) {
+      addChatMessage("EnviroGuard Memory", "The emission data shows a significant rise in pollutants around the time of the incident.");
       firstLineChartOpen = false;
 
       // Create data
