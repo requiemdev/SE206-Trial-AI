@@ -18,7 +18,6 @@
          </image>
       </ImageView>
       <Button fx:id="nextButton" layoutX="580.0" layoutY="670.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="120.0" styleClass="neon-secondary" text="Next" textFill="#000000" />
-      <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
       <Pane fx:id="blurArea" prefHeight="738.0" prefWidth="859.0">
          <children>
             <ImageView fitHeight="1026.0" fitWidth="1030.0" layoutX="-83.0" layoutY="-99.0" pickOnBounds="true" preserveRatio="true">
@@ -55,5 +54,7 @@
             </Label>
          </children>
       </Pane>
+      <!-- Move the timer include to the end so it is on top -->
+      <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
    </children>
 </Pane>
