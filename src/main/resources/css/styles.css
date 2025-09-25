@@ -53,7 +53,7 @@
 .neon-secondary {
   -fx-background-color: rgba(236, 72, 153, 0.2); /* pink-400/20 */
   -fx-border-color: #ec4899; /* pink-400 */
-  -fx-text-fill: #f9a8d4; /* pink-100 */
+  -fx-text-fill: #ef5faf; /* pink-100 */
   -fx-border-width: 2;
   -fx-background-radius: 12;
   -fx-border-radius: 12;
@@ -245,6 +245,24 @@
     rgba(236, 72, 153, 0.5)
   );
   -fx-effect: dropshadow(gaussian, #ec4899ff, 24, 0.8, 0, 0);
+}
+
+.toggle-button.neon-secondary:disabled,
+.button.neon-secondary:disabled {
+  /* stronger, readable pink background when disabled */
+  -fx-background-color: linear-gradient(
+    from 0% 0% to 100% 100%,
+    rgba(236, 72, 153, 0.45),
+    rgba(236, 72, 153, 0.35)
+  );
+  -fx-border-color: #ec4899;
+  -fx-border-width: 2;
+  -fx-background-radius: 12;
+  -fx-border-radius: 12;
+  -fx-text-fill: #ffffff;
+  -fx-opacity: 0.7; /* avoid default dimming */
+
+  -fx-effect: dropshadow(gaussian, #ec489955, 8, 0.4, 0, 0);
 }
 
 .text-area {

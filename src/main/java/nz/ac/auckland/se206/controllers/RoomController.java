@@ -324,4 +324,8 @@ public class RoomController {
       guessButton.setText("Make a guess!");
     }
   }
+
+  public void timeExpiredSubmitGuess() {
+    submitGuess();
+  }
 }
