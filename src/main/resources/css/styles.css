@@ -257,3 +257,56 @@
   -fx-background-radius: 8;
   -fx-prompt-text-fill: #64748b;
 }
+
+/* Dark scroll bar for all ScrollPane */
+.scroll-pane .scroll-bar:vertical,
+.scroll-pane .scroll-bar:horizontal {
+  -fx-background-color: #23272e;
+}
+
+/* Dark thumb (the draggable part) */
+.scroll-pane .thumb {
+  -fx-background-color: #334155;
+  -fx-background-radius: 8;
+}
+
+/* Dark track (the area behind the thumb) */
+.scroll-pane .track {
+  -fx-background-color: #23272e;
+  -fx-background-radius: 8;
+}
+
+/* Optional: darken increment/decrement buttons */
+.scroll-pane .increment-button,
+.scroll-pane .decrement-button {
+  -fx-background-color: #23272e;
+}
+
+/* Rounded corners and no border for ScrollPane */
+.scroll-pane {
+  -fx-background-radius: 12;
+  -fx-border-radius: 12;
+  -fx-border-width: 0;
+  -fx-background-color: #23272e;
+  -fx-padding: 0;
+}
+
+/* Also round the viewport and content area */
+.scroll-pane .viewport {
+  -fx-background-radius: 12;
+  -fx-background-color: #23272e;
+}
+
+/* Remove any stroke from the scroll bar track and thumb */
+.scroll-pane .track,
+.scroll-pane .thumb {
+  -fx-background-radius: 8;
+  -fx-border-width: 0;
+}
+
+/* Remove border from increment/decrement buttons */
+.scroll-pane .increment-button,
+.scroll-pane .decrement-button {
+  -fx-background-radius: 8;
+  -fx-border-width: 0;
+}

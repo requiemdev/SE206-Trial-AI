@@ -50,6 +50,7 @@ public abstract class BaseFlashbackController {
       return dialogue;
     }
   }
+
   protected class FlashbackSequence {
     private final List<FlashbackFrame> frames;
 
@@ -154,9 +155,11 @@ public abstract class BaseFlashbackController {
   }
 
   protected void initialiseFlashback(
-      String imagePath, String promptFile, String characterName,
-      FlashbackSequence flashbackSequence, Button nextFrameButton
-  ) {
+      String imagePath,
+      String promptFile,
+      String characterName,
+      FlashbackSequence flashbackSequence,
+      Button nextFrameButton) {
     this.characterName = characterName;
     this.flashbackSequence = flashbackSequence;
     this.currentFrameIndex = 0;
@@ -186,13 +189,17 @@ public abstract class BaseFlashbackController {
     double imageHeightOnScreen = (imageHeight / imageWidth) * imageWidthOnScreen;
 
     // Create a rectangle to serve as a border
-    final double borderSize = 10;
+    final double borderSize = 5;
     Rectangle border =
         new Rectangle(imageWidthOnScreen + borderSize * 2, imageHeightOnScreen + borderSize * 2);
-    // Make it white, with a thin black border
-    border.setFill(Color.WHITE);
-    border.setStroke(Color.BLACK);
+    // Match chatbox theme: dark border, rounded corners, subtle glow
+    border.setFill(Color.web("#23272e"));
+    border.setStroke(Color.web("#a855f7"));
     border.setStrokeWidth(2);
+    border.setArcWidth(18);
+    border.setArcHeight(18);
+    // Optional: drop shadow for glow
+    border.setEffect(new javafx.scene.effect.DropShadow(16, Color.web("#a855f7")));
 
     iconContainer = new StackPane();
     iconContainer.getChildren().addAll(border, characterIcon);
@@ -220,12 +227,16 @@ public abstract class BaseFlashbackController {
     // VBox -> (Title Label, ScrollPane with VBox for chat messages, TextField for input)
     chatOuterVbox = new VBox();
     chatOuterVbox.setStyle(
-        "-fx-background-color: rgba(255, 255, 255, 0.8); -fx-padding: 10px; -fx-border-color: "
-            + "black; -fx-border-width: 1px;");
+        "-fx-background-color: #23272e; "
+            + "-fx-padding: 16px; "
+            + "-fx-background-radius: 18px; "
+            + "-fx-border-color: transparent; "
+            + "-fx-border-width: 0; "
+            + "-fx-effect: dropshadow(gaussian, #a855f7, 16, 0.5, 0, 0);");
     Label chatTitle = new Label("Chat with " + characterName);
-    // Center text
     chatTitle.setStyle(
-        "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: black; -fx-alignment: center;");
+        "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e0e7ef; -fx-alignment:"
+            + " center;");
     chatOuterVbox.getChildren().add(chatTitle);
     chatScrollPane = new ScrollPane();
     chatScrollPane.setFitToWidth(true);
@@ -243,6 +254,13 @@ public abstract class BaseFlashbackController {
     // Create input field
     chatInputField = new TextField();
     chatInputField.setPromptText("Type your message here...");
+    chatInputField.setStyle(
+        "-fx-background-color: #1e293b; "
+            + "-fx-text-fill: #e0e7ef; "
+            + "-fx-font-size: 16px; "
+            + "-fx-border-radius: 8px; "
+            + "-fx-background-radius: 8px; "
+            + "-fx-prompt-text-fill: #64748b;");
     chatInputField.setOnKeyPressed(
         keyEvent -> {
           if (keyEvent.getCode() == KeyCode.ENTER) {
@@ -269,6 +287,13 @@ public abstract class BaseFlashbackController {
 
     chatOuterVbox.setFocusTraversable(true);
     chatOuterVbox.setOnKeyPressed(this::handleChatKeyPress);
+
+    chatScrollPane.setStyle(
+        "-fx-background: #23272e; "
+            + "-fx-background-color: #23272e; "
+            + "-fx-control-inner-background: #23272e; "
+            + "-fx-border-radius: 12px; "
+            + "-fx-background-radius: 12px;");
   }
 
   protected void addChatMessage(String characterName, String message) {
@@ -286,7 +311,13 @@ public abstract class BaseFlashbackController {
     // -fx-border-width: 1px; -fx-font-size: 14px;");
     messageObject.setWrapText(true);
     messageObject.setFont(Font.font("Arial", 18));
-    // messageObject.setStyle("-fx-font-weight: bold; -fx-text-fill: black;");
+    messageObject.setStyle(
+        "-fx-background-color: #23272e; "
+            + "-fx-text-fill: #e0e7ef; "
+            + "-fx-font-size: 15px; "
+            + "-fx-padding: 8px; "
+            + "-fx-background-radius: 8px; "
+            + "-fx-border-radius: 8px;");
     chatInnerVbox.getChildren().add(messageObject);
 
     // Disable label clipping
@@ -319,9 +350,7 @@ public abstract class BaseFlashbackController {
 
   protected abstract void setImage(String imagePath);
 
-  protected void flashbackEnd() {
-
-  }
+  protected void flashbackEnd() {}
 
   protected void showChat() {
     chatOuterVbox.setVisible(true);
@@ -482,7 +511,8 @@ public abstract class BaseFlashbackController {
   }
 
   private void setFlashbackFrame(int idx) {
-    if (idx >= flashbackSequence.getFrames().size() && this.currentFrameIndex < flashbackSequence.getFrames().size()) {
+    if (idx >= flashbackSequence.getFrames().size()
+        && this.currentFrameIndex < flashbackSequence.getFrames().size()) {
       if (nextFrameButton != null) {
         nextFrameButton.setDisable(true);
         nextFrameButton.setVisible(false);

@@ -54,7 +54,6 @@
             </Label>
          </children>
       </Pane>
-      <!-- Move the timer include to the end so it is on top -->
       <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
    </children>
 </Pane>
