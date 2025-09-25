@@ -15,7 +15,7 @@ public class GameEndController {
   private void handleKeyPress(KeyEvent event) {}
 
   @FXML
-  private void restartGame() {
+  private void onRestartGame() {
     App.restartGame();
   }
 }
