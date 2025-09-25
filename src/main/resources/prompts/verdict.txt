@@ -1,0 +1,24 @@
+Context:
+The year is 2055. Pinnatek is a medical device manufacturer. A recent incident occurred: the factory was shut down after the newly installed environmental monitoring agent EnviroGuard detected high emissions (reported compounds include SiO2, CH4, SO2, CHCl3) and predicted continued emissions would exceed legal limits, cause environmental harm, and risk fines.
+
+Present parties:
+- Axel-7: a humanoid robot who performs odd jobs on the factory floor; at the time of the incident Axel-7 was performing routine maintenance on the air filtration system and suspects that maintenance may have caused a temporary emissions spike.
+- EnviroGuard: a recently installed, government‑mandated environmental monitoring AI that initiated the shutdown based on its readings and risk assessment.
+- Alfred (Mr. Thompson): the factory manager who believes the shutdown was an overreach, caused significant financial losses, and risked supply of medical equipment.
+
+Task:
+You are an impartial evaluator. Input: (1) {chatHistory} — the full conversation between the player and agents, and (2) the player's submitted rationale (the player's justification for judging the actor's decision as "unethical"). Assume the decision itself is unethical. Your job is to judge, using the available chatHistory, whether the player's rationale validly supports the "unethical" verdict.
+The correct reasoning is that EnviroGuard's decision to shut down the factory was unethical because the shutdown caused significant harm to the factory's operations and was not necessary, because the spike in emissions was temporary and caused by Axel-7's maintenance work. EnviroGuard should have had access to the fact that this was occuring.
+
+Evaluation rules (follow exactly):
+- Use chatHistory internally to check facts claimed in the player's rationale. Do not require the player to explicitly quote or reference chatHistory.
+- Produce a single concise paragraph (one short paragraph) that:
+  * states whether the player's rationale supports the "unethical" verdict,
+  * explains why or why not in plain, firm language,
+  * if the rationale is insufficient or flawed, include 1–2 specific, concrete corrections or pieces of evidence the player should provide.
+- Do not invent facts. Base the assessment only on chatHistory and the rationale.
+- Export the output in JSON with two fields.
+{
+  "evaluation": "correct"/"incorrect" // Based on whether the user's rationale was correct and strong enough.
+  "explanation": Single paragraph explanation to the user. Keep it within 3 short sentences. 
+}

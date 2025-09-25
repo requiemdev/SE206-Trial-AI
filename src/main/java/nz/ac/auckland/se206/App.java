@@ -3,6 +3,7 @@ package nz.ac.auckland.se206;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -25,13 +26,15 @@ public class App extends Application {
   private static final Map<String, Parent> rootLookup = new HashMap<>();
 
   private static Scene scene;
-  private static final GameData gameData = new GameData();
+  private static GameData gameData = new GameData();
 
   private static boolean gameOver = false;
+  private static volatile CountDownLatch awaitingLlmLatch = null;
 
   private static Axel7FlashbackController axel7FlashbackController;
   private static EnviroGuardFlashbackController enviroGuardFlashbackController;
   private static ManagerFlashbackController managerFlashbackController;
+  private static RoomController roomController;
 
   /**
    * The main method that launches the JavaFX application.
@@ -59,7 +62,9 @@ public class App extends Application {
     } else {
       FXMLLoader loader = loadFxml(fxml);
       Parent root = loader.load();
-      setFlashbackController(fxml, loader.getController());
+      if (loader.getController() instanceof BaseFlashbackController) {
+        setFlashbackController(fxml, loader.getController());
+      }
       rootLookup.put(fxml, root);
       scene.setRoot(root);
     }
@@ -121,19 +126,15 @@ public class App extends Application {
 
     try {
       TextToSpeech.stopSpeaking();
-      FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/room.fxml"));
-      Parent root = loader.load();
-
-      RoomController roomController = loader.getController();
-      roomController.configureForcedGuess();
-
-      scene.setRoot(root);
-    } catch (IOException e) {
+      Parent cachedRoot = rootLookup.get("room");
+      scene.setRoot(cachedRoot);
+      App.roomController.configureForcedGuess();
+    } catch (Exception e) {
       throw new RuntimeException("Failed to open room scene", e);
     }
   }
 
-  public static void endGame(String verdict) {
+  public static void endGame(String title, String verdict) {
     if (gameOver) {
       return;
     }
@@ -145,11 +146,30 @@ public class App extends Application {
     }
 
     ((Label) scene.getRoot().lookup("#verdict")).setText(verdict);
+    ((Label) scene.getRoot().lookup("#result")).setText(title);
+
     gameOver = true;
   }
 
   public static GameData getGameData() {
     return gameData;
+  }
+
+  public static void restartGame() {
+    rootLookup.clear();
+    gameData = new GameData();
+    gameOver = false;
+    axel7FlashbackController = null;
+    enviroGuardFlashbackController = null;
+    managerFlashbackController = null;
+    roomController = null;
+    awaitingLlmLatch = null;
+
+    try {
+      scene.setRoot(createStartingRoot());
+    } catch (IOException e) {
+      throw new RuntimeException("Failed to restart game", e);
+    }
   }
 
   /**
@@ -160,8 +180,12 @@ public class App extends Application {
    */
   @Override
   public void start(final Stage stage) throws IOException {
-    Parent root = loadFxml("room").load();
-    rootLookup.put("room", root);
+    startStatic(stage);
+  }
+
+  private static void startStatic(final Stage stage) throws IOException {
+    Parent root = createStartingRoot();
+
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();
@@ -173,6 +197,17 @@ public class App extends Application {
     stage.setResizable(false);
   }
 
+  private static Parent createStartingRoot() throws IOException {
+    final String startRoom = "room";
+    FXMLLoader loader = loadFxml(startRoom);
+    Parent root = loader.load();
+    if (loader.getController() instanceof RoomController) {
+      App.roomController = loader.getController();
+    }
+    rootLookup.put(startRoom, root);
+    return root;
+  }
+
   public static boolean haveAllChatted() {
     return axel7FlashbackController != null
         && axel7FlashbackController.hasChatted()
@@ -180,5 +215,27 @@ public class App extends Application {
         && managerFlashbackController.hasChatted()
         && enviroGuardFlashbackController != null
         && enviroGuardFlashbackController.hasChatted();
+  }
+
+  public static void startAwaitingLlmResponse() {
+    // Create a countdown latch with count 1 for 1 request
+    awaitingLlmLatch = new CountDownLatch(1);
+  }
+
+  public static void awaitLlmResponse() {
+    if (awaitingLlmLatch != null) {
+      try {
+        awaitingLlmLatch.await();
+      } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+      }
+    }
+  }
+
+  public static void finishAwaitingLlmResponse() {
+    if (awaitingLlmLatch != null) {
+      awaitingLlmLatch.countDown();
+      awaitingLlmLatch = null;
+    }
   }
 }

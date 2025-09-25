@@ -228,8 +228,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
             baseVal = elt * high[chemical] + (1 - elt) * baselines[chemical];
           }
 
-          data[chemical][t] = Math.max(0,
-              rng.nextGaussian() * standardDeviation[chemical] + baseVal);
+          data[chemical][t] =
+              Math.max(0, rng.nextGaussian() * standardDeviation[chemical] + baseVal);
         }
 
         int totalSeconds = 14 * 3600 + 13 * 60 + 20 * (t - 15);
