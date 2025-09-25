@@ -233,7 +233,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
               Math.max(0, rng.nextGaussian() * standardDeviation[chemical] + baseVal);
         }
 
-        int totalSeconds = 14 * 3600 + 13 * 60 + 20 * (t - 15);
+        int totalSeconds = 11 * 3600 + 21 * 60 + 20 * t - 40;
         int hours = totalSeconds / 3600;
         int minutes = (totalSeconds - (hours * 3600)) / 60;
         int seconds = totalSeconds % 60;
