@@ -376,6 +376,7 @@ public abstract class BaseFlashbackController {
 
   protected void onQuestionAsked() {
     this.chatted = true;
+    App.getRoomController().updateGuessButtonState();
   }
 
   public boolean hasChatted() {

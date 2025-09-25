@@ -45,7 +45,7 @@
             </Label>
          </children>
       </StackPane>
-      <Button id="guessButton" fx:id="guessButton" layoutX="633.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="71.0" prefWidth="208.0" styleClass="neon-secondary" text="Make a guess!" textAlignment="CENTER" wrapText="true">
+      <Button id="guessButton" fx:id="guessButton" layoutX="633.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="71.0" prefWidth="208.0" styleClass="neon-secondary" text="Talk to all parties first!" textAlignment="CENTER" wrapText="true">
          <font>
             <Font size="18.0" />
          </font>
@@ -58,11 +58,11 @@
                   <Font size="36.0" />
                </font>
             </Label>
-            <Label fx:id="haveNotChattedLabel" layoutX="48.0" layoutY="116.0" text="You have not talked to all parties yet" textFill="RED" visible="false">
-               <font>
-                  <Font size="36.0" />
-               </font>
-            </Label>
+            <Label fx:id="haveNotChattedLabel" alignment="CENTER" layoutX="0.0" layoutY="197.0" prefWidth="635.0" text="You have not talked to all parties yet" textAlignment="CENTER" textFill="RED" visible="false">
+   <font>
+      <Font size="36.0" />
+   </font>
+</Label>
             <TextArea fx:id="rationaleTextArea" cache="true" layoutX="33.0" layoutY="236.0" prefHeight="165.0" prefWidth="569.0" promptText="Briefly explain your reasoning" wrapText="true">
                <font>
                   <Font size="20.0" />

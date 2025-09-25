@@ -247,4 +247,8 @@ public class App extends Application {
       awaitingLlmLatch = null;
     }
   }
+
+  public static RoomController getRoomController() {
+    return roomController;
+  }
 }
