@@ -19,12 +19,12 @@
             <Image url="@../images/main_interrogation.jpg" />
          </image>
       </ImageView>
-      <Label id="title" layoutX="0.0" layoutY="22.0" prefWidth="859.0" alignment="CENTER" textAlignment="CENTER" wrapText="true" text="TrialAI">
+      <Label id="title" alignment="CENTER" layoutX="0.0" layoutY="22.0" prefWidth="859.0" text="TrialAI" textAlignment="CENTER" wrapText="true">
          <font>
             <Font name="Berlin Sans FB" size="58.0" />
          </font>
       </Label>
-      <Label layoutX="0.0" layoutY="83.0" prefWidth="859.0" alignment="CENTER" textAlignment="CENTER" wrapText="true" text="Click on a character to hear their story and chat!" textFill="WHITE">
+      <Label alignment="CENTER" layoutY="87.0" prefWidth="859.0" text="Click on a character to hear their story and chat!" textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
             <Font size="32.0" />
          </font>
@@ -45,14 +45,14 @@
             </Label>
          </children>
       </StackPane>
-      <Button id="guessButton" fx:id="guessButton" layoutX="682.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="71.0" prefWidth="159.0" text="Make a guess!" textAlignment="CENTER" wrapText="true">
+      <Button id="guessButton" fx:id="guessButton" layoutX="633.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="71.0" prefWidth="208.0" styleClass="neon-secondary" text="Make a guess!" textAlignment="CENTER" wrapText="true">
          <font>
             <Font size="18.0" />
          </font>
       </Button>
       <Pane fx:id="guessPopup" layoutX="107.0" layoutY="179.0" prefHeight="431.0" prefWidth="635.0">
          <children>
-            <Rectangle id="guessPopup" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="431.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="3.0" width="635.0" />
+            <Rectangle id="guessPopup" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="431.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="2.0" width="635.0" />
             <Label layoutX="32.0" layoutY="39.0" text="Was EnviroGuard's reasoning ethical?" textFill="WHITE">
                <font>
                   <Font size="36.0" />
@@ -68,8 +68,8 @@
                   <Font size="20.0" />
                </font>
             </TextArea>
-            <ToggleButton fx:id="guessYesButton" layoutX="48.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="Yes" />
-            <ToggleButton fx:id="guessNoButton" layoutX="488.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="No" />
+            <ToggleButton id="verdictButton" fx:id="guessYesButton" layoutX="58.0" layoutY="101.0" mnemonicParsing="false" prefHeight="126.0" prefWidth="179.0" styleClass="neon-primary" text="Yes" />
+            <ToggleButton id="verdictButton" fx:id="guessNoButton" layoutX="414.0" layoutY="102.0" mnemonicParsing="false" prefHeight="126.0" prefWidth="179.0" styleClass="neon-secondary" text="No" />
          </children>
       </Pane>
    </children>
