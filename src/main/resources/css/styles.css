@@ -26,6 +26,10 @@
   -fx-fill: linear-gradient(to bottom right, #1e293b, #334155, #1e293b);
 }
 
+#startPopup {
+  -fx-fill: linear-gradient(to bottom right, #1e293b, #334155, #1e293b);
+}
+
 /* Neon variants */
 .neon-primary {
   -fx-background-color: rgba(34, 211, 238, 0.2); /* cyan-400/20 */

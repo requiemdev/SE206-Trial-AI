@@ -37,8 +37,8 @@
       <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
       <StackPane fx:id="popup" layoutX="107.0" layoutY="178.0" prefHeight="150.0" prefWidth="485.0">
          <children>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="431.0" stroke="BLACK" strokeType="INSIDE" width="635.0" />
-            <Label prefHeight="243.0" prefWidth="342.0" text="Hint: Use the ESCAPE key to exit this (and any other popups)" textAlignment="CENTER" wrapText="true">
+            <Rectangle id="startPopup" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="431.0" stroke="BLACK" strokeType="INSIDE" width="635.0" />
+            <Label prefHeight="243.0" prefWidth="342.0" text="Hint: Use the ESCAPE key to exit this (and any other popups)" textAlignment="CENTER" textFill="WHITE" wrapText="true">
                <font>
                   <Font size="36.0" />
                </font>
