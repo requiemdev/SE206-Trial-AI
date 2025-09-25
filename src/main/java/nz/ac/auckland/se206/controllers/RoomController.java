@@ -123,9 +123,7 @@ public class RoomController {
   public void onKeyPressed(KeyEvent event) {
     if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ESCAPE) {
       if (isGuessing) {
-        if (guessYesButton.isSelected() || guessNoButton.isSelected()) {
-          return;
-        }
+        return;
       }
 
       if (!escapedInstructions) {
@@ -288,17 +286,10 @@ public class RoomController {
       return;
     }
 
-    if (!App.haveAllChatted()) {
-      rationaleTextArea.setVisible(false);
-      guessNoButton.setVisible(false);
-      guessYesButton.setVisible(false);
-      haveNotChattedLabel.setVisible(true);
-    } else {
-      rationaleTextArea.setVisible(true);
-      guessNoButton.setVisible(true);
-      guessYesButton.setVisible(true);
-      haveNotChattedLabel.setVisible(false);
-    }
+    rationaleTextArea.setVisible(true);
+    guessNoButton.setVisible(true);
+    guessYesButton.setVisible(true);
+    haveNotChattedLabel.setVisible(false);
 
     popup.setVisible(false);
     guessPopup.setVisible(true);
