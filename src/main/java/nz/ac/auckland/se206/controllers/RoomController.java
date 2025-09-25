@@ -3,6 +3,7 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
@@ -53,6 +54,7 @@ public class RoomController {
   private boolean escapedInstructions = false;
   private boolean isGuessing = false;
   private static boolean guessedCorrect = false;
+  private final AtomicBoolean timeExpiredHandled = new AtomicBoolean(false);
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -106,7 +108,7 @@ public class RoomController {
               if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
                 return;
               }
-              submitGuess();
+              submitGuess(false);
             }
           });
     }
@@ -145,7 +147,7 @@ public class RoomController {
         if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
           return;
         }
-        submitGuess();
+        submitGuess(false);
       }
     }
   }
@@ -156,15 +158,21 @@ public class RoomController {
   }
 
   @FXML
-  private void submitGuess() {
+  private void submitGuess(boolean isForced) {
     String rationale = getRationaleText();
 
     guessYesButton.setDisable(true);
     guessNoButton.setDisable(true);
     rationaleTextArea.setDisable(true);
 
-    // Check if rationale is empty
-    if (rationale.isBlank()) {
+    if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
+      App.endGame("You lost!", "You didn't make a verdict in time!");
+      return;
+    }
+
+    if (rationale.isBlank() && isForced) {
+      // do nothing
+    } else if (rationale.isBlank()) {
       System.out.println("Blank");
       guessYesButton.setDisable(false);
       guessNoButton.setDisable(false);
@@ -293,7 +301,7 @@ public class RoomController {
     }
 
     if (!App.haveAllChatted()) {
-      App.endGame("You Lose!", "You didn't talk to all parties!");
+      App.endGame("You Lost!", "You didn't talk to all parties!");
     }
 
     rationaleTextArea.setVisible(true);
@@ -326,6 +334,18 @@ public class RoomController {
   }
 
   public void timeExpiredSubmitGuess() {
-    submitGuess();
+    // Make sure it only runs once.
+    if (!timeExpiredHandled.compareAndSet(false, true)) {
+      return;
+    }
+
+    Platform.runLater(
+        () -> {
+          try {
+            submitGuess(true);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+        });
   }
 }

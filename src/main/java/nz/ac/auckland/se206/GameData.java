@@ -73,16 +73,20 @@ public class GameData {
                     if (App.haveAllChatted()) {
                       Platform.runLater(App::forceOpenGuess);
                     } else {
-                      App.endGame("You Lose!", "You didn't talk to all parties!");
+                      App.endGame("You Lost!", "You didn't talk to all parties!");
                     }
                     openedGuessing = true;
                   }
                 }
 
                 if (secondsLeft <= 0) {
+                  if (App.getGameState()) {
+                    return null;
+                  }
                   App.getRoomController().timeExpiredSubmitGuess();
+                  stopTimerService();
                   App.awaitLlmResponse();
-                  App.endGame("You Lose!", "You didn't make a guess in time!");
+                  App.endGame("You Lost!", "You didn't make a guess in time!");
                 }
 
                 // Format the time string as "MM:SS"
