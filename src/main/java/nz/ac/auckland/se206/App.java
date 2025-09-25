@@ -146,6 +146,7 @@ public class App extends Application {
     ((Label) scene.getRoot().lookup("#verdict")).setText(verdict);
     ((Label) scene.getRoot().lookup("#result")).setText(title);
 
+    TextToSpeech.speak(title);
     gameOver = true;
   }
 

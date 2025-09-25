@@ -50,6 +50,7 @@ public abstract class BaseFlashbackController {
       return dialogue;
     }
   }
+
   protected class FlashbackSequence {
     private final List<FlashbackFrame> frames;
 
@@ -154,9 +155,11 @@ public abstract class BaseFlashbackController {
   }
 
   protected void initialiseFlashback(
-      String imagePath, String promptFile, String characterName,
-      FlashbackSequence flashbackSequence, Button nextFrameButton
-  ) {
+      String imagePath,
+      String promptFile,
+      String characterName,
+      FlashbackSequence flashbackSequence,
+      Button nextFrameButton) {
     this.characterName = characterName;
     this.flashbackSequence = flashbackSequence;
     this.currentFrameIndex = 0;
@@ -319,9 +322,7 @@ public abstract class BaseFlashbackController {
 
   protected abstract void setImage(String imagePath);
 
-  protected void flashbackEnd() {
-
-  }
+  protected void flashbackEnd() {}
 
   protected void showChat() {
     chatOuterVbox.setVisible(true);
@@ -482,7 +483,8 @@ public abstract class BaseFlashbackController {
   }
 
   private void setFlashbackFrame(int idx) {
-    if (idx >= flashbackSequence.getFrames().size() && this.currentFrameIndex < flashbackSequence.getFrames().size()) {
+    if (idx >= flashbackSequence.getFrames().size()
+        && this.currentFrameIndex < flashbackSequence.getFrames().size()) {
       if (nextFrameButton != null) {
         nextFrameButton.setDisable(true);
         nextFrameButton.setVisible(false);
