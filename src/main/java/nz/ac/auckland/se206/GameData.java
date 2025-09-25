@@ -43,6 +43,8 @@ public class GameData {
 
   private boolean openedGuessing = false;
 
+  private ScheduledService<Void> timerService;
+
   /** Constructs a new GameStateContext and initializes the game states and professions. */
   public GameData() {
     launchTimeUpdateLoop();
@@ -50,7 +52,7 @@ public class GameData {
 
   private void launchTimeUpdateLoop() {
     // Make the time string get updated every second
-    ScheduledService<Void> scheduledService =
+    timerService =
         new ScheduledService<Void>() {
           @Override
           protected Task<Void> createTask() {
@@ -95,8 +97,15 @@ public class GameData {
           }
         };
 
-    scheduledService.setPeriod(Duration.seconds(1));
-    scheduledService.start();
+    timerService.setPeriod(Duration.seconds(1));
+    timerService.start();
+  }
+
+  public void stopTimerService() {
+    if (timerService != null) {
+      timerService.cancel();
+      timerService = null;
+    }
   }
 
   public double getSecondsElapsed() {

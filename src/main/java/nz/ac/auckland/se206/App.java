@@ -158,6 +158,8 @@ public class App extends Application {
   }
 
   public static void restartGame() {
+    gameData.stopTimerService();
+
     rootLookup.clear();
     gameData = new GameData();
     gameOver = false;
@@ -168,7 +170,9 @@ public class App extends Application {
     awaitingLlmLatch = null;
 
     try {
-      scene.setRoot(createStartingRoot());
+      Parent root = createStartingRoot();
+      scene.setRoot(root);
+      root.requestFocus();
     } catch (IOException e) {
       throw new RuntimeException("Failed to restart game", e);
     }
