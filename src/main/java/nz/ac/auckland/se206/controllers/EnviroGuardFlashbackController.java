@@ -90,8 +90,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
               true);
 
       FlashbackSequence sequence = new FlashbackSequence();
-      sequence.addFrame(new FlashbackFrame("/images/enviroguard-temp-1.png", lines.get(0)));
-      sequence.addFrame(new FlashbackFrame("/images/enviroguard-temp-2.png", lines.get(1) + " Click on my icon if you want to chat!"));
+      sequence.addFrame(new FlashbackFrame("/images/enviroguard-warning.png", lines.get(0)));
+      sequence.addFrame(new FlashbackFrame("/images/enviroguard-shutdown.png", lines.get(1) + " Click on my icon if you want to chat!"));
 
       // Setup the base flashback info
       this.initialiseFlashback(

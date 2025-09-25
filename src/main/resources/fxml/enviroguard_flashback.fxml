@@ -77,7 +77,7 @@
       </Pane>
       <ImageView fx:id="flashbackImage" fitWidth="859.0" preserveRatio="true">
          <image>
-            <Image url="@../images/enviroguard-temp-1.png" />
+            <Image url="@../images/enviroguard-warning.png" />
          </image>
       </ImageView>
       <ScrollPane fx:id="textPopup" layoutX="225.0" layoutY="180.0" onKeyPressed="#handleKeyPress" prefHeight="409.0" prefWidth="436.0">
