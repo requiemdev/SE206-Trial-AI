@@ -286,6 +286,10 @@ public class RoomController {
       return;
     }
 
+    if (!App.haveAllChatted()) {
+      App.endGame("You Lose!", "You didn't talk to all parties!");
+    }
+
     rationaleTextArea.setVisible(true);
     guessNoButton.setVisible(true);
     guessYesButton.setVisible(true);
