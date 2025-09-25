@@ -215,13 +215,13 @@ public class RoomController {
               String title;
 
               if (evaluation.equals("correct") && guessedCorrect) {
-                title = "You won! You made the correct verdict and rationale!";
+                title = "You made the correct verdict and rationale!";
               } else if (evaluation.equals("correct") && !guessedCorrect) {
-                title = "You lost! You made the wrong verdict";
+                title = "You made the wrong verdict";
               } else if (evaluation.equals("incorrect") && guessedCorrect) {
-                title = "You lost! You made the correct verdict but the wrong rationale!";
+                title = "You made the correct verdict but the wrong rationale!";
               } else {
-                title = "You lost! You made the wrong verdict";
+                title = "You made the wrong verdict";
               }
 
               Platform.runLater(
