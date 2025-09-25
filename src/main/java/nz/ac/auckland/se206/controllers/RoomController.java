@@ -127,9 +127,7 @@ public class RoomController {
   public void onKeyPressed(KeyEvent event) {
     if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ESCAPE) {
       if (isGuessing) {
-        if (guessYesButton.isSelected() || guessNoButton.isSelected()) {
-          return;
-        }
+        return;
       }
 
       if (!escapedInstructions) {
@@ -223,13 +221,13 @@ public class RoomController {
               // String explanation = "Debug mode - no explanation provided";
 
               if (evaluation.equals("correct") && guessedCorrect) {
-                title = "You won! You made the correct verdict and rationale!";
+                title = "You made the correct verdict and rationale!";
               } else if (evaluation.equals("correct") && !guessedCorrect) {
-                title = "You lost! You made the wrong verdict";
+                title = "You made the wrong verdict";
               } else if (evaluation.equals("incorrect") && guessedCorrect) {
-                title = "You lost! You made the correct verdict but the wrong rationale!";
+                title = "You made the correct verdict but the wrong rationale!";
               } else {
-                title = "You lost! You made the wrong verdict";
+                title = "You made the wrong verdict";
               }
 
               Platform.runLater(
@@ -295,16 +293,13 @@ public class RoomController {
     }
 
     if (!App.haveAllChatted()) {
-      rationaleTextArea.setVisible(false);
-      guessNoButton.setVisible(false);
-      guessYesButton.setVisible(false);
-      haveNotChattedLabel.setVisible(true);
-    } else {
-      rationaleTextArea.setVisible(true);
-      guessNoButton.setVisible(true);
-      guessYesButton.setVisible(true);
-      haveNotChattedLabel.setVisible(false);
+      App.endGame("You Lose!", "You didn't talk to all parties!");
     }
+
+    rationaleTextArea.setVisible(true);
+    guessNoButton.setVisible(true);
+    guessYesButton.setVisible(true);
+    haveNotChattedLabel.setVisible(false);
 
     popup.setVisible(false);
     guessPopup.setVisible(true);
