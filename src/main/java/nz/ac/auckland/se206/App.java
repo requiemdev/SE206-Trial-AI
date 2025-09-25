@@ -74,16 +74,17 @@ public class App extends Application {
   private static void setFlashbackController(String fxml, BaseFlashbackController controller) {
     switch (fxml) {
       case "enviroguard_flashback":
-        App.enviroGuardFlashbackController = (EnviroGuardFlashbackController) controller;
+        enviroGuardFlashbackController = (EnviroGuardFlashbackController) controller;
         break;
       case "axel7_flashback":
-        App.axel7FlashbackController = (Axel7FlashbackController) controller;
+        axel7FlashbackController = (Axel7FlashbackController) controller;
         break;
       case "manager_flashback":
-        App.managerFlashbackController = (ManagerFlashbackController) controller;
+        managerFlashbackController = (ManagerFlashbackController) controller;
         break;
       default:
-        return;
+        // Do nothing
+        break;
     }
   }
 
@@ -121,21 +122,24 @@ public class App extends Application {
   }
 
   public static void forceOpenGuess() {
+    // If the game is already over, do nothing
     if (gameOver) {
       return;
     }
 
+    // Open the room scene and force guessing to start
     try {
       TextToSpeech.stopSpeaking();
       Parent cachedRoot = rootLookup.get("room");
       scene.setRoot(cachedRoot);
-      App.roomController.configureForcedGuess();
+      roomController.configureForcedGuess();
     } catch (Exception e) {
       throw new RuntimeException("Failed to open room scene", e);
     }
   }
 
   public static void endGame(String title, String verdict) {
+    // If the game is already over, do nothing
     if (gameOver) {
       return;
     }
@@ -146,6 +150,7 @@ public class App extends Application {
       throw new RuntimeException("Failed to load game end scene", e);
     }
 
+    // Set the title and verdict labels
     ((Label) scene.getRoot().lookup("#verdict")).setText(verdict);
     ((Label) scene.getRoot().lookup("#result")).setText(title);
 
@@ -160,6 +165,7 @@ public class App extends Application {
   public static void restartGame() {
     gameData.stopTimerService();
 
+    // Clear all cached roots and reset game state
     rootLookup.clear();
     gameData = new GameData();
     gameOver = false;
@@ -169,6 +175,7 @@ public class App extends Application {
     roomController = null;
     awaitingLlmLatch = null;
 
+    // Re-initialize the scene with the starting root
     try {
       Parent root = createStartingRoot();
       scene.setRoot(root);
@@ -215,8 +222,10 @@ public class App extends Application {
     final String startRoom = "room";
     FXMLLoader loader = loadFxml(startRoom);
     Parent root = loader.load();
+
+    // If the loaded FXML is the room, store its controller
     if (loader.getController() instanceof RoomController) {
-      App.roomController = loader.getController();
+      roomController = loader.getController();
     }
     rootLookup.put(startRoom, root);
     return root;
