@@ -78,7 +78,7 @@ public class GameData {
                 }
 
                 if (secondsLeft <= 0) {
-                  // If the time is up and the player didn't make a guess, end the game
+                  App.getRoomController().timeExpiredSubmitGuess();
                   App.awaitLlmResponse();
                   App.endGame("You Lose!", "You didn't make a guess in time!");
                 }
