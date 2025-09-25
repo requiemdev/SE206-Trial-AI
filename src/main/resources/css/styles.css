@@ -310,3 +310,8 @@
   -fx-background-radius: 8;
   -fx-border-width: 0;
 }
+
+.scroll-pane .label,
+.scroll-pane .text {
+  -fx-text-fill: #ffffff;
+}

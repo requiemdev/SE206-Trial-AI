@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ManagerFlashbackController">
+<Pane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ManagerFlashbackController">
    <children>
       <Pane fx:id="blurArea" prefHeight="738.0" prefWidth="859.0">
          <children>
@@ -24,7 +24,7 @@
                   <Image url="@../images/manager-memory-cropped.png" />
                </image>
             </ImageView>
-            <Path fx:id="bookShape" fill="#00ff2200" layoutX="175.0" layoutY="577.0" onMouseClicked="#openEnvironmentalRulesPopup" stroke="#00ff22" strokeLineCap="ROUND" strokeType="INSIDE" strokeWidth="5.0" style="-fx-cursor: hand;">
+            <Path fx:id="bookShape" fill="#00ff2200" layoutX="175.0" layoutY="577.0" onMouseClicked="#openEnvironmentalRulesPopup" stroke="LIGHTGOLDENRODYELLOW" strokeLineCap="ROUND" strokeType="INSIDE" strokeWidth="5.0" style="-fx-cursor: hand;">
                 <elements>
                     <MoveTo x="12.0" />
                   <LineTo x="-125.0" y="70.0" />
@@ -58,7 +58,7 @@
                         <Font name="Cambria" size="40.0" />
                      </font>
                   </Label>
-                  <Text fx:id="popupTextField" strokeType="OUTSIDE" strokeWidth="0.0" text="All manufacturers, by law, are required to minimise their emissions of harmful products in order to protect the environment.Any manufacturer found to be exceeding the imposed emission limits will be fined no more than $1,000,000 per infringement." wrappingWidth="410.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="50.0">
+                  <Text fx:id="popupTextField" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="All manufacturers, by law, are required to minimise their emissions of harmful products in order to protect the environment.Any manufacturer found to be exceeding the imposed emission limits will be fined no more than $1,000,000 per infringement." wrappingWidth="410.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="50.0">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -67,7 +67,7 @@
             </AnchorPane>
          </content>
       </ScrollPane>
-      <Button fx:id="nextButton" layoutX="580.0" layoutY="670.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="120.0" style="-fx-background-color: #ffffff; -fx-border-color: #000000; -fx-border-width: 2px;" text="Next" textFill="#000000" />
+      <Button fx:id="nextButton" layoutX="580.0" layoutY="670.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="120.0" styleClass="neon-secondary" stylesheets="@../css/styles.css" text="Next" textFill="#000000" />
       <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
    </children>
 </Pane>

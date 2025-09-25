@@ -88,7 +88,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
       // Create glow for book
       DropShadow glow = new DropShadow();
-      glow.setColor(Color.LIMEGREEN);
+      glow.setColor(Color.LIGHTGOLDENRODYELLOW);
       glow.setRadius(0); // Start with no glow
       glow.setSpread(0.6);
       glow.setOffsetX(0);
