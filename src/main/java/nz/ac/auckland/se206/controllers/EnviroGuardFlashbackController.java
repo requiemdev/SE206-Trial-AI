@@ -3,8 +3,8 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.util.List;
 import java.util.Random;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
+
+import javafx.animation.*;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -15,6 +15,7 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -23,6 +24,8 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -34,22 +37,16 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
   private final boolean isFlashbackOver = true;
   @FXML private Pane rootPane;
   @FXML private Rectangle graph;
-  @FXML private Rectangle rules;
-  @FXML private Rectangle factoryLog;
   @FXML private Pane blurArea;
-  @FXML private ScrollPane textPopup;
-  @FXML private Text popupTextField;
-  @FXML private Label popupTitle;
   @FXML private Pane lineChartPopup;
   @FXML private LineChart<String, Double> lineChart;
   @FXML private TimerController timerController;
   @FXML private Button nextButton;
   @FXML private ImageView flashbackImage;
+  @FXML private Circle clickGuide;
   private boolean inPopup = false;
   private boolean firstInit = true;
   private boolean firstLineChartOpen = true;
-  private String environmentalLaws;
-  private String factoryLogContent;
 
   @FXML
   public void initialize() {
@@ -63,18 +60,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
       blurArea.setVisible(false);
 
-      try {
-        // Load the environmental laws and factory log content from files
-        environmentalLaws =
-            new String(App.class.getResourceAsStream("/data/env_laws.txt").readAllBytes());
-        factoryLogContent =
-            new String(App.class.getResourceAsStream("/data/factory_log.txt").readAllBytes());
-      } catch (IOException e) {
-        throw new RuntimeException(e);
-      }
-
       // Make sure that we receive key press events in the popups
-      textPopup.setFocusTraversable(true);
       lineChartPopup.setFocusTraversable(true);
 
       List<String> lines = loadLines("/data/enviroguard_lines.txt");
@@ -100,6 +86,43 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
       );
 
       addChatMessage("EnviroGuard", lines.get(0) + " " + lines.get(1));
+
+      DropShadow glow = new DropShadow();
+      glow.setColor(Color.LIGHTGOLDENRODYELLOW);
+      glow.setRadius(0); // Start with no glow
+      glow.setSpread(0.6);
+      glow.setOffsetX(0);
+      glow.setOffsetY(0);
+      clickGuide.setOpacity(0); // Start transparent
+      clickGuide.setEffect(glow);
+
+      Timeline timeline =
+          new Timeline(
+              // Glow in slowly
+              new KeyFrame(
+                  Duration.seconds(0),
+                  new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
+                  new KeyValue(clickGuide.opacityProperty(), 0, Interpolator.EASE_BOTH)),
+              new KeyFrame(
+                  Duration.seconds(2),
+                  new KeyValue(glow.radiusProperty(), 20, Interpolator.EASE_BOTH),
+                  new KeyValue(clickGuide.opacityProperty(), 1.0, Interpolator.EASE_BOTH)),
+
+              // Hold glow for 2 seconds (no change)
+              new KeyFrame(
+                  Duration.seconds(2.5),
+                  new KeyValue(glow.radiusProperty(), 20, Interpolator.LINEAR),
+                  new KeyValue(clickGuide.opacityProperty(), 1.0, Interpolator.LINEAR)),
+
+              // Glow out slowly
+              new KeyFrame(
+                  Duration.seconds(4.5),
+                  new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
+                  new KeyValue(clickGuide.opacityProperty(), 0, Interpolator.EASE_BOTH)));
+
+      timeline.setCycleCount(Animation.INDEFINITE);
+      timeline.setAutoReverse(false); // Already goes out manually
+      timeline.play();
     }
 
     closePopup();
@@ -129,44 +152,6 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
   private void disableBlur() {
     blurArea.setEffect(null);
-  }
-
-  @FXML
-  public void openEnvironmentalRulesPopup() {
-    if (inPopup || isChatOpen()) {
-      return;
-    }
-
-    this.enableBlur();
-    textPopup.setVisible(true);
-    textPopup.requestFocus();
-    textPopup.setVvalue(0.0);
-    inPopup = true;
-
-    Font currentFont = popupTextField.getFont();
-
-    popupTextField.setText(environmentalLaws);
-    popupTextField.setFont(Font.font(currentFont.getFamily(), 24));
-    popupTitle.setText("Environmental Laws");
-  }
-
-  @FXML
-  public void openFactoryLogPopup() {
-    if (inPopup || isChatOpen()) {
-      return;
-    }
-
-    this.enableBlur();
-    textPopup.setVisible(true);
-    textPopup.requestFocus();
-    textPopup.setVvalue(0.0);
-    inPopup = true;
-
-    Font currentFont = popupTextField.getFont();
-
-    popupTextField.setText(factoryLogContent);
-    popupTextField.setFont(Font.font(currentFont.getFamily(), 14));
-    popupTitle.setText("Factory Log");
   }
 
   @FXML
@@ -265,7 +250,6 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
   }
 
   public void closePopup() {
-    textPopup.setVisible(false);
     lineChartPopup.setVisible(false);
     this.disableBlur();
     inPopup = false;
