@@ -12,21 +12,21 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
+<Pane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="859" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
    <children>
       <ImageView fitHeight="610" fitWidth="865" layoutY="137.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/main_interrogation.jpg" />
          </image>
       </ImageView>
-      <Label layoutX="86" layoutY="77.0" text="Click on a character to hear their story and chat!">
-         <font>
-            <Font size="32.0" />
-         </font>
-      </Label>
-      <Label layoutX="350.0" layoutY="22.0" text="TrialAI">
+      <Label id="title" alignment="CENTER" layoutX="0.0" layoutY="22.0" prefWidth="859.0" text="TrialAI" textAlignment="CENTER" wrapText="true">
          <font>
             <Font name="Berlin Sans FB" size="58.0" />
+         </font>
+      </Label>
+      <Label alignment="CENTER" layoutY="87.0" prefWidth="859.0" text="Click on a character to hear their story and chat!" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+         <font>
+            <Font size="32.0" />
          </font>
       </Label>
       <Rectangle fx:id="rectManager" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="475.0" layoutX="122.0" layoutY="248.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" style="-fx-cursor: hand;" width="184.0" />
@@ -37,39 +37,39 @@
       <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
       <StackPane fx:id="popup" layoutX="107.0" layoutY="178.0" prefHeight="150.0" prefWidth="485.0">
          <children>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="431.0" stroke="BLACK" strokeType="INSIDE" width="635.0" />
-            <Label prefHeight="243.0" prefWidth="342.0" text="Hint: Use the ESCAPE key to exit this (and any other popups)" textAlignment="CENTER" wrapText="true">
+            <Rectangle id="startPopup" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="431.0" stroke="BLACK" strokeType="INSIDE" width="635.0" />
+            <Label prefHeight="243.0" prefWidth="342.0" text="Hint: Use the ESCAPE key to exit this (and any other popups)" textAlignment="CENTER" textFill="WHITE" wrapText="true">
                <font>
                   <Font size="36.0" />
                </font>
             </Label>
          </children>
       </StackPane>
-      <Button fx:id="guessButton" layoutX="682.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="47.0" prefWidth="139.0" text="Make a guess!">
+      <Button id="guessButton" fx:id="guessButton" layoutX="633.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="71.0" prefWidth="208.0" styleClass="neon-secondary" text="Talk to all parties first!" textAlignment="CENTER" wrapText="true">
          <font>
             <Font size="18.0" />
          </font>
       </Button>
       <Pane fx:id="guessPopup" layoutX="107.0" layoutY="179.0" prefHeight="431.0" prefWidth="635.0">
          <children>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="431.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="3.0" width="635.0" />
-            <Label layoutX="32.0" layoutY="39.0" text="Was EnviroGuard's reasoning ethical?">
+            <Rectangle id="guessPopup" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="431.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="2.0" width="635.0" />
+            <Label layoutX="32.0" layoutY="39.0" text="Was EnviroGuard's reasoning ethical?" textFill="WHITE">
                <font>
                   <Font size="36.0" />
                </font>
             </Label>
-            <Label fx:id="haveNotChattedLabel" layoutX="48.0" layoutY="116.0" text="You have not talked to all parties yet" textFill="RED" visible="false">
-               <font>
-                  <Font size="36.0" />
-               </font>
-            </Label>
+            <Label fx:id="haveNotChattedLabel" alignment="CENTER" layoutX="0.0" layoutY="197.0" prefWidth="635.0" text="You have not talked to all parties yet" textAlignment="CENTER" textFill="RED" visible="false">
+   <font>
+      <Font size="36.0" />
+   </font>
+</Label>
             <TextArea fx:id="rationaleTextArea" cache="true" layoutX="33.0" layoutY="236.0" prefHeight="165.0" prefWidth="569.0" promptText="Briefly explain your reasoning" wrapText="true">
                <font>
                   <Font size="20.0" />
                </font>
             </TextArea>
-            <ToggleButton fx:id="guessYesButton" layoutX="48.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="Yes" />
-            <ToggleButton fx:id="guessNoButton" layoutX="488.0" layoutY="113.0" mnemonicParsing="false" prefHeight="94.0" prefWidth="98.0" text="No" />
+            <ToggleButton id="verdictButton" fx:id="guessYesButton" layoutX="58.0" layoutY="101.0" mnemonicParsing="false" prefHeight="126.0" prefWidth="179.0" styleClass="neon-primary" text="Yes" />
+            <ToggleButton id="verdictButton" fx:id="guessNoButton" layoutX="414.0" layoutY="102.0" mnemonicParsing="false" prefHeight="126.0" prefWidth="179.0" styleClass="neon-secondary" text="No" />
          </children>
       </Pane>
    </children>

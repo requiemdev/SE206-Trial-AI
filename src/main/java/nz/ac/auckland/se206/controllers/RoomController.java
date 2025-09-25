@@ -6,6 +6,7 @@ import java.util.Map;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleButton;
@@ -46,6 +47,7 @@ public class RoomController {
   @FXML private ToggleButton guessYesButton;
   @FXML private ToggleButton guessNoButton;
   @FXML private TextArea rationaleTextArea;
+  @FXML private Button guessButton;
 
   private boolean isFirstTimeInit = true;
   private boolean escapedInstructions = false;
@@ -59,6 +61,8 @@ public class RoomController {
   @FXML
   public void initialize() {
     if (isFirstTimeInit) {
+
+      updateGuessButtonState();
       App.getGameData()
           .getDynamicTimeString()
           .addCallback(
@@ -215,8 +219,8 @@ public class RoomController {
               String evaluation = jsonObject.getString("evaluation");
               String explanation = jsonObject.getString("explanation");
               String title;
-              //String evaluation = "correct";
-              //String explanation = "Debug mode - no explanation provided";
+              // String evaluation = "correct";
+              // String explanation = "Debug mode - no explanation provided";
 
               if (evaluation.equals("correct") && guessedCorrect) {
                 title = "You won! You made the correct verdict and rationale!";
@@ -316,4 +320,13 @@ public class RoomController {
   // private void guessRight(MouseEvent event) {
   //   App.endGame("You guessed right!");
   // }
+
+  public void updateGuessButtonState() {
+    boolean state = !App.haveAllChatted();
+    guessButton.setDisable(state);
+
+    if (!state) {
+      guessButton.setText("Make a guess!");
+    }
+  }
 }
