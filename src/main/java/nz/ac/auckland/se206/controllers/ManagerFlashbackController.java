@@ -164,7 +164,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       return;
     }
     if (firstTimeOpeningPopup) {
-      addChatMessage("Manager", "Here are the environmental laws you should know about.");
+      addChatMessage("Manager Memory", "The environmental laws are as follows: \n" + environmentalLaws);
       firstTimeOpeningPopup = false;
     }
 

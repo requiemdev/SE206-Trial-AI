@@ -184,7 +184,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
     // If it's the first time this is being opened
     if (firstLineChartOpen) {
-      addChatMessage("EnviroGuard", "Here's the emission data from the factory over the last day.");
+      addChatMessage("EnviroGuard Memory", "The emission data shows a significant rise in pollutants around the time of the incident.");
       firstLineChartOpen = false;
 
       // Create data

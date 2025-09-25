@@ -299,7 +299,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML
   public void sliderMoved() {
     if (firstTimeSliding) {
-      addChatMessage("Axel-7", "You can use this slider to explore the factory log and see where I was throughout the day.");
+      addChatMessage("Axel-7 Memory", "The tracking records show that Axel-7 was in the filter bay when the incident occured.");
       firstTimeSliding = false;
     }
   }
