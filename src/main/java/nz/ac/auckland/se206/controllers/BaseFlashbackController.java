@@ -94,8 +94,15 @@ public abstract class BaseFlashbackController {
 
     // Setup the look and layout of the speech bubble
     currentSpeechBubble.setStyle(
-        "-fx-background-color: white; -fx-border-color: black; -fx-padding: 10px; "
-            + "-fx-font-size: 14px;");
+        "-fx-background-color: #23272e; "
+            + "-fx-text-fill: #e0e7ef; "
+            + "-fx-font-size: 16px; "
+            + "-fx-padding: 14px 18px; "
+            + "-fx-background-radius: 16px; "
+            + "-fx-border-radius: 16px; "
+            + "-fx-border-color: #a855f7; "
+            + "-fx-border-width: 2px; "
+            + "-fx-effect: dropshadow(gaussian, #a855f7, 16, 0.5, 0, 0);");
     currentSpeechBubble.setWrapText(true);
     currentSpeechBubble.setMaxWidth(240.0);
 
