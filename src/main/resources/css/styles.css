@@ -7,7 +7,7 @@
   );
 }
 
-.label {
+#title {
   -fx-text-fill: linear-gradient(to right, #26c6da, #ec407a);
   -fx-font-family: "Audiowide";
 }
@@ -16,10 +16,6 @@
   -fx-background-radius: 10;
   -fx-border-color: #000; /* or your preferred color */
   -fx-border-width: 2;
-}
-
-#guessButton {
-  -fx-font-size: 20;
 }
 
 #verdictButton {

@@ -19,14 +19,14 @@
             <Image url="@../images/main_interrogation.jpg" />
          </image>
       </ImageView>
-      <Label layoutX="108.0" layoutY="83.0" text="Click on a character to hear their story and chat!">
-         <font>
-            <Font size="32.0" />
-         </font>
-      </Label>
-      <Label layoutX="350.0" layoutY="22.0" text="TrialAI">
+      <Label id="title" layoutX="0.0" layoutY="22.0" prefWidth="859.0" alignment="CENTER" textAlignment="CENTER" wrapText="true" text="TrialAI">
          <font>
             <Font name="Berlin Sans FB" size="58.0" />
+         </font>
+      </Label>
+      <Label layoutX="0.0" layoutY="83.0" prefWidth="859.0" alignment="CENTER" textAlignment="CENTER" wrapText="true" text="Click on a character to hear their story and chat!" textFill="WHITE">
+         <font>
+            <Font size="32.0" />
          </font>
       </Label>
       <Rectangle fx:id="rectManager" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="475.0" layoutX="122.0" layoutY="248.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" style="-fx-cursor: hand;" width="184.0" />
@@ -52,8 +52,8 @@
       </Button>
       <Pane fx:id="guessPopup" layoutX="107.0" layoutY="179.0" prefHeight="431.0" prefWidth="635.0">
          <children>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="431.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="3.0" width="635.0" />
-            <Label layoutX="32.0" layoutY="39.0" text="Was EnviroGuard's reasoning ethical?">
+            <Rectangle id="guessPopup" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="431.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="3.0" width="635.0" />
+            <Label layoutX="32.0" layoutY="39.0" text="Was EnviroGuard's reasoning ethical?" textFill="WHITE">
                <font>
                   <Font size="36.0" />
                </font>

@@ -10,6 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import nz.ac.auckland.se206.controllers.Axel7FlashbackController;
 import nz.ac.auckland.se206.controllers.BaseFlashbackController;
@@ -180,6 +181,14 @@ public class App extends Application {
    */
   @Override
   public void start(final Stage stage) throws IOException {
+    // Load Audiowide font from resources
+    java.net.URL fontUrl = App.class.getResource("/fonts/Audiowide.ttf");
+    if (fontUrl != null) {
+      Font.loadFont(fontUrl.toExternalForm(), 16);
+    } else {
+      System.err.println("Audiowide.ttf font not found at /fonts/Audiowide.ttf");
+    }
+
     startStatic(stage);
   }
 
