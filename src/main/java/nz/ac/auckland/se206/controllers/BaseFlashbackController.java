@@ -79,7 +79,7 @@ public abstract class BaseFlashbackController {
     }
   }
 
-  private static final boolean LLM_ENABLED = false;
+  private static final boolean LLM_ENABLED = true;
   private static final boolean TTS_ENABLED = false;
   private Label currentSpeechBubble = null;
   private double characterAnchorX;
@@ -464,6 +464,21 @@ public abstract class BaseFlashbackController {
       System.err.println("Error sending LLM request: " + e.getMessage());
       e.printStackTrace();
     }
+  }
+
+  protected void openAndCloseSpeechBubble() {
+    Thread thread =
+        new Thread(
+            () -> {
+              try {
+                Thread.sleep(5000);
+                Platform.runLater(this::closeSpeechBubble);
+              } catch (InterruptedException e) {
+                // do nothing
+              }
+            });
+    thread.setDaemon(true);
+    thread.start();
   }
 
   protected boolean isChatOpen() {

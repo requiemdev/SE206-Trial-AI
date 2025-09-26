@@ -319,9 +319,16 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML
   public void sliderMoved() {
     if (firstTimeSliding) {
-      addChatMessage(
-          "Axel-7 Memory",
-          "The tracking records show that Axel-7 was in the filter bay when the incident occured.");
+      App.getGameData()
+          .addChatEntry(
+              "Axel-7 Memory",
+              "You have opened Axel-7's tracking data. The tracking records show that Axel-7 was in"
+                  + " the filter bay when the incident occured.");
+      setSpeechBubbleContent(
+          "Here you can see where I was in the moments leading up to the shutdown!");
+
+      openAndCloseSpeechBubble();
+
       firstTimeSliding = false;
     }
   }

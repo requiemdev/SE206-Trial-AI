@@ -333,3 +333,89 @@
 .scroll-pane .text {
   -fx-text-fill: #ffffff;
 }
+
+/* Dark-mode Slider styles */
+.slider {
+  -fx-padding: 0 10;
+}
+
+/* Track background */
+.slider .track {
+  -fx-background-color: #2b3138; /* darker track background */
+  -fx-background-radius: 6;
+  -fx-pref-height: 8; /* visible thickness for horizontal sliders */
+  -fx-padding: 0;
+}
+
+/* Filled part of the track (progress) */
+.slider .track .fill {
+  -fx-background-color: linear-gradient(
+    from 0% 0% to 100% 0%,
+    #a855f7 0%,
+    #22d3ee 100%
+  ); /* purple -> cyan gradient to match theme */
+  -fx-background-radius: 6;
+  -fx-pref-height: 8;
+}
+
+/* Thumb (draggable knob) */
+.slider .thumb {
+  -fx-background-color: #e9d5ff; /* light thumb for contrast */
+  -fx-background-radius: 12;
+  -fx-border-color: #a855f7; /* purple stroke */
+  -fx-border-width: 2;
+  -fx-pref-width: 18;
+  -fx-pref-height: 18;
+  -fx-effect: dropshadow(gaussian, #a855f788, 8, 0.5, 0, 0);
+  -fx-cursor: hand;
+}
+
+/* Thumb hover/focus states */
+.slider .thumb:hover,
+.slider .thumb:focused {
+  -fx-effect: dropshadow(gaussian, #a855f7cc, 14, 0.7, 0, 0);
+  -fx-scale-x: 1.05;
+  -fx-scale-y: 1.05;
+}
+
+/* Tick labels and value labels */
+.slider .tick-label,
+.slider .value-label {
+  -fx-text-fill: #e0e7ef; /* readable white */
+  -fx-font-family: "Audiowide", "Menlo", monospace;
+  -fx-font-size: 11px;
+}
+
+/* Disabled slider appearance */
+.slider:disabled .track {
+  -fx-background-color: #1f2937;
+}
+.slider:disabled .fill {
+  -fx-background-color: #334155;
+}
+.slider:disabled .thumb {
+  -fx-background-color: #334155;
+  -fx-border-color: #334155;
+  -fx-effect: none;
+  -fx-cursor: default;
+  -fx-opacity: 0.9;
+}
+
+/* Vertical slider adjustments */
+.slider.vertical .track {
+  -fx-pref-width: 8;
+  -fx-pref-height: 120;
+}
+.slider.vertical .track .fill {
+  -fx-pref-width: 8;
+}
+
+/* Ensure slider shows no sharp borders */
+.slider,
+.slider .track,
+.slider .thumb {
+  -fx-focus-color: transparent;
+  -fx-faint-focus-color: transparent;
+}
+
+

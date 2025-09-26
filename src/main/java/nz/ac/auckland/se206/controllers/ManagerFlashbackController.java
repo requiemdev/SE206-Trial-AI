@@ -124,8 +124,16 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
     // Only show the environmental laws in chat the first time the popup is opened
     if (firstTimeOpeningPopup) {
-      addChatMessage(
-          "Manager Memory", "The environmental laws are as follows: \n" + environmentalLaws);
+
+      App.getGameData()
+          .addChatEntry(
+              "Manager Memory",
+              "You have opened up the manager's rule book. The environmental laws are as follows:"
+                  + " \n"
+                  + environmentalLaws);
+      setSpeechBubbleContent("Here are the environmental laws that I have to follow!");
+
+      openAndCloseSpeechBubble();
       firstTimeOpeningPopup = false;
     }
 
