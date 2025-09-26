@@ -67,7 +67,7 @@ public abstract class BaseFlashbackController {
     }
   }
 
-  private static final boolean LLM_ENABLED = true;
+  private static final boolean LLM_ENABLED = false;
   private static final boolean TTS_ENABLED = false;
   private Label currentSpeechBubble = null;
   private double characterAnchorX;
