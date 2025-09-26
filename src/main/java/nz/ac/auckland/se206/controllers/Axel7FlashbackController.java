@@ -1,9 +1,12 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.InputStream;
-import java.util.*;
-
-import javafx.application.Platform;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -20,31 +23,30 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import nz.ac.auckland.se206.App;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class Axel7FlashbackController extends BaseFlashbackController {
   private static class Point {
-    double x;
-    double y;
+    private double xPosition;
+    private double yPosition;
 
-    Point(double x, double y) {
-      this.x = x;
-      this.y = y;
+    Point(double xPosition, double yPosition) {
+      this.xPosition = xPosition;
+      this.yPosition = yPosition;
     }
   }
 
   private static class PathFrame {
-    Point point;
-    double t; // Time at which to reach this point
+    private Point point;
+    private double tTime; // Time at which to reach this point
 
     PathFrame(Point point, double t) {
       this.point = point;
-      this.t = t;
+      this.tTime = t;
     }
   }
 
   private static class Path {
-    List<PathFrame> frames;
+    private List<PathFrame> frames;
 
     public Path(List<PathFrame> frames) {
       this.frames = frames;
@@ -58,9 +60,10 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       int lo = 0;
       int hi = frames.size() - 1;
 
+      // Binary search for the right frame
       while (lo < hi) {
         int mid = (lo + hi) / 2 + 1;
-        if (frames.get(mid).t <= time) {
+        if (frames.get(mid).tTime <= time) {
           lo = mid;
         } else {
           hi = mid - 1;
@@ -71,20 +74,21 @@ public class Axel7FlashbackController extends BaseFlashbackController {
         return frames.get(lo).point;
       }
 
+      // Interpolate between lo and lo+1
       PathFrame start = frames.get(lo);
       PathFrame end = frames.get(lo + 1);
-      double ratio = (time - start.t) / (end.t - start.t);
-      double x = start.point.x + ratio * (end.point.x - start.point.x);
-      double y = start.point.y + ratio * (end.point.y - start.point.y);
+      double ratio = (time - start.tTime) / (end.tTime - start.tTime);
+      double x = start.point.xPosition + ratio * (end.point.xPosition - start.point.xPosition);
+      double y = start.point.yPosition + ratio * (end.point.yPosition - start.point.yPosition);
 
       return new Point(x, y);
     }
   }
 
   private static class LogEntry {
-    String message;
-    String timeString;
-    double time; // Time in whatever units (minutes since 09:00:00)
+    private String message;
+    private String timeString;
+    private double time; // Time in whatever units (minutes since 09:00:00)
 
     LogEntry(String message, String timeString) {
       this.message = message;
@@ -124,7 +128,10 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       FlashbackSequence sequence = new FlashbackSequence();
       sequence.addFrame(new FlashbackFrame("/images/axel7-waving.png", lines.get(0)));
       sequence.addFrame(new FlashbackFrame("/images/axel7-conveyer.png", lines.get(1)));
-      sequence.addFrame(new FlashbackFrame("/images/axel7-cleaning.png", lines.get(2) + " Click on my icon if you want to chat!"));
+      sequence.addFrame(
+          new FlashbackFrame(
+              "/images/axel7-cleaning.png",
+              lines.get(2) + " Click on my icon if you want to chat!"));
 
       // Initialise the flashback with the image and text file
       initialiseFlashback("/images/axel7.jpg", "axel7.txt", "Axel-7", sequence, nextButton);
@@ -193,33 +200,42 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       timeControl.setMin(0);
       timeControl.setMax(maxTime);
 
-      final double finalMaxTime = maxTime;
+      timeControl
+          .valueProperty()
+          .addListener((obs, oldVal, newVal) -> drawMapAtTime(newVal.doubleValue()));
 
-      timeControl.valueProperty().addListener((obs, oldVal, newVal) -> drawMapAtTime(newVal.doubleValue()));
+      mapCanvas.setOnMouseClicked(
+          event -> {
+            // Print the nearest point to the click
+            double clickX = event.getX();
+            double clickY = event.getY();
+            double nearestDist = Double.MAX_VALUE;
+            int nearestId = -1;
+            Point nearestPoint = null;
+            for (Map.Entry<Integer, Point> entry : points.entrySet()) {
+              int id = entry.getKey();
+              Point p = entry.getValue();
+              double dist = Math.hypot(p.xPosition - clickX, p.yPosition - clickY);
+              if (dist < nearestDist) {
+                nearestDist = dist;
+                nearestId = id;
+                nearestPoint = p;
+              }
+            }
 
-      mapCanvas.setOnMouseClicked(event -> {
-        // Print the nearest point to the click
-        double clickX = event.getX();
-        double clickY = event.getY();
-        double nearestDist = Double.MAX_VALUE;
-        int nearestId = -1;
-        Point nearestPoint = null;
-        for (Map.Entry<Integer, Point> entry : points.entrySet()) {
-          int id = entry.getKey();
-          Point p = entry.getValue();
-          double dist = Math.hypot(p.x - clickX, p.y - clickY);
-          if (dist < nearestDist) {
-            nearestDist = dist;
-            nearestId = id;
-            nearestPoint = p;
-          }
-        }
+            if (nearestPoint != null) {
+              System.out.println(
+                  "Nearest point to click: "
+                      + nearestId
+                      + " at ("
+                      + nearestPoint.xPosition
+                      + ", "
+                      + nearestPoint.yPosition
+                      + ")");
+            }
+          });
 
-        if (nearestPoint != null) {
-          System.out.println("Nearest point to click: " + nearestId + " at (" + nearestPoint.x + ", " + nearestPoint.y + ")");
-        }
-      });
-
+      // Load the factory log
       InputStream logIs = App.class.getResourceAsStream("/data/factory_log.txt");
       Scanner logScanner = new Scanner(logIs);
       while (logScanner.hasNextLine()) {
@@ -240,8 +256,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     GraphicsContext ctx = mapCanvas.getGraphicsContext2D();
     ctx.clearRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
 
-    //System.out.println("Drawing map at time: " + time);
-
+    // Draw paths
     for (int i = 0; i < paths.size(); i++) {
       Path path = paths.get(i);
       Point p = path.getPositionAtTime(time);
@@ -249,15 +264,17 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       double radius = 4.0;
       ctx.setFill(Color.hsb(i * 360.0 / paths.size(), 1.0, 1.0, 0.2));
 
+      // Highlight Axel-7's path
       boolean isAxel7Path = (i == 0);
       if (isAxel7Path) {
         radius = 8.0;
         ctx.setFill(Color.rgb(255, 20, 20, 0.8));
       }
 
-      ctx.fillOval(p.x - radius, p.y - radius, radius * 2, radius * 2);
+      ctx.fillOval(p.xPosition - radius, p.yPosition - radius, radius * 2, radius * 2);
     }
 
+    // Draw log entries up to this time
     List<LogEntry> entriesToShow = new ArrayList<>();
     for (LogEntry entry : logEntries) {
       if (entry.time <= time) {
@@ -275,6 +292,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
     factoryLog.setText(logText.toString());
 
+    // Update the time label
     int totalSeconds = (int) (time * 60);
     int hours = 9 + totalSeconds / 3600;
     int minutes = (totalSeconds % 3600) / 60;
@@ -286,30 +304,26 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   public void handleKeyPress(KeyEvent keyEvent) {
     System.out.println("Key pressed: " + keyEvent.getCode());
 
+    // Handle key presses in chats
     if (isChatOpen()) {
       handleChatKeyPress(keyEvent);
       return;
     }
 
+    // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
       returnToMainScene();
     }
   }
-  
+
   @FXML
   public void sliderMoved() {
     if (firstTimeSliding) {
-      addChatMessage("Axel-7 Memory", "The tracking records show that Axel-7 was in the filter bay when the incident occured.");
+      addChatMessage(
+          "Axel-7 Memory",
+          "The tracking records show that Axel-7 was in the filter bay when the incident occured.");
       firstTimeSliding = false;
     }
-  }
-
-  private void loadSecondImage() {
-    flashbackImage.setImage(new Image(App.class.getResourceAsStream("/images/axel7-conveyer.png")));
-  }
-
-  private void loadThirdImage() {
-    flashbackImage.setImage(new Image(App.class.getResourceAsStream("/images/axel7-cleaning.png")));
   }
 
   private void blurFlashback() {

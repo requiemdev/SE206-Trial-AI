@@ -2,16 +2,10 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import java.util.List;
-import javafx.animation.Animation;
-import javafx.animation.Interpolator;
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -19,11 +13,9 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Path;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
-import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
 
 public class ManagerFlashbackController extends BaseFlashbackController {
@@ -87,43 +79,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
       addChatMessage("Manager", lines.get(0) + " " + lines.get(1));
 
-      // Create glow for book
-      DropShadow glow = new DropShadow();
-      glow.setColor(Color.LIGHTGOLDENRODYELLOW);
-      glow.setRadius(0); // Start with no glow
-      glow.setSpread(0.6);
-      glow.setOffsetX(0);
-      glow.setOffsetY(0);
-      bookShape.setOpacity(0); // Start transparent
-      bookShape.setEffect(glow);
-
-      Timeline timeline =
-          new Timeline(
-              // Glow in slowly
-              new KeyFrame(
-                  Duration.seconds(0),
-                  new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
-                  new KeyValue(bookShape.opacityProperty(), 0, Interpolator.EASE_BOTH)),
-              new KeyFrame(
-                  Duration.seconds(2),
-                  new KeyValue(glow.radiusProperty(), 20, Interpolator.EASE_BOTH),
-                  new KeyValue(bookShape.opacityProperty(), 1.0, Interpolator.EASE_BOTH)),
-
-              // Hold glow for 2 seconds (no change)
-              new KeyFrame(
-                  Duration.seconds(2.5),
-                  new KeyValue(glow.radiusProperty(), 20, Interpolator.LINEAR),
-                  new KeyValue(bookShape.opacityProperty(), 1.0, Interpolator.LINEAR)),
-
-              // Glow out slowly
-              new KeyFrame(
-                  Duration.seconds(4.5),
-                  new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
-                  new KeyValue(bookShape.opacityProperty(), 0, Interpolator.EASE_BOTH)));
-
-      timeline.setCycleCount(Animation.INDEFINITE);
-      timeline.setAutoReverse(false); // Already goes out manually
-      timeline.play();
+      setGlow(bookShape);
     }
   }
 
@@ -131,11 +87,13 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   public void handleKeyPress(KeyEvent keyEvent) {
     System.out.println("Key pressed: " + keyEvent.getCode());
 
+    // Handle key presses in chats
     if (isChatOpen()) {
       handleChatKeyPress(keyEvent);
       return;
     }
 
+    // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
       if (inPopup) {
         closePopup();
@@ -163,11 +121,15 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     if (inPopup || isChatOpen()) {
       return;
     }
+
+    // Only show the environmental laws in chat the first time the popup is opened
     if (firstTimeOpeningPopup) {
-      addChatMessage("Manager Memory", "The environmental laws are as follows: \n" + environmentalLaws);
+      addChatMessage(
+          "Manager Memory", "The environmental laws are as follows: \n" + environmentalLaws);
       firstTimeOpeningPopup = false;
     }
 
+    // Show the popup
     this.blurFlashback();
     textPopup.setVisible(true);
     textPopup.requestFocus();

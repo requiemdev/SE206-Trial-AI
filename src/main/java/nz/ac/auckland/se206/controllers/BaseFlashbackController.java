@@ -7,9 +7,20 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import javafx.animation.Animation;
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Control;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -20,7 +31,9 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Shape;
 import javafx.scene.text.Font;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -432,6 +445,7 @@ public abstract class BaseFlashbackController {
 
                 System.out.println(choice.getChatMessage().getContent());
 
+                // Update the UI in the JavaFX Application Thread
                 Platform.runLater(
                     () -> {
                       addChatMessage(characterName, choice.getChatMessage().getContent());
@@ -474,6 +488,7 @@ public abstract class BaseFlashbackController {
       String content = new String(inputStream.readAllBytes());
       String[] base = content.split("\n");
 
+      // Trim whitespace and ignore empty lines
       List<String> res = new ArrayList<>();
       for (String line : base) {
         if (!line.trim().isEmpty()) {
@@ -512,6 +527,47 @@ public abstract class BaseFlashbackController {
     }
   }
 
+  // glow for path or circle
+  protected void setGlow(Shape shape) {
+    // Create glow for shape
+      DropShadow glow = new DropShadow();
+      glow.setColor(Color.LIGHTGOLDENRODYELLOW);
+      glow.setRadius(0); // Start with no glow
+      glow.setSpread(0.6);
+      glow.setOffsetX(0);
+      glow.setOffsetY(0);
+      shape.setOpacity(0); // Start transparent
+      shape.setEffect(glow);
+
+      Timeline timeline =
+          new Timeline(
+              // Glow in slowly
+              new KeyFrame(
+                  Duration.seconds(0),
+                  new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
+                  new KeyValue(shape.opacityProperty(), 0, Interpolator.EASE_BOTH)),
+              new KeyFrame(
+                  Duration.seconds(2),
+                  new KeyValue(glow.radiusProperty(), 20, Interpolator.EASE_BOTH),
+                  new KeyValue(shape.opacityProperty(), 1.0, Interpolator.EASE_BOTH)),
+
+              // Hold glow for 2 seconds (no change)
+              new KeyFrame(
+                  Duration.seconds(2.5),
+                  new KeyValue(glow.radiusProperty(), 20, Interpolator.LINEAR),
+                  new KeyValue(shape.opacityProperty(), 1.0, Interpolator.LINEAR)),
+
+              // Glow out slowly
+              new KeyFrame(
+                  Duration.seconds(4.5),
+                  new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
+                  new KeyValue(shape.opacityProperty(), 0, Interpolator.EASE_BOTH)));
+
+      timeline.setCycleCount(Animation.INDEFINITE);
+      timeline.setAutoReverse(false); // Already goes out manually
+      timeline.play();
+  }
+
   protected boolean isFlashbackOngoing() {
     System.out.println("Current frame index: " + currentFrameIndex);
     System.out.println("Total frames: " + flashbackSequence.getFrames().size());
@@ -522,6 +578,7 @@ public abstract class BaseFlashbackController {
     if (idx >= flashbackSequence.getFrames().size()
         && this.currentFrameIndex < flashbackSequence.getFrames().size()) {
       if (nextFrameButton != null) {
+        // Disable the next frame button if we are at the end
         nextFrameButton.setDisable(true);
         nextFrameButton.setVisible(false);
       }

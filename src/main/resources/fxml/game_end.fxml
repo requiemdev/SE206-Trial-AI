@@ -8,23 +8,23 @@
 
 <Pane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#handleKeyPress" prefHeight="738.0" prefWidth="859.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.GameEndController">
    <children>
-      <VBox alignment="CENTER" spacing="24.0" prefWidth="859.0" prefHeight="738.0" layoutX="0.0" layoutY="0.0">
-        <Label text="Game Ended!" textFill="WHITE" alignment="CENTER" textAlignment="CENTER">
+      <VBox alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="738.0" prefWidth="859.0" spacing="24.0">
+        <Label alignment="CENTER" text="Game Ended!" textAlignment="CENTER" textFill="WHITE">
           <font>
             <Font size="48.0" />
           </font>
         </Label>
-        <Label fx:id="result" text="You Lost!" textFill="WHITE" alignment="CENTER" textAlignment="CENTER" wrapText="true" prefWidth="859.0">
+        <Label fx:id="result" alignment="CENTER" prefWidth="859.0" text="You Lost!" textAlignment="CENTER" textFill="WHITE" wrapText="true">
           <font>
             <Font size="48.0" />
           </font>
         </Label>
-        <Label fx:id="verdict" text="You didn't guess in time!" textFill="WHITE" alignment="CENTER" textAlignment="CENTER" wrapText="true" prefWidth="829.0">
+        <Label fx:id="verdict" alignment="CENTER" prefWidth="829.0" text="You didn't guess in time!" textAlignment="CENTER" textFill="WHITE" wrapText="true">
           <font>
             <Font size="24.0" />
           </font>
         </Label>
-        <Button mnemonicParsing="false" onAction="#restartGame" styleClass="neon-primary" text="Restart Game" alignment="CENTER">
+        <Button alignment="CENTER" mnemonicParsing="false" onAction="#onRestartGame" styleClass="neon-primary" text="Restart Game">
           <font>
             <Font size="36.0" />
           </font>
