@@ -43,7 +43,7 @@ public class GameData {
   private final List<ChatEntry> globalChatHistory = new ArrayList<>();
 
   private boolean openedGuessing = false;
-
+  private volatile boolean finalisedGuessing = false;
   private ScheduledService<Void> timerService;
 
   /** Constructs a new GameStateContext and initializes the game states and professions. */
@@ -76,26 +76,38 @@ public class GameData {
                 }
 
                 if (secondsLeft <= 0) {
-                  // If the time is up, force the player to make a guess
+                  // If the time is up, give the guessing extension once
                   secondsLeft += GUESSING_EXTENSION_SECONDS;
                   if (!openedGuessing) {
-                    if (App.haveAllChatted()) {
-                      Platform.runLater(App::forceOpenGuess);
-                    } else {
-                      App.endGame("You Lost!", "You didn't talk to all parties!");
-                    }
                     openedGuessing = true;
+                    // Schedule UI work on FX thread and RETURN so this tick doesn't continue
+                    Platform.runLater(
+                        () -> {
+                          if (App.haveAllChatted()) {
+                            App.forceOpenGuess();
+                          } else {
+                            App.endGame("You Lost!", "You didn't talk to all parties!");
+                          }
+                        });
+                    return null; // do not continue to final submit logic this tick
                   }
                 }
 
-                if (secondsLeft <= 0) {
-                  if (App.getGameState()) {
-                    return null;
-                  }
-                  App.getRoomController().timeExpiredSubmitGuess();
-                  stopTimerService();
-                  App.awaitLlmResponse();
-                  App.endGame("You Lost!", "You didn't make a guess in time!");
+                // Final expiry flow: run once after openedGuessing has been set
+                if (secondsLeft <= 0 && openedGuessing && !finalisedGuessing) {
+                  finalisedGuessing = true;
+                  // call timeExpiredSubmitGuess on FX thread and stop timer; DO NOT block here
+                  Platform.runLater(
+                      () -> {
+                        try {
+                          App.getRoomController().timeExpiredSubmitGuess();
+                        } finally {
+                          // stop the timer to prevent further scheduled ticks
+                          stopTimerService();
+                          // DO NOT call App.awaitLlmResponse() from the timer thread — let LLM flow
+                          // manage waiting
+                        }
+                      });
                 }
 
                 // Format the time string as "MM:SS"
