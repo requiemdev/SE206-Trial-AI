@@ -35,6 +35,7 @@ public class GameData {
   private static final int GUESSING_EXTENSION_SECONDS = 60;
 
   private final long startTimeNanos = System.nanoTime();
+  private long startedGivingVerdictTime = -1;
   private final DynamicValue<String> timeString =
       new DynamicValue<>(
           String.format("%d:%02d", GAME_DURATION_SECONDS / 60, GAME_DURATION_SECONDS % 60));
@@ -66,6 +67,11 @@ public class GameData {
                 // Calculate the seconds left in the game
                 int secondsLeft = GAME_DURATION_SECONDS - secondsElapsed;
 
+                if (GameData.this.startedGivingVerdictTime != -1) {
+                  int secondsSinceVerdict = (int) ((System.nanoTime() - GameData.this.startedGivingVerdictTime) / 1_000_000_000);
+                  secondsLeft = Math.min(secondsLeft, -secondsSinceVerdict);
+                }
+
                 if (secondsLeft <= 0) {
                   // If the time is up, force the player to make a guess
                   secondsLeft += GUESSING_EXTENSION_SECONDS;
@@ -80,7 +86,7 @@ public class GameData {
                 }
 
                 if (secondsLeft <= 0) {
-                  // If the time is up and the player didn't make a guess, end the game
+                  App.getRoomController().timeExpiredSubmitGuess();
                   App.awaitLlmResponse();
                   App.endGame("You Lose!", "You didn't make a guess in time!");
                 }
@@ -99,6 +105,10 @@ public class GameData {
 
     timerService.setPeriod(Duration.seconds(1));
     timerService.start();
+  }
+
+  public void startVerdictTimer() {
+    this.startedGivingVerdictTime = System.nanoTime();
   }
 
   public void stopTimerService() {

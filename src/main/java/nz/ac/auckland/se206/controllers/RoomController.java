@@ -135,12 +135,6 @@ public class RoomController {
         popup.setVisible(false);
         escapedInstructions = true;
       }
-
-      if (isGuessing && !App.getGameData().mustGuess()) {
-        guessPopup.setVisible(false);
-        isGuessing = false;
-      }
-
     } else if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ENTER) {
       if (isGuessing) {
         if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
@@ -304,6 +298,7 @@ public class RoomController {
     popup.setVisible(false);
     guessPopup.setVisible(true);
     isGuessing = true;
+    App.getGameData().startVerdictTimer();
   }
 
   public void updateGuessButtonState() {
@@ -313,5 +308,9 @@ public class RoomController {
     if (!state) {
       guessButton.setText("Make a guess!");
     }
+  }
+
+  public void timeExpiredSubmitGuess() {
+    submitGuess();
   }
 }
