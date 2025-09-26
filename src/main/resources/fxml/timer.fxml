@@ -13,12 +13,12 @@
          <children>
             <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#2e3a46" height="80.0" stroke="#22d3eeff" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="INSIDE" strokeWidth="2.0" width="120.0">
                <effect>
-                  <DropShadow color="#22d3eeff" radius="24" spread="0.1"/>
+                  <DropShadow color="#22d3eeff" radius="24" spread="0.1" />
                </effect>
             </Rectangle>
             <Label fx:id="timerLabel" text="2:00" textFill="RED">
                <font>
-                  <Font name="Franklin Gothic Demi" size="40.0" />
+                  <Font size="35.0" />
                </font>
             </Label>
          </children>

@@ -170,7 +170,7 @@ public class RoomController {
     rationaleTextArea.setDisable(true);
 
     if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
-      App.endGame("You lost!", "You didn't make a verdict in time!");
+      App.endGame("You Lost!", "You didn't make a verdict in time!");
       submitInProgress.set(false);
       return;
     }
@@ -201,8 +201,7 @@ public class RoomController {
 
       // Get prompt with chat history
       String prompt =
-          PromptEngineering.getPrompt(
-              "verdict.txt", Map.of("chatHistory", chatHistory));
+          PromptEngineering.getPrompt("verdict.txt", Map.of("chatHistory", chatHistory));
       chatCompletionRequest.addMessage(new ChatMessage("system", prompt));
       chatCompletionRequest.addMessage(
           new ChatMessage("user", "The user's rationale is: " + rationale));
