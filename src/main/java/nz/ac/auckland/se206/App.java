@@ -144,6 +144,8 @@ public class App extends Application {
       return;
     }
 
+    gameData.stopTimerService();
+
     try {
       setRoot("game_end");
     } catch (IOException e) {
@@ -155,6 +157,7 @@ public class App extends Application {
     ((Label) scene.getRoot().lookup("#result")).setText(title);
 
     TextToSpeech.speak(title);
+
     gameOver = true;
   }
 
@@ -264,5 +267,9 @@ public class App extends Application {
 
   public static RoomController getRoomController() {
     return roomController;
+  }
+
+  public static boolean getGameState() {
+    return gameOver;
   }
 }
