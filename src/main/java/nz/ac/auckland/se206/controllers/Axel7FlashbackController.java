@@ -321,7 +321,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     if (firstTimeSliding) {
       addChatMessage(
           "Axel-7 Memory",
-          "The tracking records show that Axel-7 was in the filter bay when the incident occured.");
+          "You have opened Axel-7's tracking data. The tracking records show that Axel-7 was in the"
+              + " filter bay when the incident occured.");
       firstTimeSliding = false;
     }
   }

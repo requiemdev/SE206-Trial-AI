@@ -2,7 +2,6 @@ package nz.ac.auckland.se206.controllers;
 
 import java.util.List;
 import java.util.Random;
-
 import javafx.animation.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -134,8 +133,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
     if (firstLineChartOpen) {
       addChatMessage(
           "EnviroGuard Memory",
-          "The emission data shows a significant rise in pollutants around the time of the"
-              + " incident.");
+          "You have opened up EnviroGuard's emission graph. The emission data shows a significant"
+              + " rise in pollutants around the time of the incident.");
       firstLineChartOpen = false;
 
       // Create data
