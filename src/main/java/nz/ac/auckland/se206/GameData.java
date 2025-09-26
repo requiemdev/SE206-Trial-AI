@@ -138,6 +138,7 @@ public class GameData {
   }
 
   public String getChatHistoryString() {
+    // Use a string builder so that the construction is efficient!
     StringBuilder chatHistoryBuilder = new StringBuilder();
     for (GameData.ChatEntry message : globalChatHistory) {
       chatHistoryBuilder
@@ -146,6 +147,7 @@ public class GameData {
           .append(message.getMessage())
           .append("\n\n");
     }
+    // Convert to string
     return chatHistoryBuilder.toString();
   }
 
