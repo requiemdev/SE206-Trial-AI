@@ -63,7 +63,7 @@
       <Font size="36.0" />
    </font>
 </Label>
-            <TextArea fx:id="rationaleTextArea" cache="true" layoutX="33.0" layoutY="236.0" prefHeight="165.0" prefWidth="569.0" promptText="Briefly explain your reasoning" wrapText="true">
+            <TextArea fx:id="rationaleTextArea" cache="true" layoutX="33.0" layoutY="236.0" prefHeight="165.0" prefWidth="569.0" promptText="Briefly explain your reasoning and press ENTER to submit" wrapText="true">
                <font>
                   <Font size="20.0" />
                </font>
