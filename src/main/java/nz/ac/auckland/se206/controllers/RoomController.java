@@ -55,6 +55,7 @@ public class RoomController {
   private boolean isFirstTimeInit = true;
   private boolean escapedInstructions = false;
   private boolean isGuessing = false;
+  private static boolean guessedCorrect = false;
   // Ensure that LLM submit only runs once
   private final AtomicBoolean timeExpiredHandled = new AtomicBoolean(false);
   private final AtomicBoolean submitInProgress = new AtomicBoolean(false);
