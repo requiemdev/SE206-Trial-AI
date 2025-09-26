@@ -2,8 +2,8 @@ package nz.ac.auckland.se206.controllers;
 
 import java.util.List;
 import java.util.Random;
-
-import javafx.animation.*;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
