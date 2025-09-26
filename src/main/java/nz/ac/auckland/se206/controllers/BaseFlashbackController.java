@@ -466,6 +466,21 @@ public abstract class BaseFlashbackController {
     }
   }
 
+  protected void openAndCloseSpeechBubble() {
+    Thread thread =
+        new Thread(
+            () -> {
+              try {
+                Thread.sleep(5000);
+                Platform.runLater(this::closeSpeechBubble);
+              } catch (InterruptedException e) {
+                // do nothing
+              }
+            });
+    thread.setDaemon(true);
+    thread.start();
+  }
+
   protected boolean isChatOpen() {
     return chatOuterVbox.isVisible();
   }

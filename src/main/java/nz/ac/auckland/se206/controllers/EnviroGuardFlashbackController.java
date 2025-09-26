@@ -131,10 +131,15 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
     // If it's the first time this is being opened
     if (firstLineChartOpen) {
-      addChatMessage(
-          "EnviroGuard Memory",
-          "You have opened up EnviroGuard's emission graph. The emission data shows a significant"
-              + " rise in pollutants around the time of the incident.");
+
+      App.getGameData()
+          .addChatEntry(
+              "EnviroGuard Memory",
+              "You have opened up EnviroGuard's emission graph. The emission data shows a"
+                  + " significant rise in pollutants around the time of the incident.");
+      setSpeechBubbleContent("Here is the information I saw that led me to shut down the factory!");
+
+      openAndCloseSpeechBubble();
       firstLineChartOpen = false;
 
       // Create data
