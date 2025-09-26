@@ -36,7 +36,6 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
  * chat with customers and guess their profession.
  */
 public class RoomController {
-  private static boolean guessedCorrect = false;
 
   @FXML private Pane root;
   @FXML private Rectangle rectManager;
