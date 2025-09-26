@@ -1,3 +1,6 @@
+/* Consolidated styles.css - duplicate neon rules merged and cleaned */
+
+/* Root background */
 #root {
   -fx-background-color: linear-gradient(
     to bottom right,
@@ -7,264 +10,163 @@
   );
 }
 
+/* Title */
 #title {
   -fx-text-fill: linear-gradient(to right, #26c6da, #ec407a);
   -fx-font-family: "Audiowide";
 }
+
+/* Generic button base tweaks */
 .button {
   -fx-border-radius: 10;
   -fx-background-radius: 10;
-  -fx-border-color: #000; /* or your preferred color */
+  -fx-border-color: #000;
   -fx-border-width: 2;
 }
 
+/* Small overrides */
 #verdictButton {
   -fx-font-size: 15;
 }
 
-#guessPopup {
-  -fx-fill: linear-gradient(to bottom right, #1e293b, #334155, #1e293b);
-}
-
+/* Popups */
+#guessPopup,
 #startPopup {
   -fx-fill: linear-gradient(to bottom right, #1e293b, #334155, #1e293b);
 }
 
-/* Neon variants */
-.neon-primary {
-  -fx-background-color: rgba(34, 211, 238, 0.2); /* cyan-400/20 */
-  -fx-border-color: #22d3ee; /* cyan-400 */
-  -fx-text-fill: #cffafe; /* cyan-100 */
-  -fx-border-width: 2;
-  -fx-background-radius: 12;
-  -fx-border-radius: 12;
-  -fx-font-family: "Audiowide", "Menlo", monospace;
-  -fx-font-size: 15;
-  -fx-effect: dropshadow(gaussian, #22d3ee88, 16, 0.6, 0, 0);
-  -fx-padding: 12 32;
-  -fx-cursor: hand;
-  -fx-transition: all 0.3s;
-}
-.neon-primary:hover {
-  -fx-background-color: rgba(34, 211, 238, 0.3); /* cyan-400/30 */
-  -fx-effect: dropshadow(gaussian, #22d3eecc, 32, 0.8, 0, 0);
-}
-
-.neon-secondary {
-  -fx-background-color: rgba(236, 72, 153, 0.2); /* pink-400/20 */
-  -fx-border-color: #ec4899; /* pink-400 */
-  -fx-text-fill: #ef5faf; /* pink-100 */
-  -fx-border-width: 2;
-  -fx-background-radius: 12;
-  -fx-border-radius: 12;
-  -fx-font-family: "Audiowide", "Menlo", monospace;
-  -fx-font-size: 15;
-  -fx-effect: dropshadow(gaussian, #ec489988, 16, 0.6, 0, 0);
-  -fx-padding: 12 32;
-  -fx-cursor: hand;
-  -fx-transition: all 0.3s;
-}
-.neon-secondary:hover {
-  -fx-background-color: rgba(236, 72, 153, 0.3); /* pink-400/30 */
-  -fx-effect: dropshadow(gaussian, #ec4899cc, 32, 0.8, 0, 0);
-}
-
-.neon-accent {
-  -fx-background-color: rgba(168, 85, 247, 0.2); /* purple-400/20 */
-  -fx-border-color: #a855f7; /* purple-400 */
-  -fx-text-fill: #e9d5ff; /* purple-100 */
-  -fx-border-width: 2;
-  -fx-background-radius: 12;
-  -fx-border-radius: 12;
-  -fx-font-family: "Audiowide", "Menlo", monospace;
-  -fx-font-size: 15;
-  -fx-effect: dropshadow(gaussian, #a855f788, 16, 0.6, 0, 0);
-  -fx-padding: 12 32;
-  -fx-cursor: hand;
-  -fx-transition: all 0.3s;
-}
-.neon-accent:hover {
-  -fx-background-color: rgba(168, 85, 247, 0.3); /* purple-400/30 */
-  -fx-effect: dropshadow(gaussian, #a855f7cc, 32, 0.8, 0, 0);
-}
-
+/* Timer label */
 #timerLabel {
   -fx-font-family: "Audiowide", monospace;
   -fx-text-fill: linear-gradient(to right, #26c6da, #ec407a);
 }
 
-/* Neon variants for buttons (applies to Button and ToggleButton) */
+/* ---------- Neon styles (consolidated) ---------- */
+
+/* Common base for neon variants (shared properties) */
+.neon-primary,
+.neon-secondary,
+.neon-accent {
+  -fx-background-radius: 12;
+  -fx-border-radius: 12;
+  -fx-border-width: 2;
+  -fx-font-family: "Audiowide", "Menlo", monospace;
+  -fx-font-size: 15;
+  -fx-padding: 12 32;
+  -fx-cursor: hand;
+  -fx-transition: all 0.3s;
+}
+
+/* Neon primary (cyan) - subtle default so it doesn't look selected */
+.neon-primary {
+  -fx-background-color: rgba(34, 211, 238, 0.12); /* subtle base */
+  -fx-border-color: #52c2d3;
+  -fx-text-fill: #73d8ec;
+  -fx-effect: dropshadow(gaussian, #22d3ee33, 8, 0.45, 0, 0);
+  -fx-font-weight: bold;
+  -fx-letter-spacing: 1px;
+}
+
+/* Toggle/button specific refinements for primary */
 .toggle-button.neon-primary,
 .button.neon-primary {
   -fx-background-color: linear-gradient(
-    from 0% 0% to 0% 100%,
-    rgba(34, 211, 238, 0.25),
-    rgba(34, 211, 238, 0.12)
+    from 0% 0% to 100% 100%,
+    rgba(34, 211, 238, 0.12),
+    rgba(34, 211, 238, 0.18)
   );
-  -fx-border-color: #22d3ee;
-  -fx-text-fill: #cffafe;
-  -fx-border-width: 2;
-  -fx-background-radius: 12;
-  -fx-border-radius: 12;
-  -fx-font-family: "Audiowide", "Menlo", monospace;
-  -fx-font-size: 15;
-  -fx-padding: 10 28;
   -fx-effect: dropshadow(gaussian, #22d3ee55, 12, 0.6, 0, 0);
 }
 
+/* Primary hover/selected */
 .toggle-button.neon-primary:hover,
 .button.neon-primary:hover {
   -fx-background-color: linear-gradient(
-    from 0% 0% to 0% 100%,
-    rgba(34, 211, 238, 0.35),
-    rgba(34, 211, 238, 0.15)
+    from 0% 0% to 100% 100%,
+    rgba(34, 211, 238, 0.18),
+    rgba(34, 211, 238, 0.24)
   );
-  -fx-effect: dropshadow(gaussian, #22d3eecc, 28, 0.8, 0, 0);
+  -fx-effect: dropshadow(gaussian, #22d3ee66, 16, 0.65, 0, 0);
 }
-
-.toggle-button.neon-primary:selected {
+.toggle-button.neon-primary:selected,
+.button.neon-primary:selected {
   -fx-background-color: linear-gradient(
-    from 0% 0% to 0% 100%,
-    rgba(34, 211, 238, 0.45),
-    rgba(34, 211, 238, 0.2)
+    from 0% 0% to 100% 100%,
+    rgba(34, 211, 238, 0.26),
+    rgba(34, 211, 238, 0.20)
   );
-  -fx-effect: dropshadow(gaussian, #22d3eeff, 36, 0.9, 0, 0);
+  -fx-effect: dropshadow(gaussian, #22d3ee99, 18, 0.7, 0, 0);
 }
 
-/* Secondary (pink) */
+/* Neon secondary (pink) */
+.neon-secondary {
+  -fx-background-color: rgba(236, 72, 153, 0.28);
+  -fx-border-color: #ec4899;
+  -fx-text-fill: #f9c9ed;
+  -fx-effect: dropshadow(gaussian, #ec489977, 12, 0.6, 0, 0);
+  -fx-font-weight: bold;
+  -fx-letter-spacing: 1px;
+
+}
+
+/* Toggle/button specific refinements for secondary */
 .toggle-button.neon-secondary,
 .button.neon-secondary {
   -fx-background-color: linear-gradient(
-    from 0% 0% to 0% 100%,
+    from 0% 0% to 100% 100%,
     rgba(236, 72, 153, 0.25),
     rgba(236, 72, 153, 0.12)
   );
-  -fx-border-color: #ec4899;
-  -fx-text-fill: #f9a8d4;
-  -fx-border-width: 2;
-  -fx-background-radius: 12;
-  -fx-border-radius: 12;
-  -fx-font-family: "Audiowide", "Menlo", monospace;
-  -fx-font-size: 15;
-  -fx-padding: 10 28;
   -fx-effect: dropshadow(gaussian, #ec489955, 12, 0.6, 0, 0);
 }
 
+/* Secondary hover/selected */
 .toggle-button.neon-secondary:hover,
 .button.neon-secondary:hover {
   -fx-background-color: linear-gradient(
-    from 0% 0% to 0% 100%,
-    rgba(236, 72, 153, 0.35),
-    rgba(236, 72, 153, 0.15)
-  );
-  -fx-effect: dropshadow(gaussian, #ec4899cc, 28, 0.8, 0, 0);
-}
-
-.toggle-button.neon-secondary:selected {
-  -fx-background-color: linear-gradient(
-    from 0% 0% to 0% 100%,
-    rgba(236, 72, 153, 0.45),
+    from 0% 0% to 100% 100%,
+    rgba(236, 72, 153, 0.36),
     rgba(236, 72, 153, 0.2)
   );
-  -fx-effect: dropshadow(gaussian, #ec4899ff, 36, 0.9, 0, 0);
+  -fx-effect: dropshadow(gaussian, #ec4899aa, 20, 0.8, 0, 0);
+}
+.toggle-button.neon-secondary:selected,
+.button.neon-secondary:selected {
+  -fx-background-color: linear-gradient(
+    from 0% 0% to 100% 100%,
+    rgba(236, 72, 153, 0.42),
+    rgba(236, 72, 153, 0.34)
+  );
+  -fx-effect: dropshadow(gaussian, #ec4899cc, 22, 0.75, 0, 0);
 }
 
-/* Neon Primary (cyan) */
-.toggle-button.neon-primary {
-  -fx-background-color: linear-gradient(
-    from 0% 0% to 100% 100%,
-    rgba(34, 211, 238, 0.2),
-    rgba(34, 211, 238, 0.3)
-  );
-  -fx-border-color: #22d3ee;
-  -fx-text-fill: #cffafe;
-  -fx-border-width: 2;
-  -fx-background-radius: 12;
-  -fx-border-radius: 12;
-  -fx-font-family: "Audiowide", "Menlo", monospace;
-  -fx-font-size: 15;
-  -fx-padding: 12 32;
-  -fx-effect: dropshadow(gaussian, #22d3ee88, 16, 0.7, 0, 0);
-  -fx-cursor: hand;
-  -fx-font-weight: bold;
-  -fx-text-transform: uppercase;
-  -fx-letter-spacing: 2px;
-  -fx-transition: all 0.3s;
-}
-.toggle-button.neon-primary:hover {
-  -fx-background-color: linear-gradient(
-    from 0% 0% to 100% 100%,
-    rgba(34, 211, 238, 0.3),
-    rgba(34, 211, 238, 0.4)
-  );
-  -fx-effect: dropshadow(gaussian, #22d3eecc, 20, 0.9, 0, 0);
-}
-.toggle-button.neon-primary:selected {
-  -fx-background-color: linear-gradient(
-    from 0% 0% to 100% 100%,
-    rgba(34, 211, 238, 0.4),
-    rgba(34, 211, 238, 0.5)
-  );
-  -fx-effect: dropshadow(gaussian, #22d3eeff, 24, 0.8, 0, 0);
-}
-
-/* Neon Secondary (pink) */
-.toggle-button.neon-secondary {
-  -fx-background-color: linear-gradient(
-    from 0% 0% to 100% 100%,
-    rgba(236, 72, 153, 0.2),
-    rgba(236, 72, 153, 0.3)
-  );
-  -fx-border-color: #ec4899;
-  -fx-text-fill: #f9a8d4;
-  -fx-border-width: 2;
-  -fx-background-radius: 12;
-  -fx-border-radius: 12;
-  -fx-font-family: "Audiowide", "Menlo", monospace;
-  -fx-font-size: 15;
-  -fx-padding: 12 32;
-  -fx-effect: dropshadow(gaussian, #ec489988, 16, 0.7, 0, 0);
-  -fx-cursor: hand;
-  -fx-font-weight: bold;
-  -fx-text-transform: uppercase;
-  -fx-letter-spacing: 2px;
-  -fx-transition: all 0.3s;
-}
-.toggle-button.neon-secondary:hover {
-  -fx-background-color: linear-gradient(
-    from 0% 0% to 100% 100%,
-    rgba(236, 72, 153, 0.3),
-    rgba(236, 72, 153, 0.4)
-  );
-  -fx-effect: dropshadow(gaussian, #ec4899cc, 20, 0.9, 0, 0);
-}
-.toggle-button.neon-secondary:selected {
-  -fx-background-color: linear-gradient(
-    from 0% 0% to 100% 100%,
-    rgba(236, 72, 153, 0.4),
-    rgba(236, 72, 153, 0.5)
-  );
-  -fx-effect: dropshadow(gaussian, #ec4899ff, 24, 0.8, 0, 0);
-}
-
+/* Special: stronger but readable disabled state for secondary only */
 .toggle-button.neon-secondary:disabled,
 .button.neon-secondary:disabled {
-  /* stronger, readable pink background when disabled */
   -fx-background-color: linear-gradient(
     from 0% 0% to 100% 100%,
     rgba(236, 72, 153, 0.45),
     rgba(236, 72, 153, 0.35)
   );
   -fx-border-color: #ec4899;
-  -fx-border-width: 2;
-  -fx-background-radius: 12;
-  -fx-border-radius: 12;
   -fx-text-fill: #ffffff;
-  -fx-opacity: 0.7; /* avoid default dimming */
-
+  -fx-opacity: 0.85; /* still visibly disabled but readable */
   -fx-effect: dropshadow(gaussian, #ec489955, 8, 0.4, 0, 0);
 }
 
+/* Neon accent (purple) */
+.neon-accent {
+  -fx-background-color: rgba(168, 85, 247, 0.2);
+  -fx-border-color: #a855f7;
+  -fx-text-fill: #e9d5ff;
+  -fx-effect: dropshadow(gaussian, #a855f788, 12, 0.6, 0, 0);
+}
+.neon-accent:hover {
+  -fx-background-color: rgba(168, 85, 247, 0.3);
+  -fx-effect: dropshadow(gaussian, #a855f7cc, 20, 0.8, 0, 0);
+}
+
+/* ---------- Form & chat controls ---------- */
 .text-area {
   -fx-background-color: #23272e;
   -fx-control-inner-background: #23272e;
@@ -276,31 +178,7 @@
   -fx-prompt-text-fill: #64748b;
 }
 
-/* Dark scroll bar for all ScrollPane */
-.scroll-pane .scroll-bar:vertical,
-.scroll-pane .scroll-bar:horizontal {
-  -fx-background-color: #23272e;
-}
-
-/* Dark thumb (the draggable part) */
-.scroll-pane .thumb {
-  -fx-background-color: #334155;
-  -fx-background-radius: 8;
-}
-
-/* Dark track (the area behind the thumb) */
-.scroll-pane .track {
-  -fx-background-color: #23272e;
-  -fx-background-radius: 8;
-}
-
-/* Optional: darken increment/decrement buttons */
-.scroll-pane .increment-button,
-.scroll-pane .decrement-button {
-  -fx-background-color: #23272e;
-}
-
-/* Rounded corners and no border for ScrollPane */
+/* ---------- ScrollPane (dark mode) ---------- */
 .scroll-pane {
   -fx-background-radius: 12;
   -fx-border-radius: 12;
@@ -308,85 +186,71 @@
   -fx-background-color: #23272e;
   -fx-padding: 0;
 }
-
-/* Also round the viewport and content area */
 .scroll-pane .viewport {
   -fx-background-radius: 12;
   -fx-background-color: #23272e;
 }
-
-/* Remove any stroke from the scroll bar track and thumb */
-.scroll-pane .track,
-.scroll-pane .thumb {
-  -fx-background-radius: 8;
-  -fx-border-width: 0;
-}
-
-/* Remove border from increment/decrement buttons */
-.scroll-pane .increment-button,
-.scroll-pane .decrement-button {
-  -fx-background-radius: 8;
-  -fx-border-width: 0;
-}
-
 .scroll-pane .label,
 .scroll-pane .text {
   -fx-text-fill: #ffffff;
 }
+.scroll-pane .scroll-bar:vertical,
+.scroll-pane .scroll-bar:horizontal {
+  -fx-background-color: #23272e;
+}
+.scroll-pane .thumb {
+  -fx-background-color: #334155;
+  -fx-background-radius: 8;
+}
+.scroll-pane .track {
+  -fx-background-color: #23272e;
+  -fx-background-radius: 8;
+}
+.scroll-pane .increment-button,
+.scroll-pane .decrement-button {
+  -fx-background-color: #23272e;
+  -fx-background-radius: 8;
+  -fx-border-width: 0;
+}
 
-/* Dark-mode Slider styles */
+/* ---------- Slider (dark mode) ---------- */
 .slider {
   -fx-padding: 0 10;
+  -fx-focus-color: transparent;
+  -fx-faint-focus-color: transparent;
 }
-
-/* Track background */
 .slider .track {
-  -fx-background-color: #2b3138; /* darker track background */
-  -fx-background-radius: 6;
-  -fx-pref-height: 8; /* visible thickness for horizontal sliders */
-  -fx-padding: 0;
-}
-
-/* Filled part of the track (progress) */
-.slider .track .fill {
-  -fx-background-color: linear-gradient(
-    from 0% 0% to 100% 0%,
-    #a855f7 0%,
-    #22d3ee 100%
-  ); /* purple -> cyan gradient to match theme */
+  -fx-background-color: #2b3138;
   -fx-background-radius: 6;
   -fx-pref-height: 8;
 }
-
-/* Thumb (draggable knob) */
+.slider .track .fill {
+  -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #a855f7 0%, #22d3ee 100%);
+  -fx-background-radius: 6;
+  -fx-pref-height: 8;
+}
 .slider .thumb {
-  -fx-background-color: #e9d5ff; /* light thumb for contrast */
+  -fx-background-color: #e9d5ff;
   -fx-background-radius: 12;
-  -fx-border-color: #a855f7; /* purple stroke */
+  -fx-border-color: #a855f7;
   -fx-border-width: 2;
   -fx-pref-width: 18;
   -fx-pref-height: 18;
   -fx-effect: dropshadow(gaussian, #a855f788, 8, 0.5, 0, 0);
   -fx-cursor: hand;
 }
-
-/* Thumb hover/focus states */
 .slider .thumb:hover,
 .slider .thumb:focused {
   -fx-effect: dropshadow(gaussian, #a855f7cc, 14, 0.7, 0, 0);
   -fx-scale-x: 1.05;
   -fx-scale-y: 1.05;
 }
-
-/* Tick labels and value labels */
 .slider .tick-label,
 .slider .value-label {
-  -fx-text-fill: #e0e7ef; /* readable white */
+  -fx-text-fill: #e0e7ef;
   -fx-font-family: "Audiowide", "Menlo", monospace;
   -fx-font-size: 11px;
 }
-
-/* Disabled slider appearance */
 .slider:disabled .track {
   -fx-background-color: #1f2937;
 }
@@ -401,21 +265,42 @@
   -fx-opacity: 0.9;
 }
 
-/* Vertical slider adjustments */
-.slider.vertical .track {
-  -fx-pref-width: 8;
-  -fx-pref-height: 120;
-}
-.slider.vertical .track .fill {
-  -fx-pref-width: 8;
-}
-
-/* Ensure slider shows no sharp borders */
+/* Ensure no sharp borders from focus */
 .slider,
 .slider .track,
 .slider .thumb {
   -fx-focus-color: transparent;
   -fx-faint-focus-color: transparent;
 }
+
+/* ---------- Disabled controls readability ---------- */
+.button:disabled,
+.toggle-button:disabled {
+  -fx-text-fill: #cbd5e1;
+  -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(34,34,34,0.35), rgba(34,34,34,0.25));
+  -fx-border-color: rgba(255,255,255,0.06);
+  -fx-opacity: 1;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 4, 0.4, 0, 1);
+}
+
+/* Labels when disabled */
+.label:disabled,
+.text:disabled {
+  -fx-text-fill: #cbd5e1;
+  -fx-opacity: 1;
+}
+
+/* ---------- Misc ---------- */
+/* Cursor defaults for interactive items */
+.button,
+.toggle-button {
+  -fx-cursor: hand;
+}
+.button:disabled,
+.toggle-button:disabled {
+  -fx-cursor: default;
+}
+
+/* End of consolidated stylesheet */
 
 
