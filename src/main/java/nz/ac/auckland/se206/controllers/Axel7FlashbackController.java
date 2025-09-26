@@ -26,22 +26,22 @@ import nz.ac.auckland.se206.App;
 
 public class Axel7FlashbackController extends BaseFlashbackController {
   private static class Point {
-    private double xPosition;
-    private double yPosition;
+    private double positionX;
+    private double positionY;
 
-    Point(double xPosition, double yPosition) {
-      this.xPosition = xPosition;
-      this.yPosition = yPosition;
+    Point(double positionX, double positionY) {
+      this.positionX = positionX;
+      this.positionY = positionY;
     }
   }
 
   private static class PathFrame {
     private Point point;
-    private double tTime; // Time at which to reach this point
+    private double time; // Time at which to reach this point
 
-    PathFrame(Point point, double t) {
+    PathFrame(Point point, double time) {
       this.point = point;
-      this.tTime = t;
+      this.time = time;
     }
   }
 
@@ -63,7 +63,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       // Binary search for the right frame
       while (lo < hi) {
         int mid = (lo + hi) / 2 + 1;
-        if (frames.get(mid).tTime <= time) {
+        if (frames.get(mid).time <= time) {
           lo = mid;
         } else {
           hi = mid - 1;
@@ -77,9 +77,9 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       // Interpolate between lo and lo+1
       PathFrame start = frames.get(lo);
       PathFrame end = frames.get(lo + 1);
-      double ratio = (time - start.tTime) / (end.tTime - start.tTime);
-      double x = start.point.xPosition + ratio * (end.point.xPosition - start.point.xPosition);
-      double y = start.point.yPosition + ratio * (end.point.yPosition - start.point.yPosition);
+      double ratio = (time - start.time) / (end.time - start.time);
+      double x = start.point.positionX + ratio * (end.point.positionX - start.point.positionX);
+      double y = start.point.positionY + ratio * (end.point.positionY - start.point.positionY);
 
       return new Point(x, y);
     }
@@ -215,7 +215,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
             for (Map.Entry<Integer, Point> entry : points.entrySet()) {
               int id = entry.getKey();
               Point p = entry.getValue();
-              double dist = Math.hypot(p.xPosition - clickX, p.yPosition - clickY);
+              double dist = Math.hypot(p.positionX - clickX, p.positionY - clickY);
               if (dist < nearestDist) {
                 nearestDist = dist;
                 nearestId = id;
@@ -228,9 +228,9 @@ public class Axel7FlashbackController extends BaseFlashbackController {
                   "Nearest point to click: "
                       + nearestId
                       + " at ("
-                      + nearestPoint.xPosition
+                      + nearestPoint.positionX
                       + ", "
-                      + nearestPoint.yPosition
+                      + nearestPoint.positionY
                       + ")");
             }
           });
@@ -271,7 +271,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
         ctx.setFill(Color.rgb(255, 20, 20, 0.8));
       }
 
-      ctx.fillOval(p.xPosition - radius, p.yPosition - radius, radius * 2, radius * 2);
+      ctx.fillOval(p.positionX - radius, p.positionY - radius, radius * 2, radius * 2);
     }
 
     // Draw log entries up to this time
