@@ -137,14 +137,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       initialiseFlashback("/images/axel7.jpg", "axel7.txt", "Axel-7", sequence, nextButton);
 
       // Bind the timer object to the dynamic time string
-      App.getGameData()
-          .getDynamicTimeString()
-          .addCallback(
-              ((oldValue, newValue) -> {
-                timerController.setTime(newValue);
-                return true;
-              }),
-              true);
+      bindTimer(timerController);
 
       firstInit = false;
 
@@ -319,6 +312,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML
   public void sliderMoved() {
     if (firstTimeSliding) {
+      // Let the other characters know what the memory shows
       App.getGameData()
           .addChatEntry(
               "Axel-7 Memory",
@@ -327,6 +321,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       setSpeechBubbleContent(
           "Here you can see where I was in the moments leading up to the shutdown!");
 
+      // Automatically close the speech bubble
       openAndCloseSpeechBubble();
 
       firstTimeSliding = false;

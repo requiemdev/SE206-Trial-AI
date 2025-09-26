@@ -198,18 +198,12 @@ public class RoomController {
               .setMaxTokens(500);
 
       // Get chat history to provide context
-      StringBuilder chatHistoryBuilder = new StringBuilder();
-      for (GameData.ChatEntry message : App.getGameData().getChatHistory()) {
-        chatHistoryBuilder
-            .append(message.getSender())
-            .append(": ")
-            .append(message.getMessage())
-            .append("\n\n");
-      }
+      String chatHistory = App.getGameData().getChatHistoryString();
+
       // Get prompt with chat history
       String prompt =
           PromptEngineering.getPrompt(
-              "verdict.txt", Map.of("chatHistory", chatHistoryBuilder.toString()));
+              "verdict.txt", Map.of("chatHistory", chatHistory));
       chatCompletionRequest.addMessage(new ChatMessage("system", prompt));
       chatCompletionRequest.addMessage(
           new ChatMessage("user", "The user's rationale is: " + rationale));

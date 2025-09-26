@@ -137,8 +137,16 @@ public class GameData {
     globalChatHistory.add(new ChatEntry(author, message));
   }
 
-  public List<ChatEntry> getChatHistory() {
-    return globalChatHistory;
+  public String getChatHistoryString() {
+    StringBuilder chatHistoryBuilder = new StringBuilder();
+    for (GameData.ChatEntry message : globalChatHistory) {
+      chatHistoryBuilder
+          .append(message.getSender())
+          .append(": ")
+          .append(message.getMessage())
+          .append("\n\n");
+    }
+    return chatHistoryBuilder.toString();
   }
 
   public boolean mustGuess() {
