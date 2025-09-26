@@ -57,14 +57,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
       List<String> lines = loadLines("/data/enviroguard_lines.txt");
 
       // Bind the timer object to the dynamic time string
-      App.getGameData()
-          .getDynamicTimeString()
-          .addCallback(
-              ((oldValue, newValue) -> {
-                timerController.setTime(newValue);
-                return true;
-              }),
-              true);
+      bindTimer(timerController);
 
       FlashbackSequence sequence = new FlashbackSequence();
       sequence.addFrame(new FlashbackFrame("/images/enviroguard-warning.png", lines.get(0)));

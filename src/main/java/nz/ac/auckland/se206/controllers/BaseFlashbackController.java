@@ -218,7 +218,7 @@ public abstract class BaseFlashbackController {
     border.setArcWidth(18);
     border.setArcHeight(18);
     // Optional: drop shadow for glow
-    border.setEffect(new javafx.scene.effect.DropShadow(16, Color.web("#a855f7")));
+    border.setEffect(new DropShadow(16, Color.web("#a855f7")));
 
     iconContainer = new StackPane();
     iconContainer.getChildren().addAll(border, characterIcon);
@@ -417,21 +417,10 @@ public abstract class BaseFlashbackController {
                 .setModel(ChatCompletionRequest.Model.GPT_4_1_MINI)
                 .setMaxTokens(100);
 
-        // Join all the previous messages together to form the chat history
-        StringBuilder chatHistoryBuilder = new StringBuilder();
-
-        for (GameData.ChatEntry message : App.getGameData().getChatHistory()) {
-          chatHistoryBuilder
-              .append(message.getSender())
-              .append(": ")
-              .append(message.getMessage())
-              .append("\n\n");
-        }
-
         // Add the chat history into the promp
         String prompt =
             PromptEngineering.getPrompt(
-                promptFile, Map.of("chatHistory", chatHistoryBuilder.toString()));
+                promptFile, Map.of("chatHistory", App.getGameData().getChatHistoryString()));
         chatCompletionRequest.addMessage(new ChatMessage("system", prompt));
 
         // Schedule it to run in the background
@@ -586,6 +575,17 @@ public abstract class BaseFlashbackController {
     System.out.println("Current frame index: " + currentFrameIndex);
     System.out.println("Total frames: " + flashbackSequence.getFrames().size());
     return currentFrameIndex < flashbackSequence.getFrames().size();
+  }
+
+  protected void bindTimer(TimerController timerController) {
+    App.getGameData()
+        .getDynamicTimeString()
+        .addCallback(
+            ((oldValue, newValue) -> {
+              timerController.setTime(newValue);
+              return true;
+            }),
+            true);
   }
 
   private void setFlashbackFrame(int idx) {

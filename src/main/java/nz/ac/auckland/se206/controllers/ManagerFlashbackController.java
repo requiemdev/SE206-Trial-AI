@@ -51,14 +51,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       initialiseFlashback("/images/guy.jpg", "manager.txt", "Manager", sequence, nextButton);
 
       // Setup the timer to update properly
-      App.getGameData()
-          .getDynamicTimeString()
-          .addCallback(
-              ((oldValue, newValue) -> {
-                timerController.setTime(newValue);
-                return true;
-              }),
-              true);
+      bindTimer(timerController);
 
       firstInit = false;
 
