@@ -68,7 +68,10 @@ public class GameData {
                 int secondsLeft = GAME_DURATION_SECONDS - secondsElapsed;
 
                 if (GameData.this.startedGivingVerdictTime != -1) {
-                  int secondsSinceVerdict = (int) ((System.nanoTime() - GameData.this.startedGivingVerdictTime) / 1_000_000_000);
+                  int secondsSinceVerdict =
+                      (int)
+                          ((System.nanoTime() - GameData.this.startedGivingVerdictTime)
+                              / 1_000_000_000);
                   secondsLeft = Math.min(secondsLeft, -secondsSinceVerdict);
                 }
 

@@ -37,6 +37,8 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
  */
 public class RoomController {
 
+  private static boolean guessedCorrect = false;
+
   @FXML private Pane root;
   @FXML private Rectangle rectManager;
   @FXML private Rectangle rectControlPanel;
@@ -54,7 +56,7 @@ public class RoomController {
   private boolean isFirstTimeInit = true;
   private boolean escapedInstructions = false;
   private boolean isGuessing = false;
-  private static boolean guessedCorrect = false;
+
   // Ensure that LLM submit only runs once
   private final AtomicBoolean timeExpiredHandled = new AtomicBoolean(false);
   private final AtomicBoolean submitInProgress = new AtomicBoolean(false);
@@ -217,6 +219,7 @@ public class RoomController {
           new Task<Void>() {
             @Override
             protected Void call() throws Exception {
+              // Execute request
               ChatCompletionResult result = chatCompletionRequest.execute();
               Choice choice = result.getChoices().iterator().next();
               String response = choice.getChatMessage().getContent();
@@ -231,6 +234,7 @@ public class RoomController {
               String explanation = jsonObject.getString("explanation");
               String title;
 
+              // Determine title based on evaluation and whether the user guessed correctly
               if (evaluation.equals("correct") && guessedCorrect) {
                 title = "You made the correct verdict and rationale!";
               } else if (evaluation.equals("correct") && !guessedCorrect) {

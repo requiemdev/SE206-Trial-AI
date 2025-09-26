@@ -7,7 +7,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
 import javafx.animation.Animation;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -530,42 +529,42 @@ public abstract class BaseFlashbackController {
   // glow for path or circle
   protected void setGlow(Shape shape) {
     // Create glow for shape
-      DropShadow glow = new DropShadow();
-      glow.setColor(Color.LIGHTGOLDENRODYELLOW);
-      glow.setRadius(0); // Start with no glow
-      glow.setSpread(0.6);
-      glow.setOffsetX(0);
-      glow.setOffsetY(0);
-      shape.setOpacity(0); // Start transparent
-      shape.setEffect(glow);
+    DropShadow glow = new DropShadow();
+    glow.setColor(Color.LIGHTGOLDENRODYELLOW);
+    glow.setRadius(0); // Start with no glow
+    glow.setSpread(0.6);
+    glow.setOffsetX(0);
+    glow.setOffsetY(0);
+    shape.setOpacity(0); // Start transparent
+    shape.setEffect(glow);
 
-      Timeline timeline =
-          new Timeline(
-              // Glow in slowly
-              new KeyFrame(
-                  Duration.seconds(0),
-                  new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
-                  new KeyValue(shape.opacityProperty(), 0, Interpolator.EASE_BOTH)),
-              new KeyFrame(
-                  Duration.seconds(2),
-                  new KeyValue(glow.radiusProperty(), 20, Interpolator.EASE_BOTH),
-                  new KeyValue(shape.opacityProperty(), 1.0, Interpolator.EASE_BOTH)),
+    Timeline timeline =
+        new Timeline(
+            // Glow in slowly
+            new KeyFrame(
+                Duration.seconds(0),
+                new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
+                new KeyValue(shape.opacityProperty(), 0, Interpolator.EASE_BOTH)),
+            new KeyFrame(
+                Duration.seconds(2),
+                new KeyValue(glow.radiusProperty(), 20, Interpolator.EASE_BOTH),
+                new KeyValue(shape.opacityProperty(), 1.0, Interpolator.EASE_BOTH)),
 
-              // Hold glow for 2 seconds (no change)
-              new KeyFrame(
-                  Duration.seconds(2.5),
-                  new KeyValue(glow.radiusProperty(), 20, Interpolator.LINEAR),
-                  new KeyValue(shape.opacityProperty(), 1.0, Interpolator.LINEAR)),
+            // Hold glow for 2 seconds (no change)
+            new KeyFrame(
+                Duration.seconds(2.5),
+                new KeyValue(glow.radiusProperty(), 20, Interpolator.LINEAR),
+                new KeyValue(shape.opacityProperty(), 1.0, Interpolator.LINEAR)),
 
-              // Glow out slowly
-              new KeyFrame(
-                  Duration.seconds(4.5),
-                  new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
-                  new KeyValue(shape.opacityProperty(), 0, Interpolator.EASE_BOTH)));
+            // Glow out slowly
+            new KeyFrame(
+                Duration.seconds(4.5),
+                new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
+                new KeyValue(shape.opacityProperty(), 0, Interpolator.EASE_BOTH)));
 
-      timeline.setCycleCount(Animation.INDEFINITE);
-      timeline.setAutoReverse(false); // Already goes out manually
-      timeline.play();
+    timeline.setCycleCount(Animation.INDEFINITE);
+    timeline.setAutoReverse(false); // Already goes out manually
+    timeline.play();
   }
 
   protected boolean isFlashbackOngoing() {
