@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -312,6 +313,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML
   public void sliderMoved() {
     if (firstTimeSliding) {
+      this.setInteracted(true);
+
       // Let the other characters know what the memory shows
       App.getGameData()
           .addChatEntry(
@@ -359,6 +362,23 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    Thread thread =
+        new Thread(
+            () -> {
+              try {
+                Thread.sleep(5000);
+                if (!hasInteracted()) {
+                  Platform.runLater(
+                      () -> {
+                        setSpeechBubbleContent("Try sliding the purple slider!");
+                      });
+                }
+              } catch (InterruptedException e) {
+                // do nothing
+              }
+            });
+    thread.setDaemon(true);
+    thread.start();
   }
 
   @Override

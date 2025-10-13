@@ -90,6 +90,7 @@ public abstract class BaseFlashbackController {
   private String characterName;
   private boolean awaitingLlmResponse = false;
   private boolean chatted = false;
+  private boolean interacted = false;
 
   private FlashbackSequence flashbackSequence;
   private int currentFrameIndex = 0;
@@ -372,6 +373,7 @@ public abstract class BaseFlashbackController {
 
   protected void showChat() {
     chatOuterVbox.setVisible(true);
+    chatOuterVbox.toFront();
     chatInputField.requestFocus();
   }
 
@@ -392,6 +394,14 @@ public abstract class BaseFlashbackController {
 
   public boolean hasChatted() {
     return chatted;
+  }
+
+  public boolean hasInteracted() {
+    return interacted;
+  }
+
+  public void setInteracted(boolean bool) {
+    interacted = bool;
   }
 
   protected void sendLlmRequest(String promptFile) {

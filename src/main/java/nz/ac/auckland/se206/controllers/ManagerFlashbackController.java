@@ -2,6 +2,7 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import java.util.List;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -115,6 +116,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       return;
     }
 
+    this.setInteracted(true);
+
     // Only show the environmental laws in chat the first time the popup is opened
     if (firstTimeOpeningPopup) {
 
@@ -168,6 +171,23 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    Thread thread =
+        new Thread(
+            () -> {
+              try {
+                Thread.sleep(5000);
+                if (!hasInteracted()) {
+                  Platform.runLater(
+                      () -> {
+                        setSpeechBubbleContent("Try pressing the glowing book!");
+                      });
+                }
+              } catch (InterruptedException e) {
+                // do nothing
+              }
+            });
+    thread.setDaemon(true);
+    thread.start();
   }
 
   @Override
