@@ -6,13 +6,13 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Path;
 import javafx.scene.text.Font;
@@ -30,7 +30,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   @FXML private Button bookNextButton;
 
   @FXML private Path bookShape;
-  @FXML private ScrollPane textPopup;
+  @FXML private AnchorPane textPopup;
   @FXML private Text popupTextField;
   @FXML private Label popupTitle;
 
@@ -137,7 +137,6 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     this.blurFlashback();
     textPopup.setVisible(true);
     textPopup.requestFocus();
-    textPopup.setVvalue(0.0);
     inPopup = true;
 
     Font currentFont = popupTextField.getFont();

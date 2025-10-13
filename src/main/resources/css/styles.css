@@ -213,6 +213,36 @@
   -fx-border-width: 0;
 }
 
+/* ---------- AnchorPane (dark mode) ---------- */
+.anchor-pane {
+  -fx-background-radius: 12;
+  -fx-border-radius: 12;
+  -fx-border-width: 0;
+  -fx-background-color: #23272e;
+  -fx-padding: 0;
+}
+.anchor-pane .viewport {
+  -fx-background-radius: 12;
+  -fx-background-color: #23272e;
+}
+.anchor-pane .label,
+.anchor-pane .text {
+  -fx-text-fill: #ffffff;
+}
+.anchor-pane .thumb {
+  -fx-background-color: #334155;
+  -fx-background-radius: 8;
+}
+.anchor-pane .track {
+  -fx-background-color: #23272e;
+  -fx-background-radius: 8;
+}
+.anchor-pane .increment-button,
+.anchor-pane .decrement-button {
+  -fx-background-color: #23272e;
+  -fx-background-radius: 8;
+  -fx-border-width: 0;
+}
 /* ---------- Slider (dark mode) ---------- */
 .slider {
   -fx-padding: 0 10;
