@@ -25,6 +25,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -91,6 +92,7 @@ public abstract class BaseFlashbackController {
   private boolean awaitingLlmResponse = false;
   private boolean chatted = false;
   private boolean interacted = false;
+  private String promptFile;
 
   private FlashbackSequence flashbackSequence;
   private int currentFrameIndex = 0;
@@ -182,6 +184,7 @@ public abstract class BaseFlashbackController {
     this.characterName = characterName;
     this.flashbackSequence = flashbackSequence;
     this.currentFrameIndex = 0;
+    this.promptFile = promptFile;
     this.setFlashbackFrame(0);
 
     this.nextFrameButton = nextFrameButton;
@@ -280,7 +283,9 @@ public abstract class BaseFlashbackController {
     chatOuterVbox.setPrefWidth(chatOuterPane.getPrefWidth());
     chatOuterVbox.setPrefHeight(chatOuterPane.getPrefHeight());
 
-    // Create input field
+    // Create input field in an hbox, with a small submit button to the right of the textfield
+    HBox inputHbox = new HBox();
+
     chatInputField = new TextField();
     chatInputField.setPromptText("Type your message here...");
     chatInputField.setStyle(
@@ -293,17 +298,23 @@ public abstract class BaseFlashbackController {
     chatInputField.setOnKeyPressed(
         keyEvent -> {
           if (keyEvent.getCode() == KeyCode.ENTER) {
-            String message = chatInputField.getText().trim();
-            if (!message.isEmpty() && !awaitingLlmResponse) {
-              addChatMessage("You", "Player", message);
-              chatInputField.clear();
-              onQuestionAsked();
-              sendLlmRequest(promptFile);
-            }
+            sendMessage();
           }
         });
     chatInputField.setFont(Font.font(18));
-    chatOuterVbox.getChildren().add(chatInputField);
+
+    chatInputField.setPrefWidth(chatOuterVbox.getPrefWidth() - 116);
+
+    inputHbox.getChildren().add(chatInputField);
+    inputHbox.setSpacing(10);
+
+    Button sendButton = new Button("Send");
+    sendButton.getStyleClass().add("neon-primary");
+    sendButton.setStyle("-fx-padding: 8px 8px; -fx-font-size: 14px;");
+    sendButton.setOnAction(event -> sendMessage());
+    inputHbox.getChildren().add(sendButton);
+
+    chatOuterVbox.getChildren().add(inputHbox);
 
     // Make vertical scrollbar always visible
     chatScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
@@ -335,6 +346,16 @@ public abstract class BaseFlashbackController {
             + "-fx-background-radius: 12px;");
 
     getRootPane().getChildren().add(chatOuterPane);
+  }
+
+  private void sendMessage() {
+    String message = chatInputField.getText().trim();
+    if (!message.isEmpty() && !awaitingLlmResponse) {
+      addChatMessage("You", "Player", message);
+      chatInputField.clear();
+      onQuestionAsked();
+      sendLlmRequest(promptFile);
+    }
   }
 
   protected void addChatMessage(String characterName, String message) {

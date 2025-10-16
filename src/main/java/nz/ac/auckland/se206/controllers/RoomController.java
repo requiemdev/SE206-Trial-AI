@@ -324,6 +324,14 @@ public class RoomController {
     guessPopup.setVisible(true);
     isGuessing = true;
     App.getGameData().startVerdictTimer();
+
+    guessButton.setText("Submit Guess!");
+    guessButton.setOnMouseClicked(evt -> {
+      if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
+        return;
+      }
+      submitGuess(false);
+    });
   }
 
   public void updateGuessButtonState() {
