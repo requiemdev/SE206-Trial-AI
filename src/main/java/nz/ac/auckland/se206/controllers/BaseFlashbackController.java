@@ -84,7 +84,7 @@ public abstract class BaseFlashbackController {
   private double characterAnchorX;
   private double characterAnchorY;
   private ScrollPane chatScrollPane;
-  private VBox chatOuterVbox;
+  private Pane chatOuterPane;
   private VBox chatInnerVbox;
   private TextField chatInputField;
   private String characterName;
@@ -243,8 +243,11 @@ public abstract class BaseFlashbackController {
     getRootPane().getChildren().add(iconContainer);
 
     // Create chat area
+
+    chatOuterPane = new Pane();
+
     // VBox -> (Title Label, ScrollPane with VBox for chat messages, TextField for input)
-    chatOuterVbox = new VBox();
+    VBox chatOuterVbox = new VBox();
     chatOuterVbox.setStyle(
         "-fx-background-color: #23272e; "
             + "-fx-padding: 16px; "
@@ -264,11 +267,15 @@ public abstract class BaseFlashbackController {
     chatInnerVbox.setStyle("-fx-background-color: transparent; -fx-padding: 5px;");
     chatScrollPane.setContent(chatInnerVbox);
     chatOuterVbox.getChildren().add(chatScrollPane);
-    chatOuterVbox.setLayoutX(100);
-    chatOuterVbox.setLayoutY(100);
-    chatOuterVbox.setPrefWidth(getRootPane().getPrefWidth() - 200);
-    chatOuterVbox.setPrefHeight(getRootPane().getPrefHeight() - 200);
-    getRootPane().getChildren().add(chatOuterVbox);
+
+    chatOuterPane.setLayoutX(100);
+    chatOuterPane.setLayoutY(100);
+
+    chatOuterPane.setPrefWidth(getRootPane().getPrefWidth() - 200);
+    chatOuterPane.setPrefHeight(getRootPane().getPrefHeight() - 200);
+
+    chatOuterVbox.setPrefWidth(chatOuterPane.getPrefWidth());
+    chatOuterVbox.setPrefHeight(chatOuterPane.getPrefHeight());
 
     // Create input field
     chatInputField = new TextField();
@@ -301,11 +308,20 @@ public abstract class BaseFlashbackController {
     // Make chatScrollPane have most of the height
     chatScrollPane.setPrefHeight(chatOuterVbox.getPrefHeight() - 40); // 40px for the input field
 
-    // Hide the chat area initially
-    chatOuterVbox.setVisible(false);
+    // Add close button to top right to close chat
+    Button closeButton = new Button("✖");
+    closeButton.getStyleClass().add("close-button");
+    closeButton.setOnAction(event -> hideChatRequest());
+    closeButton.setLayoutX(chatOuterVbox.getPrefWidth() - 45);
+    closeButton.setLayoutY(5);
 
-    chatOuterVbox.setFocusTraversable(true);
-    chatOuterVbox.setOnKeyPressed(this::handleChatKeyPress);
+    chatOuterPane.getChildren().addAll(chatOuterVbox, closeButton);
+
+    // Hide the chat area initially
+    chatOuterPane.setVisible(false);
+
+    chatOuterPane.setFocusTraversable(true);
+    chatOuterPane.setOnKeyPressed(this::handleChatKeyPress);
 
     chatScrollPane.setStyle(
         "-fx-background: #23272e; "
@@ -313,6 +329,8 @@ public abstract class BaseFlashbackController {
             + "-fx-control-inner-background: #23272e; "
             + "-fx-border-radius: 12px; "
             + "-fx-background-radius: 12px;");
+
+    getRootPane().getChildren().add(chatOuterPane);
   }
 
   protected void addChatMessage(String characterName, String message) {
@@ -372,13 +390,13 @@ public abstract class BaseFlashbackController {
   protected void flashbackEnd() {}
 
   protected void showChat() {
-    chatOuterVbox.setVisible(true);
-    chatOuterVbox.toFront();
+    chatOuterPane.setVisible(true);
+    chatOuterPane.toFront();
     chatInputField.requestFocus();
   }
 
   protected void hideChat() {
-    chatOuterVbox.setVisible(false);
+    chatOuterPane.setVisible(false);
   }
 
   protected void handleChatKeyPress(KeyEvent keyEvent) {
@@ -480,7 +498,7 @@ public abstract class BaseFlashbackController {
   }
 
   protected boolean isChatOpen() {
-    return chatOuterVbox.isVisible();
+    return chatOuterPane.isVisible();
   }
 
   protected abstract void hideChatRequest();

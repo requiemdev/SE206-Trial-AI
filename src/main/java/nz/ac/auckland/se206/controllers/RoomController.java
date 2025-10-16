@@ -43,7 +43,7 @@ public class RoomController {
   @FXML private Rectangle rectControlPanel;
   @FXML private Rectangle rectRobot;
   @FXML private TimerController timerController;
-  @FXML private StackPane popup;
+  @FXML private Pane popup;
 
   @FXML private Pane guessPopup;
   @FXML private Label haveNotChattedLabel;
@@ -137,8 +137,7 @@ public class RoomController {
       }
 
       if (!escapedInstructions) {
-        popup.setVisible(false);
-        escapedInstructions = true;
+        closeInstructions();
       }
     } else if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ENTER) {
       if (isGuessing) {
@@ -147,6 +146,14 @@ public class RoomController {
         }
         submitGuess(false);
       }
+    }
+  }
+
+  @FXML
+  public void closeInstructions() {
+    if (!escapedInstructions) {
+      popup.setVisible(false);
+      escapedInstructions = true;
     }
   }
 
