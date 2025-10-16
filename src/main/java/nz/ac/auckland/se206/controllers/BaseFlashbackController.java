@@ -191,6 +191,9 @@ public abstract class BaseFlashbackController {
           event -> {
             this.setFlashbackFrame(this.currentFrameIndex + 1);
           });
+
+      nextFrameButton.setFocusTraversable(true);
+      nextFrameButton.requestFocus();
     }
 
     Image characterIconImage = new Image(imagePath);
