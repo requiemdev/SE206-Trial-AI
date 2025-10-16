@@ -1,18 +1,18 @@
 package nz.ac.auckland.se206.controllers;
 
-import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Path;
 import javafx.scene.text.Font;
@@ -26,9 +26,11 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
   @FXML private ImageView flashbackImage;
   @FXML private Button nextButton;
+  @FXML private Button bookPreviousButton;
+  @FXML private Button bookNextButton;
 
   @FXML private Path bookShape;
-  @FXML private ScrollPane textPopup;
+  @FXML private AnchorPane textPopup;
   @FXML private Text popupTextField;
   @FXML private Label popupTitle;
 
@@ -36,6 +38,9 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   private boolean firstInit = true;
   private String environmentalLaws;
   private boolean firstTimeOpeningPopup = true;
+
+  private int popupPage = 1;
+  private List<String> bookLines = new ArrayList<>();
 
   @FXML
   public void initialize() {
@@ -63,13 +68,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       // Hide blurArea for flashback
       blurArea.setVisible(false);
 
-      try {
-        // Load the environmental laws from files
-        environmentalLaws =
-            new String(App.class.getResourceAsStream("/data/env_laws.txt").readAllBytes());
-      } catch (IOException e) {
-        throw new RuntimeException(e);
-      }
+      // Load the environmental laws from files
+      bookLines = loadLines("/data/env_laws.txt");
 
       addChatMessage("Manager", lines.get(0) + " " + lines.get(1));
 
@@ -137,14 +137,30 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     this.blurFlashback();
     textPopup.setVisible(true);
     textPopup.requestFocus();
-    textPopup.setVvalue(0.0);
     inPopup = true;
 
     Font currentFont = popupTextField.getFont();
 
-    popupTextField.setText(environmentalLaws);
     popupTextField.setFont(Font.font(currentFont.getFamily(), 24));
     popupTitle.setText("Environmental Laws");
+  }
+
+  @FXML
+  public void handleBookPreviousButton() {
+    if (popupPage > 1) {
+      popupPage--;
+      popupTextField.setText(bookLines.get(popupPage));
+    }
+    textPopup.requestFocus();
+  }
+
+  @FXML
+  public void handleBookNextButton() {
+    if (popupPage < bookLines.size() - 1) {
+      popupPage++;
+      popupTextField.setText(bookLines.get(popupPage));
+    }
+    textPopup.requestFocus();
   }
 
   public void closePopup() {
