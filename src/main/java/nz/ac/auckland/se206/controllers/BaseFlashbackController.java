@@ -315,8 +315,9 @@ public abstract class BaseFlashbackController {
     Button closeButton = new Button("✖");
     closeButton.getStyleClass().add("close-button");
     closeButton.setOnAction(event -> hideChatRequest());
-    closeButton.setLayoutX(chatOuterVbox.getPrefWidth() - 45);
+    closeButton.setLayoutX(chatOuterVbox.getPrefWidth() - 40);
     closeButton.setLayoutY(5);
+    closeButton.setStyle("-fx-font-size: 12px;");
 
     chatOuterPane.getChildren().addAll(chatOuterVbox, closeButton);
 
