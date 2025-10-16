@@ -60,7 +60,7 @@
 /* Neon primary (cyan) - subtle default so it doesn't look selected */
 .neon-primary {
   -fx-background-color: rgba(34, 211, 238, 0.12); /* subtle base */
-  -fx-border-color: #52c2d3;
+  -fx-border-color: #4db3c3;
   -fx-text-fill: #73d8ec;
   -fx-effect: dropshadow(gaussian, #22d3ee33, 8, 0.45, 0, 0);
   -fx-font-weight: bold;
