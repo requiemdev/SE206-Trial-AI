@@ -81,9 +81,9 @@ public abstract class BaseFlashbackController {
 
   private static final boolean LLM_ENABLED = true;
   private static final boolean TTS_ENABLED = false;
-  private Label currentSpeechBubble = null;
-  private double characterAnchorX;
-  private double characterAnchorY;
+  protected Label currentSpeechBubble = null;
+  protected double characterAnchorX;
+  protected double characterAnchorY;
   private ScrollPane chatScrollPane;
   private Pane chatOuterPane;
   private VBox chatInnerVbox;
@@ -91,7 +91,7 @@ public abstract class BaseFlashbackController {
   private String characterName;
   private boolean awaitingLlmResponse = false;
   private boolean chatted = false;
-  private boolean interacted = false;
+  protected boolean interacted = false;
   private String promptFile;
 
   private FlashbackSequence flashbackSequence;
