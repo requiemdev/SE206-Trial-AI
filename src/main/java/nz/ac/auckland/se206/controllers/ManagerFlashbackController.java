@@ -275,7 +275,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     currentSpeechBubble.setWrapText(true);
 
     if (interacted) {
-      currentSpeechBubble.setMaxWidth(140.0);
+      currentSpeechBubble.setMaxWidth(150.0);
     } else {
       currentSpeechBubble.setMaxWidth(240.0);
     }
@@ -292,7 +292,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
           double computedHeight = currentSpeechBubble.getHeight();
 
           if (interacted) {
-            currentSpeechBubble.setLayoutX(characterAnchorX - computedWidth / 3.0 - 20);
+            currentSpeechBubble.setLayoutX(characterAnchorX - computedWidth / 3.0 - 30);
           } else {
             currentSpeechBubble.setLayoutX(characterAnchorX - computedWidth / 2.0 - 50);
           }
