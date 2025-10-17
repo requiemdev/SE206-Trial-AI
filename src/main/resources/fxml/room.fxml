@@ -8,7 +8,6 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
@@ -35,22 +34,23 @@
       <AnchorPane />
 
       <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
-      <StackPane fx:id="popup" layoutX="107.0" layoutY="178.0" prefHeight="150.0" prefWidth="485.0">
+      <Pane fx:id="popup" layoutX="107.0" layoutY="178.0">
          <children>
             <Rectangle id="startPopup" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="431.0" stroke="BLACK" strokeType="INSIDE" width="635.0" />
-            <Label prefHeight="243.0" prefWidth="342.0" text="Hint: Use the ESCAPE key to exit this (and any other popups)" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+            <Label layoutX="147.0" layoutY="94.0" prefHeight="243.0" prefWidth="342.0" text="Hint: Use the ESCAPE key to exit this (and any other popups)" textAlignment="CENTER" textFill="WHITE" wrapText="true">
                <font>
                   <Font size="36.0" />
                </font>
             </Label>
+            <Button layoutX="583.0" layoutY="14.0" mnemonicParsing="false" onAction="#closeInstructions" styleClass="close-button" text="✖" />
          </children>
-      </StackPane>
+      </Pane>
       <Button id="guessButton" fx:id="guessButton" layoutX="633.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="71.0" prefWidth="208.0" styleClass="neon-secondary" text="Talk to all parties first!" textAlignment="CENTER" wrapText="true">
          <font>
             <Font size="18.0" />
          </font>
       </Button>
-      <Pane fx:id="guessPopup" layoutX="107.0" layoutY="179.0" prefHeight="431.0" prefWidth="635.0">
+      <Pane fx:id="guessPopup" layoutX="107.0" layoutY="179.0" prefHeight="431.0" prefWidth="635.0" visible="false">
          <children>
             <Rectangle id="guessPopup" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="431.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="2.0" width="635.0" />
             <Label layoutX="32.0" layoutY="39.0" text="Was EnviroGuard's reasoning ethical?" textFill="WHITE">
