@@ -124,6 +124,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     }
 
     this.setInteracted(true);
+    updateButtonVisibility();
 
     // Only show the environmental laws in chat the first time the popup is opened
     if (firstTimeOpeningPopup) {
@@ -158,6 +159,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       popupPage--;
       popupTextField.setText(bookLines.get(popupPage));
       playPageFlipSound();
+      updateButtonVisibility();
     }
     textPopup.requestFocus();
   }
@@ -167,9 +169,16 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     if (popupPage < bookLines.size() - 1) {
       popupPage++;
       popupTextField.setText(bookLines.get(popupPage));
+      updateButtonVisibility();
       playPageFlipSound();
     }
     textPopup.requestFocus();
+  }
+
+  private void updateButtonVisibility() {
+    leftPageButton.setVisible(popupPage > 1);
+
+    rightPageButton.setVisible(popupPage < bookLines.size() - 1);
   }
 
   private void playPageFlipSound() {

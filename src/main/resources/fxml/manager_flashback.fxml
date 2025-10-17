@@ -68,11 +68,11 @@
             </Text>
             <Text fx:id="popupTextField1" layoutX="183.0" layoutY="330.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New Zealand Industrial Environmental Protection Obligations Act 2053:" textAlignment="CENTER" wrappingWidth="260.35211181640625">
                <font>
-                  <Font name="Times New Roman" size="20.0" />
+                  <Font name="Times New Roman" size="22.0" />
                </font>
             </Text>
-            <Polygon fx:id="rightPageButton" fill="#754739" layoutX="637.0" layoutY="447.0" onMouseClicked="#handleBookNextButton" points="0.0, 40.0, 21.45416259765625, 26.11151123046875, 0.0, 11.728515625" stroke="#57352a" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" strokeWidth="3.0" style="-fx-cursor: hand;" />
-            <Polygon fx:id="leftPageButton" fill="#754739" layoutX="217.0" layoutY="447.0" onMouseClicked="#handleBookPreviousButton" points="0.0, 40.0, -21.45416259765625, 26.11151123046875, 0.0, 11.728515625" stroke="#57352a" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" strokeWidth="3.0" style="-fx-cursor: hand;" />
+            <Polygon fx:id="rightPageButton" fill="#754739" layoutX="637.0" layoutY="444.0" onMouseClicked="#handleBookNextButton" points="0.0, 40.0, 21.45416259765625, 26.11151123046875, 0.0, 11.728515625" stroke="#57352a" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" strokeWidth="3.0" style="-fx-cursor: hand;" />
+            <Polygon fx:id="leftPageButton" fill="#754739" layoutX="468.0" layoutY="444.0" onMouseClicked="#handleBookPreviousButton" points="0.0, 40.0, -21.45416259765625, 26.11151123046875, 0.0, 11.728515625" stroke="#57352a" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" strokeWidth="3.0" style="-fx-cursor: hand;" />
          </children>
       </AnchorPane>
       <Button fx:id="nextButton" layoutX="580.0" layoutY="670.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="120.0" styleClass="neon-secondary" stylesheets="@../css/styles.css" text="Next" textFill="#000000" />
