@@ -118,6 +118,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
       return;
     }
     this.setInteracted(true);
+    leaveButton.setDisable(true);
 
     // Blur the background
     this.enableBlur();
@@ -217,6 +218,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
   public void closePopup() {
     lineChartPopup.setVisible(false);
+    leaveButton.setDisable(false);
     this.disableBlur();
     inPopup = false;
   }

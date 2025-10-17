@@ -41,6 +41,11 @@
                     <ClosePath />
                 </elements>
             </Path>
+             <Button fx:id="leaveButton" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="14.0" minHeight="0.0" minWidth="0.0" mnemonicParsing="false" onAction="#returnToMainScene" prefHeight="49.0" prefWidth="86.0" style="-fx-font-size: 64; -fx-padding: -40px 0 -32px; -fx-font-family: Cambria;" styleClass="neon-accent" text="←" textAlignment="CENTER" wrapText="true">
+                 <font>
+                     <Font name="Arial" size="64.0" />
+                 </font>
+             </Button>
          </children>
       </Pane>
       <ImageView fx:id="flashbackImage" fitWidth="859.0" preserveRatio="true">

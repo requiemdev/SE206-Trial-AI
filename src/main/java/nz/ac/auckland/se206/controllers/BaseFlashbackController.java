@@ -14,6 +14,7 @@ import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
@@ -98,6 +99,9 @@ public abstract class BaseFlashbackController {
   private int currentFrameIndex = 0;
   private Button nextFrameButton;
   private StackPane iconContainer;
+
+  @FXML
+  protected Button leaveButton;
 
   protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
     // Close any existing speech bubble
@@ -418,10 +422,12 @@ public abstract class BaseFlashbackController {
     chatOuterPane.setVisible(true);
     chatOuterPane.toFront();
     chatInputField.requestFocus();
+    leaveButton.setDisable(true);
   }
 
   protected void hideChat() {
     chatOuterPane.setVisible(false);
+    leaveButton.setDisable(false);
   }
 
   protected void handleChatKeyPress(KeyEvent keyEvent) {
@@ -528,7 +534,8 @@ public abstract class BaseFlashbackController {
 
   protected abstract void hideChatRequest();
 
-  protected void returnToMainScene() {
+  @FXML
+  public void returnToMainScene() {
     try {
       TextToSpeech.stopSpeaking();
       App.setRoot("room");
