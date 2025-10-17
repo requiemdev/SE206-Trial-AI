@@ -51,28 +51,28 @@
       </ImageView>
       <AnchorPane fx:id="textPopup" layoutX="1.0" layoutY="39.0" minHeight="0.0" minWidth="0.0" onKeyPressed="#handleKeyPress" prefHeight="623.0" prefWidth="857.0" visible="false">
          <children>
-            <ImageView fitHeight="898.0" fitWidth="1002.0" layoutX="-21.0" layoutY="-142.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="723.0" fitWidth="747.0" layoutX="71.0" layoutY="-37.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/manager_book.png" />
                </image>
             </ImageView>
-            <Label fx:id="popupTitle" layoutX="138.0" layoutY="232.0" prefHeight="50.0" prefWidth="296.0" text="Environmental Laws" textAlignment="CENTER" AnchorPane.leftAnchor="138.0" AnchorPane.topAnchor="232.0">
+            <Label fx:id="popupTitle" layoutX="197.0" layoutY="253.0" prefHeight="50.0" prefWidth="232.0" text="Environmental Laws" textAlignment="CENTER" AnchorPane.leftAnchor="197.0" AnchorPane.topAnchor="253.0">
                <font>
-                  <Font name="Times New Roman Bold" size="30.0" />
+                  <Font name="Times New Roman Bold" size="25.0" />
                </font>
             </Label>
-            <Text fx:id="popupTextField" layoutX="454.0" layoutY="134.0" strokeType="OUTSIDE" strokeWidth="0.0" text="1. All manufacturers, by law, are required to minimise their emissions of harmful products in order to protect the environment." wrappingWidth="272.0" AnchorPane.leftAnchor="454.0" AnchorPane.rightAnchor="131.0" AnchorPane.topAnchor="112.61328125">
+            <Text fx:id="popupTextField" layoutX="453.0" layoutY="181.822265625" strokeType="OUTSIDE" strokeWidth="0.0" text="1. All manufacturers, by law, are required to minimise their emissions of harmful products in order to protect the environment." wrappingWidth="214.8175048828125" AnchorPane.leftAnchor="453.0" AnchorPane.rightAnchor="189.0" AnchorPane.topAnchor="164.0">
                <font>
-                  <Font name="Times New Roman" size="24.0" />
+                  <Font name="Times New Roman" size="20.0" />
                </font>
             </Text>
-            <Text fx:id="popupTextField1" layoutX="138.0" layoutY="305.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New Zealand Industrial Environmental Protection Obligations Act 2053:" textAlignment="CENTER" wrappingWidth="260.35211181640625">
+            <Text fx:id="popupTextField1" layoutX="183.0" layoutY="330.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New Zealand Industrial Environmental Protection Obligations Act 2053:" textAlignment="CENTER" wrappingWidth="260.35211181640625">
                <font>
-                  <Font name="Times New Roman" size="24.0" />
+                  <Font name="Times New Roman" size="20.0" />
                </font>
             </Text>
-            <Polygon fill="#754739" layoutX="701.0" layoutY="470.0" onMouseClicked="#handleBookNextButton" points="0.0, 40.0, 21.45416259765625, 26.11151123046875, 0.0, 11.728515625" stroke="#57352a" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" strokeWidth="3.0" style="-fx-cursor: hand;" />
-            <Polygon fill="#754739" layoutX="163.0" layoutY="470.0" onMouseClicked="#handleBookPreviousButton" points="0.0, 40.0, -21.45416259765625, 26.11151123046875, 0.0, 11.728515625" stroke="#57352a" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" strokeWidth="3.0" style="-fx-cursor: hand;" />
+            <Polygon fx:id="rightPageButton" fill="#754739" layoutX="637.0" layoutY="447.0" onMouseClicked="#handleBookNextButton" points="0.0, 40.0, 21.45416259765625, 26.11151123046875, 0.0, 11.728515625" stroke="#57352a" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" strokeWidth="3.0" style="-fx-cursor: hand;" />
+            <Polygon fx:id="leftPageButton" fill="#754739" layoutX="217.0" layoutY="447.0" onMouseClicked="#handleBookPreviousButton" points="0.0, 40.0, -21.45416259765625, 26.11151123046875, 0.0, 11.728515625" stroke="#57352a" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" strokeWidth="3.0" style="-fx-cursor: hand;" />
          </children>
       </AnchorPane>
       <Button fx:id="nextButton" layoutX="580.0" layoutY="670.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="120.0" styleClass="neon-secondary" stylesheets="@../css/styles.css" text="Next" textFill="#000000" />

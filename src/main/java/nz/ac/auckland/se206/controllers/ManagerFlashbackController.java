@@ -3,6 +3,7 @@ package nz.ac.auckland.se206.controllers;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,7 +15,10 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Path;
+import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import nz.ac.auckland.se206.App;
@@ -33,11 +37,14 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   @FXML private AnchorPane textPopup;
   @FXML private Text popupTextField;
   @FXML private Label popupTitle;
+  @FXML private Polygon leftPageButton;
+  @FXML private Polygon rightPageButton;
 
   private boolean inPopup = false;
   private boolean firstInit = true;
   private String environmentalLaws;
   private boolean firstTimeOpeningPopup = true;
+  private static boolean SFX_ENABLED = true;
 
   private int popupPage = 1;
   private List<String> bookLines = new ArrayList<>();
@@ -150,6 +157,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     if (popupPage > 1) {
       popupPage--;
       popupTextField.setText(bookLines.get(popupPage));
+      playPageFlipSound();
     }
     textPopup.requestFocus();
   }
@@ -159,8 +167,31 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     if (popupPage < bookLines.size() - 1) {
       popupPage++;
       popupTextField.setText(bookLines.get(popupPage));
+      playPageFlipSound();
     }
     textPopup.requestFocus();
+  }
+
+  private void playPageFlipSound() {
+    if (!SFX_ENABLED) return;
+    Task<Void> task =
+        new Task<>() {
+          @Override
+          public Void call() {
+            MediaPlayer currentMediaPlayer =
+                new MediaPlayer(
+                    new Media(getClass().getResource("/sounds/page_flip.mp3").toExternalForm()));
+            currentMediaPlayer.play();
+            currentMediaPlayer.setOnEndOfMedia(
+                () -> {
+                  currentMediaPlayer.dispose();
+                });
+            return null;
+          }
+        };
+    Thread thread = new Thread(task);
+    thread.setDaemon(true);
+    thread.start();
   }
 
   public void closePopup() {
