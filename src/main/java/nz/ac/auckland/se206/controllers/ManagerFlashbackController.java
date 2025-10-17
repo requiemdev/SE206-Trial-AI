@@ -116,6 +116,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       return;
     }
 
+    leaveButton.setDisable(true);
+
     this.setInteracted(true);
 
     // Only show the environmental laws in chat the first time the popup is opened
@@ -166,6 +168,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   public void closePopup() {
     textPopup.setVisible(false);
     this.unblurFlashback();
+    leaveButton.setDisable(false);
     inPopup = false;
   }
 

@@ -27,7 +27,7 @@
             </ImageView>
             <Rectangle fx:id="graph" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="325.0" layoutX="288.0" layoutY="152.0" onMouseClicked="#openLineChartPopup" opacity="0.0" stroke="BLACK" strokeType="INSIDE" style="-fx-cursor: hand;" width="286.0" />
             <Circle fx:id="clickGuide" fill="#1f93ff00" layoutX="430.0" layoutY="282.0" mouseTransparent="true" radius="115.0" stroke="LIGHTGOLDENRODYELLOW" strokeType="INSIDE" strokeWidth="5.0" />
-            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="14.0" minHeight="0.0" minWidth="0.0" mnemonicParsing="false" onAction="#returnToMainScene" prefHeight="49.0" prefWidth="86.0" style="-fx-font-size: 64; -fx-padding: -40px 0 -32px; -fx-font-family: Cambria;" styleClass="neon-accent" text="←" textAlignment="CENTER" wrapText="true">
+            <Button fx:id="leaveButton" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="14.0" minHeight="0.0" minWidth="0.0" mnemonicParsing="false" onAction="#returnToMainScene" prefHeight="49.0" prefWidth="86.0" style="-fx-font-size: 64; -fx-padding: -40px 0 -32px; -fx-font-family: Cambria;" styleClass="neon-accent" text="←" textAlignment="CENTER" wrapText="true">
                <font>
                   <Font name="Arial" size="64.0" />
                </font>

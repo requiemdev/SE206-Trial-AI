@@ -100,6 +100,9 @@ public abstract class BaseFlashbackController {
   private Button nextFrameButton;
   private StackPane iconContainer;
 
+  @FXML
+  protected Button leaveButton;
+
   protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
     // Close any existing speech bubble
     closeSpeechBubble();
@@ -419,10 +422,12 @@ public abstract class BaseFlashbackController {
     chatOuterPane.setVisible(true);
     chatOuterPane.toFront();
     chatInputField.requestFocus();
+    leaveButton.setDisable(true);
   }
 
   protected void hideChat() {
     chatOuterPane.setVisible(false);
+    leaveButton.setDisable(false);
   }
 
   protected void handleChatKeyPress(KeyEvent keyEvent) {
