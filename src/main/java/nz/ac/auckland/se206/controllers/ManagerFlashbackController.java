@@ -1,22 +1,28 @@
 package nz.ac.auckland.se206.controllers;
 
-import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Path;
+import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class ManagerFlashbackController extends BaseFlashbackController {
   @FXML private Pane rootPane;
@@ -25,16 +31,24 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
   @FXML private ImageView flashbackImage;
   @FXML private Button nextButton;
+  @FXML private Button bookPreviousButton;
+  @FXML private Button bookNextButton;
 
   @FXML private Path bookShape;
-  @FXML private ScrollPane textPopup;
+  @FXML private AnchorPane textPopup;
   @FXML private Text popupTextField;
   @FXML private Label popupTitle;
+  @FXML private Polygon leftPageButton;
+  @FXML private Polygon rightPageButton;
 
   private boolean inPopup = false;
   private boolean firstInit = true;
   private String environmentalLaws;
   private boolean firstTimeOpeningPopup = true;
+  private static boolean SFX_ENABLED = true;
+
+  private int popupPage = 1;
+  private List<String> bookLines = new ArrayList<>();
 
   @FXML
   public void initialize() {
@@ -62,13 +76,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       // Hide blurArea for flashback
       blurArea.setVisible(false);
 
-      try {
-        // Load the environmental laws from files
-        environmentalLaws =
-            new String(App.class.getResourceAsStream("/data/env_laws.txt").readAllBytes());
-      } catch (IOException e) {
-        throw new RuntimeException(e);
-      }
+      // Load the environmental laws from files
+      bookLines = loadLines("/data/env_laws.txt");
 
       addChatMessage("Manager", lines.get(0) + " " + lines.get(1));
 
@@ -115,6 +124,11 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       return;
     }
 
+    leaveButton.setDisable(true);
+
+    this.setInteracted(true);
+    updateButtonVisibility();
+
     // Only show the environmental laws in chat the first time the popup is opened
     if (firstTimeOpeningPopup) {
 
@@ -134,19 +148,68 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     this.blurFlashback();
     textPopup.setVisible(true);
     textPopup.requestFocus();
-    textPopup.setVvalue(0.0);
     inPopup = true;
 
     Font currentFont = popupTextField.getFont();
 
-    popupTextField.setText(environmentalLaws);
     popupTextField.setFont(Font.font(currentFont.getFamily(), 24));
     popupTitle.setText("Environmental Laws");
+  }
+
+  @FXML
+  public void handleBookPreviousButton() {
+    if (popupPage > 1) {
+      popupPage--;
+      popupTextField.setText(bookLines.get(popupPage));
+      playPageFlipSound();
+      updateButtonVisibility();
+    }
+    textPopup.requestFocus();
+  }
+
+  @FXML
+  public void handleBookNextButton() {
+    if (popupPage < bookLines.size() - 1) {
+      popupPage++;
+      popupTextField.setText(bookLines.get(popupPage));
+      updateButtonVisibility();
+      playPageFlipSound();
+    }
+    textPopup.requestFocus();
+  }
+
+  private void updateButtonVisibility() {
+    leftPageButton.setVisible(popupPage > 1);
+
+    rightPageButton.setVisible(popupPage < bookLines.size() - 1);
+  }
+
+  private void playPageFlipSound() {
+    if (!SFX_ENABLED) return;
+    Task<Void> task =
+        new Task<>() {
+          @Override
+          public Void call() {
+            MediaPlayer currentMediaPlayer =
+                new MediaPlayer(
+                    new Media(getClass().getResource("/sounds/page_flip.mp3").toExternalForm()));
+            currentMediaPlayer.play();
+            currentMediaPlayer.setOnEndOfMedia(
+                () -> {
+                  currentMediaPlayer.dispose();
+                });
+            return null;
+          }
+        };
+    Thread thread = new Thread(task);
+    thread.setDaemon(true);
+    thread.start();
   }
 
   public void closePopup() {
     textPopup.setVisible(false);
     this.unblurFlashback();
+    leaveButton.setDisable(false);
     inPopup = false;
   }
 
@@ -168,11 +231,106 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    Thread thread =
+        new Thread(
+            () -> {
+              try {
+                Thread.sleep(5000);
+                if (!hasInteracted()) {
+                  Platform.runLater(
+                      () -> {
+                        setSpeechBubbleContent("Try pressing the glowing book!");
+                      });
+                }
+              } catch (InterruptedException e) {
+                // do nothing
+              }
+            });
+    thread.setDaemon(true);
+    thread.start();
   }
 
   @Override
   protected void hideChatRequest() {
     hideChat();
     unblurFlashback();
+  }
+
+  @Override
+  protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
+    // Close any existing speech bubble
+    closeSpeechBubble();
+
+    // Create the speech bubble
+    currentSpeechBubble = new Label(content);
+
+    // Setup the look and layout of the speech bubble
+    currentSpeechBubble.setStyle(
+        "-fx-background-color: #23272e; "
+            + "-fx-text-fill: #e0e7ef; "
+            + "-fx-font-size: 16px; "
+            + "-fx-padding: 14px 18px; "
+            + "-fx-background-radius: 16px; "
+            + "-fx-border-radius: 16px; "
+            + "-fx-border-color: #a855f7; "
+            + "-fx-border-width: 2px; "
+            + "-fx-effect: dropshadow(gaussian, #a855f7, 16, 0.5, 0, 0);");
+    currentSpeechBubble.setWrapText(true);
+
+    if (interacted) {
+      currentSpeechBubble.setMaxWidth(150.0);
+    } else {
+      currentSpeechBubble.setMaxWidth(240.0);
+    }
+
+    // Add it to the root pane
+    getRootPane().getChildren().add(currentSpeechBubble);
+    currentSpeechBubble.toFront();
+    currentSpeechBubble.setVisible(false);
+
+    // Once the text size is computed, we can position it
+    Runnable runAfterSizeComputer =
+        () -> {
+          double computedWidth = currentSpeechBubble.getWidth();
+          double computedHeight = currentSpeechBubble.getHeight();
+
+          if (interacted) {
+            currentSpeechBubble.setLayoutX(characterAnchorX - computedWidth / 3.0 - 30);
+          } else {
+            currentSpeechBubble.setLayoutX(characterAnchorX - computedWidth / 2.0 - 50);
+          }
+
+          currentSpeechBubble.setLayoutY(characterAnchorY - computedHeight - 20);
+
+          currentSpeechBubble.setVisible(true);
+
+          System.out.println("Positioning Info:");
+          System.out.println("Character Anchor X: " + characterAnchorX);
+          System.out.println("Character Anchor Y: " + characterAnchorY);
+          System.out.println("Computed Width: " + computedWidth);
+          System.out.println("Computed Height: " + computedHeight);
+          System.out.println("Speech Bubble X: " + currentSpeechBubble.getLayoutX());
+          System.out.println("Speech Bubble Y: " + currentSpeechBubble.getLayoutY());
+        };
+
+    // Add listeners to the width and height properties of the speech bubble
+    // So that we can position it correctly once the size is computed
+    currentSpeechBubble
+        .widthProperty()
+        .addListener(
+            (observable, oldValue, newValue) -> {
+              Platform.runLater(runAfterSizeComputer);
+            });
+
+    currentSpeechBubble
+        .heightProperty()
+        .addListener(
+            (observable, oldValue, newValue) -> {
+              // It may run twice but oh well
+              Platform.runLater(runAfterSizeComputer);
+            });
+
+    // Then, speak the content
+    return speak(content, 3.0);
   }
 }

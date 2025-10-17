@@ -14,6 +14,7 @@ import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
@@ -25,6 +26,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -80,21 +82,26 @@ public abstract class BaseFlashbackController {
 
   private static final boolean LLM_ENABLED = true;
   private static final boolean TTS_ENABLED = false;
-  private Label currentSpeechBubble = null;
-  private double characterAnchorX;
-  private double characterAnchorY;
+  protected Label currentSpeechBubble = null;
+  protected double characterAnchorX;
+  protected double characterAnchorY;
   private ScrollPane chatScrollPane;
-  private VBox chatOuterVbox;
+  private Pane chatOuterPane;
   private VBox chatInnerVbox;
   private TextField chatInputField;
   private String characterName;
   private boolean awaitingLlmResponse = false;
   private boolean chatted = false;
+  protected boolean interacted = false;
+  private String promptFile;
 
   private FlashbackSequence flashbackSequence;
   private int currentFrameIndex = 0;
   private Button nextFrameButton;
   private StackPane iconContainer;
+
+  @FXML
+  protected Button leaveButton;
 
   protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
     // Close any existing speech bubble
@@ -181,6 +188,7 @@ public abstract class BaseFlashbackController {
     this.characterName = characterName;
     this.flashbackSequence = flashbackSequence;
     this.currentFrameIndex = 0;
+    this.promptFile = promptFile;
     this.setFlashbackFrame(0);
 
     this.nextFrameButton = nextFrameButton;
@@ -190,6 +198,9 @@ public abstract class BaseFlashbackController {
           event -> {
             this.setFlashbackFrame(this.currentFrameIndex + 1);
           });
+
+      nextFrameButton.setFocusTraversable(true);
+      nextFrameButton.requestFocus();
     }
 
     Image characterIconImage = new Image(imagePath);
@@ -242,8 +253,11 @@ public abstract class BaseFlashbackController {
     getRootPane().getChildren().add(iconContainer);
 
     // Create chat area
+
+    chatOuterPane = new Pane();
+
     // VBox -> (Title Label, ScrollPane with VBox for chat messages, TextField for input)
-    chatOuterVbox = new VBox();
+    VBox chatOuterVbox = new VBox();
     chatOuterVbox.setStyle(
         "-fx-background-color: #23272e; "
             + "-fx-padding: 16px; "
@@ -263,13 +277,19 @@ public abstract class BaseFlashbackController {
     chatInnerVbox.setStyle("-fx-background-color: transparent; -fx-padding: 5px;");
     chatScrollPane.setContent(chatInnerVbox);
     chatOuterVbox.getChildren().add(chatScrollPane);
-    chatOuterVbox.setLayoutX(100);
-    chatOuterVbox.setLayoutY(100);
-    chatOuterVbox.setPrefWidth(getRootPane().getPrefWidth() - 200);
-    chatOuterVbox.setPrefHeight(getRootPane().getPrefHeight() - 200);
-    getRootPane().getChildren().add(chatOuterVbox);
 
-    // Create input field
+    chatOuterPane.setLayoutX(100);
+    chatOuterPane.setLayoutY(100);
+
+    chatOuterPane.setPrefWidth(getRootPane().getPrefWidth() - 200);
+    chatOuterPane.setPrefHeight(getRootPane().getPrefHeight() - 200);
+
+    chatOuterVbox.setPrefWidth(chatOuterPane.getPrefWidth());
+    chatOuterVbox.setPrefHeight(chatOuterPane.getPrefHeight());
+
+    // Create input field in an hbox, with a small submit button to the right of the textfield
+    HBox inputHbox = new HBox();
+
     chatInputField = new TextField();
     chatInputField.setPromptText("Type your message here...");
     chatInputField.setStyle(
@@ -282,17 +302,23 @@ public abstract class BaseFlashbackController {
     chatInputField.setOnKeyPressed(
         keyEvent -> {
           if (keyEvent.getCode() == KeyCode.ENTER) {
-            String message = chatInputField.getText().trim();
-            if (!message.isEmpty() && !awaitingLlmResponse) {
-              addChatMessage("You", "Player", message);
-              chatInputField.clear();
-              onQuestionAsked();
-              sendLlmRequest(promptFile);
-            }
+            sendMessage();
           }
         });
     chatInputField.setFont(Font.font(18));
-    chatOuterVbox.getChildren().add(chatInputField);
+
+    chatInputField.setPrefWidth(chatOuterVbox.getPrefWidth() - 116);
+
+    inputHbox.getChildren().add(chatInputField);
+    inputHbox.setSpacing(10);
+
+    Button sendButton = new Button("Send");
+    sendButton.getStyleClass().add("neon-primary");
+    sendButton.setStyle("-fx-padding: 8px 8px; -fx-font-size: 14px;");
+    sendButton.setOnAction(event -> sendMessage());
+    inputHbox.getChildren().add(sendButton);
+
+    chatOuterVbox.getChildren().add(inputHbox);
 
     // Make vertical scrollbar always visible
     chatScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
@@ -300,11 +326,21 @@ public abstract class BaseFlashbackController {
     // Make chatScrollPane have most of the height
     chatScrollPane.setPrefHeight(chatOuterVbox.getPrefHeight() - 40); // 40px for the input field
 
-    // Hide the chat area initially
-    chatOuterVbox.setVisible(false);
+    // Add close button to top right to close chat
+    Button closeButton = new Button("✖");
+    closeButton.getStyleClass().add("close-button");
+    closeButton.setOnAction(event -> hideChatRequest());
+    closeButton.setLayoutX(chatOuterVbox.getPrefWidth() - 40);
+    closeButton.setLayoutY(5);
+    closeButton.setStyle("-fx-font-size: 12px;");
 
-    chatOuterVbox.setFocusTraversable(true);
-    chatOuterVbox.setOnKeyPressed(this::handleChatKeyPress);
+    chatOuterPane.getChildren().addAll(chatOuterVbox, closeButton);
+
+    // Hide the chat area initially
+    chatOuterPane.setVisible(false);
+
+    chatOuterPane.setFocusTraversable(true);
+    chatOuterPane.setOnKeyPressed(this::handleChatKeyPress);
 
     chatScrollPane.setStyle(
         "-fx-background: #23272e; "
@@ -312,6 +348,18 @@ public abstract class BaseFlashbackController {
             + "-fx-control-inner-background: #23272e; "
             + "-fx-border-radius: 12px; "
             + "-fx-background-radius: 12px;");
+
+    getRootPane().getChildren().add(chatOuterPane);
+  }
+
+  private void sendMessage() {
+    String message = chatInputField.getText().trim();
+    if (!message.isEmpty() && !awaitingLlmResponse) {
+      addChatMessage("You", "Player", message);
+      chatInputField.clear();
+      onQuestionAsked();
+      sendLlmRequest(promptFile);
+    }
   }
 
   protected void addChatMessage(String characterName, String message) {
@@ -371,12 +419,15 @@ public abstract class BaseFlashbackController {
   protected void flashbackEnd() {}
 
   protected void showChat() {
-    chatOuterVbox.setVisible(true);
+    chatOuterPane.setVisible(true);
+    chatOuterPane.toFront();
     chatInputField.requestFocus();
+    leaveButton.setDisable(true);
   }
 
   protected void hideChat() {
-    chatOuterVbox.setVisible(false);
+    chatOuterPane.setVisible(false);
+    leaveButton.setDisable(false);
   }
 
   protected void handleChatKeyPress(KeyEvent keyEvent) {
@@ -392,6 +443,14 @@ public abstract class BaseFlashbackController {
 
   public boolean hasChatted() {
     return chatted;
+  }
+
+  public boolean hasInteracted() {
+    return interacted;
+  }
+
+  public void setInteracted(boolean bool) {
+    interacted = bool;
   }
 
   protected void sendLlmRequest(String promptFile) {
@@ -470,12 +529,13 @@ public abstract class BaseFlashbackController {
   }
 
   protected boolean isChatOpen() {
-    return chatOuterVbox.isVisible();
+    return chatOuterPane.isVisible();
   }
 
   protected abstract void hideChatRequest();
 
-  protected void returnToMainScene() {
+  @FXML
+  public void returnToMainScene() {
     try {
       TextToSpeech.stopSpeaking();
       App.setRoot("room");

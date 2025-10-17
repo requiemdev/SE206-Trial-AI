@@ -47,9 +47,19 @@
                   <Font name="Courier New Bold" size="18.0" />
                </font>
             </Label>
-            <Label layoutX="105.0" layoutY="14.0" text="Robot Tracking System" textFill="#00ff66">
+            <Label layoutX="186.0" layoutY="14.0" text="Robot Tracking System" textFill="#00ff66">
                <font>
-                  <Font size="64.0" />
+                  <Font size="48.0" />
+               </font>
+            </Label>
+            <Button fx:id="leaveButton" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="14.0" minHeight="0.0" minWidth="0.0" mnemonicParsing="false" onAction="#returnToMainScene" prefHeight="49.0" prefWidth="86.0" style="-fx-font-size: 64; -fx-padding: -40px 0 -32px; -fx-font-family: Cambria;" styleClass="neon-accent" text="←" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font name="Arial" size="64.0" />
+               </font>
+            </Button>
+            <Label layoutX="198.0" layoutY="76.0" text="Drag the slider to observe Axel-7's activities" textFill="#96ebb8">
+               <font>
+                  <Font size="24.0" />
                </font>
             </Label>
          </children>

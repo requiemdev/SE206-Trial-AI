@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Random;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -116,6 +117,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
       // Don't open it if something is already open
       return;
     }
+    this.setInteracted(true);
+    leaveButton.setDisable(true);
 
     // Blur the background
     this.enableBlur();
@@ -215,6 +218,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
   public void closePopup() {
     lineChartPopup.setVisible(false);
+    leaveButton.setDisable(false);
     this.disableBlur();
     inPopup = false;
   }
@@ -249,6 +253,23 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    Thread thread =
+        new Thread(
+            () -> {
+              try {
+                Thread.sleep(5000);
+                if (!hasInteracted()) {
+                  Platform.runLater(
+                      () -> {
+                        setSpeechBubbleContent("Try pressing the glowing circle!");
+                      });
+                }
+              } catch (InterruptedException e) {
+                // do nothing
+              }
+            });
+    thread.setDaemon(true);
+    thread.start();
   }
 
   @Override

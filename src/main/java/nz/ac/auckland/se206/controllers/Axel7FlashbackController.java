@@ -7,12 +7,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
+import javafx.beans.InvalidationListener;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -22,6 +31,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
 
 public class Axel7FlashbackController extends BaseFlashbackController {
@@ -140,6 +150,22 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       bindTimer(timerController);
 
       firstInit = false;
+
+       // Glow effect for slider thumb
+      timeControl
+          .sceneProperty()
+          .addListener(
+              (obs, oldScene, newScene) -> {
+                if (newScene != null) {
+                  Platform.runLater(
+                      () -> {
+                        Node thumb = timeControl.lookup(".thumb");
+                        if (thumb != null) {
+                          setupIdleGlow(thumb);
+                        }
+                      });
+                }
+              });
 
       // Make it so we actually get the key events
       blurArea.setOnKeyPressed(this::handleKeyPress);
@@ -312,6 +338,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   @FXML
   public void sliderMoved() {
     if (firstTimeSliding) {
+      this.setInteracted(true);
+
       // Let the other characters know what the memory shows
       App.getGameData()
           .addChatEntry(
@@ -334,6 +362,56 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
   private void unblurFlashback() {
     blurArea.setEffect(null);
+  }
+  private DropShadow glowEffect;
+  private Timeline glowTimeline;
+  
+  protected void setupIdleGlow(Node thumb) {
+    glowEffect = new DropShadow();
+    glowEffect.setColor(Color.LIGHTGOLDENRODYELLOW);
+    glowEffect.setRadius(0);
+    glowEffect.setSpread(0.6);
+    glowEffect.setOffsetX(0);
+    glowEffect.setOffsetY(0);
+
+    glowTimeline =
+        new Timeline(
+            new KeyFrame(Duration.seconds(0), new KeyValue(glowEffect.radiusProperty(), 0)),
+            new KeyFrame(Duration.seconds(1.5), new KeyValue(glowEffect.radiusProperty(), 20)),
+            new KeyFrame(Duration.seconds(3), new KeyValue(glowEffect.radiusProperty(), 0)));
+    glowTimeline.setCycleCount(Animation.INDEFINITE);
+    glowTimeline.setAutoReverse(true);
+
+    // Watch for changes
+    InvalidationListener idleCheck = obs -> checkAndApplyIdleGlow(thumb);
+
+    thumb.hoverProperty().addListener(idleCheck);
+    thumb.pressedProperty().addListener(idleCheck);
+    timeControl.valueChangingProperty().addListener(idleCheck);
+
+    // Initial check
+    checkAndApplyIdleGlow(thumb);
+  }
+
+  protected void checkAndApplyIdleGlow(Node thumb) {
+    boolean isIdle = !thumb.isHover() && !thumb.isPressed() && !timeControl.isValueChanging();
+
+    if (isIdle) {
+      if (thumb.getEffect() != glowEffect) {
+        thumb.setEffect(glowEffect);
+      }
+      if (glowTimeline.getStatus() != Animation.Status.RUNNING) {
+        glowTimeline.play();
+      }
+    } else {
+      if (glowTimeline != null) {
+        glowTimeline.stop();
+      }
+      // Only clear effect if *we* set it — don't touch CSS-applied effects
+      if (thumb.getEffect() == glowEffect) {
+        thumb.setEffect(null);
+      }
+    }
   }
 
   @Override
@@ -359,6 +437,23 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    Thread thread =
+        new Thread(
+            () -> {
+              try {
+                Thread.sleep(5000);
+                if (!hasInteracted()) {
+                  Platform.runLater(
+                      () -> {
+                        setSpeechBubbleContent("Try sliding the purple slider!");
+                      });
+                }
+              } catch (InterruptedException e) {
+                // do nothing
+              }
+            });
+    thread.setDaemon(true);
+    thread.start();
   }
 
   @Override
