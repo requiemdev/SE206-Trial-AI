@@ -14,6 +14,7 @@ import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
@@ -528,7 +529,8 @@ public abstract class BaseFlashbackController {
 
   protected abstract void hideChatRequest();
 
-  protected void returnToMainScene() {
+  @FXML
+  public void returnToMainScene() {
     try {
       TextToSpeech.stopSpeaking();
       App.setRoot("room");
