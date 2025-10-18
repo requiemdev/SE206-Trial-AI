@@ -10,7 +10,8 @@ public class SoundEffectPlayer {
     PAGE_FLIP,
     BUTTON_PRESS,
     GRAPH,
-    SEND
+    SEND,
+    NOTIFICATION
   }
 
   private static final boolean SFX_ENABLED = true;
@@ -58,6 +59,9 @@ public class SoundEffectPlayer {
         break;
       case SEND:
         url = "send";
+        break;
+      case NOTIFICATION:
+        url = "notification";
         break;
       default:
         return null;

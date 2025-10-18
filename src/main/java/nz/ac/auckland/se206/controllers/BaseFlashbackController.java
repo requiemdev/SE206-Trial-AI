@@ -95,6 +95,7 @@ public abstract class BaseFlashbackController {
   private boolean chatted = false;
   protected boolean interacted = false;
   private String promptFile;
+  private boolean isInitRequest = true;
 
   private FlashbackSequence flashbackSequence;
   private int currentFrameIndex = 0;
@@ -372,6 +373,11 @@ public abstract class BaseFlashbackController {
 
   protected void addChatMessage(String characterName, String internalName, String message) {
     App.getGameData().addChatEntry(internalName, message);
+
+    if (!isInitRequest && !internalName.equals("Player")) {
+      App.playSoundEffect(SoundEffect.NOTIFICATION);
+    }
+    isInitRequest = false;
 
     // Make the name bold and the message normal
     String timestamp = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
