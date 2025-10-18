@@ -93,7 +93,7 @@
   -fx-background-color: linear-gradient(
     from 0% 0% to 100% 100%,
     rgba(34, 211, 238, 0.26),
-    rgba(34, 211, 238, 0.20)
+    rgba(34, 211, 238, 0.2)
   );
   -fx-effect: dropshadow(gaussian, #22d3ee99, 18, 0.7, 0, 0);
 }
@@ -106,7 +106,6 @@
   -fx-effect: dropshadow(gaussian, #ec489977, 12, 0.6, 0, 0);
   -fx-font-weight: bold;
   -fx-letter-spacing: 1px;
-
 }
 
 /* Toggle/button specific refinements for secondary */
@@ -255,7 +254,11 @@
   -fx-pref-height: 8;
 }
 .slider .track .fill {
-  -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #a855f7 0%, #22d3ee 100%);
+  -fx-background-color: linear-gradient(
+    from 0% 0% to 100% 0%,
+    #a855f7 0%,
+    #22d3ee 100%
+  );
   -fx-background-radius: 6;
   -fx-pref-height: 8;
 }
@@ -306,10 +309,14 @@
 .button:disabled,
 .toggle-button:disabled {
   -fx-text-fill: #cbd5e1;
-  -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(34,34,34,0.35), rgba(34,34,34,0.25));
-  -fx-border-color: rgba(255,255,255,0.06);
+  -fx-background-color: linear-gradient(
+    from 0% 0% to 100% 100%,
+    rgba(34, 34, 34, 0.35),
+    rgba(34, 34, 34, 0.25)
+  );
+  -fx-border-color: rgba(255, 255, 255, 0.06);
   -fx-opacity: 1;
-  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 4, 0.4, 0, 1);
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 4, 0.4, 0, 1);
 }
 
 /* Labels when disabled */
@@ -333,29 +340,39 @@
 /* End of consolidated stylesheet */
 
 .close-button {
-    -fx-font-size: 20px;
-    -fx-text-fill: #ffffff;
-    -fx-background-color: transparent;
-    -fx-border-color: #ffffff;
-    -fx-padding: 2px 7px;
-    -fx-cursor: hand;
+  -fx-font-size: 20px;
+  -fx-text-fill: #ffffff;
+  -fx-background-color: transparent;
+  -fx-border-color: #ffffff;
+  -fx-padding: 2px 7px;
+  -fx-cursor: hand;
 }
 
 .close-button:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.1);
-    -fx-effect: dropshadow(gaussian, #ffffff88, 8, 0.5, 0, 0);
+  -fx-background-color: rgba(255, 255, 255, 0.1);
+  -fx-effect: dropshadow(gaussian, #ffffff88, 8, 0.5, 0, 0);
 }
 
 .black-close-button {
-    -fx-font-size: 20px;
-    -fx-text-fill: #000000;
-    -fx-background-color: transparent;
-    -fx-border-color: #000000;
-    -fx-padding: 2px 7px;
-    -fx-cursor: hand;
+  -fx-font-size: 20px;
+  -fx-text-fill: #000000;
+  -fx-background-color: transparent;
+  -fx-border-color: #000000;
+  -fx-padding: 2px 7px;
+  -fx-cursor: hand;
 }
 
 .black-close-button:hover {
-    -fx-background-color: rgba(0, 0, 0, 0.1);
-    -fx-effect: dropshadow(gaussian, #00000088, 8, 0.5, 0, 0);
+  -fx-background-color: rgba(0, 0, 0, 0.1);
+  -fx-effect: dropshadow(gaussian, #00000088, 8, 0.5, 0, 0);
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  src: url("../fonts/Font Awesome 7 Free-Solid-900.otf");
+}
+
+.fa-icon {
+  -fx-font-family: "Font Awesome 7 Free";
+  -fx-font-weight: 900;
 }

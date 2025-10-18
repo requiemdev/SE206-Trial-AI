@@ -209,7 +209,6 @@ public class App extends Application {
     } else {
       System.err.println("Audiowide.ttf font not found at /fonts/Audiowide.ttf");
     }
-
     startStatic(stage);
   }
 
@@ -286,5 +285,13 @@ public class App extends Application {
 
   public static void stopCurrentSoundEffect() {
     soundEffectPlayer.stopCurrentSoundEffect();
+  }
+
+  public static void toggleMute() {
+    soundEffectPlayer.toggleMute();
+  }
+
+  public static boolean isMuted() {
+    return soundEffectPlayer.isMuted();
   }
 }

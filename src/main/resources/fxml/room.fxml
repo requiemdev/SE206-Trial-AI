@@ -34,6 +34,8 @@
       <AnchorPane />
 
       <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
+      <fx:include fx:id="mute" layoutX="780.0" layoutY="18.0" source="mute.fxml" />
+
       <Pane fx:id="popup" layoutX="107.0" layoutY="178.0">
          <children>
             <Rectangle id="startPopup" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="431.0" stroke="BLACK" strokeType="INSIDE" width="635.0" />

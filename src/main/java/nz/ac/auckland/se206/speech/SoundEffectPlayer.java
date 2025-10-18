@@ -15,12 +15,13 @@ public class SoundEffectPlayer {
   }
 
   private static final boolean SFX_ENABLED = true;
+  private boolean isMuted = false;
   private MediaPlayer currentMediaPlayer = null;
 
   public SoundEffectPlayer() {}
 
   public void playSoundEffect(SoundEffect sfx) {
-    if (!SFX_ENABLED) return;
+    if (!SFX_ENABLED || isMuted) return;
 
     if (currentMediaPlayer != null) {
       currentMediaPlayer.stop();
@@ -76,5 +77,21 @@ public class SoundEffectPlayer {
       currentMediaPlayer.dispose();
       currentMediaPlayer = null;
     }
+  }
+
+  private void setMuted(boolean muted) {
+    this.isMuted = muted;
+
+    if (muted && currentMediaPlayer != null) {
+      stopCurrentSoundEffect();
+    }
+  }
+
+  public void toggleMute() {
+    setMuted(!isMuted);
+  }
+
+  public boolean isMuted() {
+    return isMuted;
   }
 }
