@@ -593,7 +593,7 @@ public abstract class BaseFlashbackController {
   protected void setGlow(Shape shape) {
     // Create glow for shape
     DropShadow glow = new DropShadow();
-    glow.setColor(Color.LIGHTGOLDENRODYELLOW);
+    glow.setColor(Color.WHITE);
     glow.setRadius(0); // Start with no glow
     glow.setSpread(0.6);
     glow.setOffsetX(0);
@@ -609,19 +609,19 @@ public abstract class BaseFlashbackController {
                 new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
                 new KeyValue(shape.opacityProperty(), 0, Interpolator.EASE_BOTH)),
             new KeyFrame(
-                Duration.seconds(2),
+                Duration.seconds(1),
                 new KeyValue(glow.radiusProperty(), 20, Interpolator.EASE_BOTH),
                 new KeyValue(shape.opacityProperty(), 1.0, Interpolator.EASE_BOTH)),
 
             // Hold glow for 2 seconds (no change)
             new KeyFrame(
-                Duration.seconds(2.5),
+                Duration.seconds(1.5),
                 new KeyValue(glow.radiusProperty(), 20, Interpolator.LINEAR),
                 new KeyValue(shape.opacityProperty(), 1.0, Interpolator.LINEAR)),
 
             // Glow out slowly
             new KeyFrame(
-                Duration.seconds(4.5),
+                Duration.seconds(2.5),
                 new KeyValue(glow.radiusProperty(), 0, Interpolator.EASE_BOTH),
                 new KeyValue(shape.opacityProperty(), 0, Interpolator.EASE_BOTH)));
 

@@ -60,7 +60,7 @@
 /* Neon primary (cyan) - subtle default so it doesn't look selected */
 .neon-primary {
   -fx-background-color: rgba(34, 211, 238, 0.12); /* subtle base */
-  -fx-border-color: #52c2d3;
+  -fx-border-color: #4db3c3;
   -fx-text-fill: #73d8ec;
   -fx-effect: dropshadow(gaussian, #22d3ee33, 8, 0.45, 0, 0);
   -fx-font-weight: bold;
@@ -93,9 +93,25 @@
   -fx-background-color: linear-gradient(
     from 0% 0% to 100% 100%,
     rgba(34, 211, 238, 0.26),
-    rgba(34, 211, 238, 0.20)
+    rgba(34, 211, 238, 0.2)
   );
   -fx-effect: dropshadow(gaussian, #22d3ee99, 18, 0.7, 0, 0);
+}
+
+/* Make active toggle buttons visually distinct and unambiguous */
+.toggle-button.neon-primary:selected,
+.toggle-button.neon-primary:pressed {
+  /* brighter, less transparent cyan */
+  -fx-background-color: linear-gradient(
+    from 0% 0% to 100% 100%,
+    rgba(34, 211, 238, 0.48),
+    rgba(34, 211, 238, 0.3)
+  );
+  -fx-border-color: #22d3ee;
+  -fx-border-width: 3;
+  -fx-text-fill: #022c33; /* darker text for contrast */
+  -fx-font-weight: bold;
+  -fx-effect: dropshadow(gaussian, #22d3eeff, 22, 0.6, 0, 0);
 }
 
 /* Neon secondary (pink) */
@@ -106,7 +122,6 @@
   -fx-effect: dropshadow(gaussian, #ec489977, 12, 0.6, 0, 0);
   -fx-font-weight: bold;
   -fx-letter-spacing: 1px;
-
 }
 
 /* Toggle/button specific refinements for secondary */
@@ -140,18 +155,25 @@
   -fx-effect: dropshadow(gaussian, #ec4899cc, 22, 0.75, 0, 0);
 }
 
-/* Special: stronger but readable disabled state for secondary only */
-.toggle-button.neon-secondary:disabled,
-.button.neon-secondary:disabled {
+/* Make active toggle buttons visually distinct and unambiguous */
+.toggle-button.neon-secondary:selected,
+.toggle-button.neon-secondary:pressed {
   -fx-background-color: linear-gradient(
     from 0% 0% to 100% 100%,
-    rgba(236, 72, 153, 0.45),
-    rgba(236, 72, 153, 0.35)
+    rgba(236, 72, 153, 0.55),
+    rgba(236, 72, 153, 0.32)
   );
   -fx-border-color: #ec4899;
-  -fx-text-fill: #ffffff;
-  -fx-opacity: 0.85; /* still visibly disabled but readable */
-  -fx-effect: dropshadow(gaussian, #ec489955, 8, 0.4, 0, 0);
+  -fx-border-width: 3;
+  -fx-text-fill: #3b001f; /* darker text for contrast */
+  -fx-font-weight: bold;
+  -fx-effect: dropshadow(gaussian, #ec4899ff, 22, 0.6, 0, 0);
+}
+
+/* Optional: subtle inset to indicate pressed/active */
+.toggle-button.neon-primary:selected .text,
+.toggle-button.neon-secondary:selected .text {
+  -fx-translate-y: 0.5;
 }
 
 /* Neon accent (purple) */
@@ -255,7 +277,11 @@
   -fx-pref-height: 8;
 }
 .slider .track .fill {
-  -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #a855f7 0%, #22d3ee 100%);
+  -fx-background-color: linear-gradient(
+    from 0% 0% to 100% 0%,
+    #a855f7 0%,
+    #22d3ee 100%
+  );
   -fx-background-radius: 6;
   -fx-pref-height: 8;
 }
@@ -306,10 +332,14 @@
 .button:disabled,
 .toggle-button:disabled {
   -fx-text-fill: #cbd5e1;
-  -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(34,34,34,0.35), rgba(34,34,34,0.25));
-  -fx-border-color: rgba(255,255,255,0.06);
+  -fx-background-color: linear-gradient(
+    from 0% 0% to 100% 100%,
+    rgba(34, 34, 34, 0.35),
+    rgba(34, 34, 34, 0.25)
+  );
+  -fx-border-color: rgba(255, 255, 255, 0.06);
   -fx-opacity: 1;
-  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 4, 0.4, 0, 1);
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 4, 0.4, 0, 1);
 }
 
 /* Labels when disabled */
