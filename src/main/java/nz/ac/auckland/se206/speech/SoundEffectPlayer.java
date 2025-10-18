@@ -9,7 +9,8 @@ public class SoundEffectPlayer {
   public enum SoundEffect {
     PAGE_FLIP,
     BUTTON_PRESS,
-    GRAPH
+    GRAPH,
+    SEND
   }
 
   private static final boolean SFX_ENABLED = true;
@@ -54,6 +55,9 @@ public class SoundEffectPlayer {
         break;
       case GRAPH:
         url = "graph";
+        break;
+      case SEND:
+        url = "send";
         break;
       default:
         return null;

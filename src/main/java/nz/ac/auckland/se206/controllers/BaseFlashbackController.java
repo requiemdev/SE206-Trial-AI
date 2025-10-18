@@ -43,6 +43,7 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer.SoundEffect;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public abstract class BaseFlashbackController {
@@ -100,8 +101,7 @@ public abstract class BaseFlashbackController {
   private Button nextFrameButton;
   private StackPane iconContainer;
 
-  @FXML
-  protected Button leaveButton;
+  @FXML protected Button leaveButton;
 
   protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
     // Close any existing speech bubble
@@ -127,6 +127,9 @@ public abstract class BaseFlashbackController {
     // Add it to the root pane
     getRootPane().getChildren().add(currentSpeechBubble);
     currentSpeechBubble.toFront();
+    if (isChatOpen()) {
+      chatOuterPane.toFront();
+    }
     currentSpeechBubble.setVisible(false);
 
     // Once the text size is computed, we can position it
@@ -267,7 +270,7 @@ public abstract class BaseFlashbackController {
             + "-fx-effect: dropshadow(gaussian, #a855f7, 16, 0.5, 0, 0);");
     Label chatTitle = new Label("Chat with " + characterName);
     chatTitle.setStyle(
-        "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e0e7ef; -fx-alignment:"
+        "-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #e0e7ef; -fx-alignment:"
             + " center;");
     chatOuterVbox.getChildren().add(chatTitle);
     chatScrollPane = new ScrollPane();
@@ -295,7 +298,7 @@ public abstract class BaseFlashbackController {
     chatInputField.setStyle(
         "-fx-background-color: #1e293b; "
             + "-fx-text-fill: #e0e7ef; "
-            + "-fx-font-size: 16px; "
+            + "-fx-font-size: 20px; "
             + "-fx-border-radius: 8px; "
             + "-fx-background-radius: 8px; "
             + "-fx-prompt-text-fill: #64748b;");
@@ -355,6 +358,7 @@ public abstract class BaseFlashbackController {
   private void sendMessage() {
     String message = chatInputField.getText().trim();
     if (!message.isEmpty() && !awaitingLlmResponse) {
+      App.playSoundEffect(SoundEffect.SEND);
       addChatMessage("You", "Player", message);
       chatInputField.clear();
       onQuestionAsked();
@@ -380,7 +384,7 @@ public abstract class BaseFlashbackController {
     messageObject.setStyle(
         "-fx-background-color: #23272e; "
             + "-fx-text-fill: #e0e7ef; "
-            + "-fx-font-size: 15px; "
+            + "-fx-font-size: 18px; "
             + "-fx-padding: 8px; "
             + "-fx-background-radius: 8px; "
             + "-fx-border-radius: 8px;");
@@ -529,7 +533,7 @@ public abstract class BaseFlashbackController {
   }
 
   protected boolean isChatOpen() {
-    return chatOuterPane.isVisible();
+    return chatOuterPane != null && chatOuterPane.isVisible();
   }
 
   protected abstract void hideChatRequest();
