@@ -10,6 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import nz.ac.auckland.se206.controllers.Axel7FlashbackController;
@@ -17,6 +18,7 @@ import nz.ac.auckland.se206.controllers.BaseFlashbackController;
 import nz.ac.auckland.se206.controllers.EnviroGuardFlashbackController;
 import nz.ac.auckland.se206.controllers.ManagerFlashbackController;
 import nz.ac.auckland.se206.controllers.RoomController;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -28,6 +30,7 @@ public class App extends Application {
 
   private static Scene scene;
   private static GameData gameData = new GameData();
+  private static SoundEffectPlayer soundEffectPlayer = new SoundEffectPlayer();
 
   private static boolean gameOver = false;
   private static volatile CountDownLatch awaitingLlmLatch = null;
@@ -60,6 +63,7 @@ public class App extends Application {
     if (rootLookup.containsKey(fxml)) {
       Parent root = rootLookup.get(fxml);
       scene.setRoot(root);
+      scene.setFill(Color.web("#1e293b"));
     } else {
       FXMLLoader loader = loadFxml(fxml);
       Parent root = loader.load();
@@ -68,6 +72,7 @@ public class App extends Application {
       }
       rootLookup.put(fxml, root);
       scene.setRoot(root);
+      scene.setFill(Color.web("#1e293b"));
     }
   }
 
@@ -132,6 +137,7 @@ public class App extends Application {
       TextToSpeech.stopSpeaking();
       Parent cachedRoot = rootLookup.get("room");
       scene.setRoot(cachedRoot);
+      scene.setFill(Color.web("#1e293b"));
       roomController.configureForcedGuess();
     } catch (Exception e) {
       throw new RuntimeException("Failed to open room scene", e);
@@ -203,7 +209,6 @@ public class App extends Application {
     } else {
       System.err.println("Audiowide.ttf font not found at /fonts/Audiowide.ttf");
     }
-
     startStatic(stage);
   }
 
@@ -211,6 +216,7 @@ public class App extends Application {
     Parent root = createStartingRoot();
 
     scene = new Scene(root);
+    scene.setFill(Color.web("#1e293b"));
     stage.setScene(scene);
     stage.show();
     root.requestFocus();
@@ -271,5 +277,21 @@ public class App extends Application {
 
   public static boolean getGameState() {
     return gameOver;
+  }
+
+  public static void playSoundEffect(SoundEffectPlayer.SoundEffect soundEffect) {
+    soundEffectPlayer.playSoundEffect(soundEffect);
+  }
+
+  public static void stopCurrentSoundEffect() {
+    soundEffectPlayer.stopCurrentSoundEffect();
+  }
+
+  public static void toggleMute() {
+    soundEffectPlayer.toggleMute();
+  }
+
+  public static boolean isMuted() {
+    return soundEffectPlayer.isMuted();
   }
 }

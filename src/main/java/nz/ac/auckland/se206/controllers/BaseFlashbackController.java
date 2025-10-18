@@ -21,6 +21,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -43,6 +44,7 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer.SoundEffect;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public abstract class BaseFlashbackController {
@@ -94,14 +96,14 @@ public abstract class BaseFlashbackController {
   private boolean chatted = false;
   protected boolean interacted = false;
   private String promptFile;
+  private boolean isInitRequest = true;
 
   private FlashbackSequence flashbackSequence;
   private int currentFrameIndex = 0;
   private Button nextFrameButton;
   private StackPane iconContainer;
 
-  @FXML
-  protected Button leaveButton;
+  @FXML protected Button leaveButton;
 
   protected TextToSpeech.TtsWaiter setSpeechBubbleContent(String content) {
     // Close any existing speech bubble
@@ -127,6 +129,9 @@ public abstract class BaseFlashbackController {
     // Add it to the root pane
     getRootPane().getChildren().add(currentSpeechBubble);
     currentSpeechBubble.toFront();
+    if (isChatOpen()) {
+      chatOuterPane.toFront();
+    }
     currentSpeechBubble.setVisible(false);
 
     // Once the text size is computed, we can position it
@@ -196,7 +201,18 @@ public abstract class BaseFlashbackController {
     if (nextFrameButton != null) {
       nextFrameButton.setOnAction(
           event -> {
-            this.setFlashbackFrame(this.currentFrameIndex + 1);
+            App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+            if (currentFrameIndex == flashbackSequence.getFrames().size() - 1) {
+              nextFrameButton.setDisable(true);
+
+              playFlashbackEndAnimation(
+                  () -> {
+                    this.setFlashbackFrame(this.currentFrameIndex + 1);
+                    playFlashbackStartAnimation(null);
+                  });
+            } else {
+              this.setFlashbackFrame(this.currentFrameIndex + 1);
+            }
           });
 
       nextFrameButton.setFocusTraversable(true);
@@ -246,6 +262,7 @@ public abstract class BaseFlashbackController {
     iconContainer.setOnMouseClicked(
         event -> {
           System.out.println("Character icon clicked at: " + event.getX() + ", " + event.getY());
+          App.playSoundEffect(SoundEffect.BUTTON_PRESS);
           littleGuyClicked(event);
         });
 
@@ -267,7 +284,7 @@ public abstract class BaseFlashbackController {
             + "-fx-effect: dropshadow(gaussian, #a855f7, 16, 0.5, 0, 0);");
     Label chatTitle = new Label("Chat with " + characterName);
     chatTitle.setStyle(
-        "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e0e7ef; -fx-alignment:"
+        "-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #e0e7ef; -fx-alignment:"
             + " center;");
     chatOuterVbox.getChildren().add(chatTitle);
     chatScrollPane = new ScrollPane();
@@ -295,7 +312,7 @@ public abstract class BaseFlashbackController {
     chatInputField.setStyle(
         "-fx-background-color: #1e293b; "
             + "-fx-text-fill: #e0e7ef; "
-            + "-fx-font-size: 16px; "
+            + "-fx-font-size: 20px; "
             + "-fx-border-radius: 8px; "
             + "-fx-background-radius: 8px; "
             + "-fx-prompt-text-fill: #64748b;");
@@ -329,7 +346,11 @@ public abstract class BaseFlashbackController {
     // Add close button to top right to close chat
     Button closeButton = new Button("✖");
     closeButton.getStyleClass().add("close-button");
-    closeButton.setOnAction(event -> hideChatRequest());
+    closeButton.setOnAction(
+        event -> {
+          hideChatRequest();
+          App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+        });
     closeButton.setLayoutX(chatOuterVbox.getPrefWidth() - 40);
     closeButton.setLayoutY(5);
     closeButton.setStyle("-fx-font-size: 12px;");
@@ -350,11 +371,16 @@ public abstract class BaseFlashbackController {
             + "-fx-background-radius: 12px;");
 
     getRootPane().getChildren().add(chatOuterPane);
+    playFlashbackStartAnimation(
+        () -> {
+          System.out.println("Flashback animation complete");
+        });
   }
 
   private void sendMessage() {
     String message = chatInputField.getText().trim();
     if (!message.isEmpty() && !awaitingLlmResponse) {
+      App.playSoundEffect(SoundEffect.SEND);
       addChatMessage("You", "Player", message);
       chatInputField.clear();
       onQuestionAsked();
@@ -369,6 +395,11 @@ public abstract class BaseFlashbackController {
   protected void addChatMessage(String characterName, String internalName, String message) {
     App.getGameData().addChatEntry(internalName, message);
 
+    if (!isInitRequest && !internalName.equals("Player")) {
+      App.playSoundEffect(SoundEffect.NOTIFICATION);
+    }
+    isInitRequest = false;
+
     // Make the name bold and the message normal
     String timestamp = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
     Label messageObject = new Label("[" + timestamp + "] " + characterName + ": " + message);
@@ -380,7 +411,7 @@ public abstract class BaseFlashbackController {
     messageObject.setStyle(
         "-fx-background-color: #23272e; "
             + "-fx-text-fill: #e0e7ef; "
-            + "-fx-font-size: 15px; "
+            + "-fx-font-size: 18px; "
             + "-fx-padding: 8px; "
             + "-fx-background-radius: 8px; "
             + "-fx-border-radius: 8px;");
@@ -529,7 +560,7 @@ public abstract class BaseFlashbackController {
   }
 
   protected boolean isChatOpen() {
-    return chatOuterPane.isVisible();
+    return chatOuterPane != null && chatOuterPane.isVisible();
   }
 
   protected abstract void hideChatRequest();
@@ -538,6 +569,7 @@ public abstract class BaseFlashbackController {
   public void returnToMainScene() {
     try {
       TextToSpeech.stopSpeaking();
+      App.playSoundEffect(SoundEffect.BUTTON_PRESS);
       App.setRoot("room");
     } catch (IOException e) {
       throw new RuntimeException(e);
@@ -667,5 +699,59 @@ public abstract class BaseFlashbackController {
     setImage(frame.getImagePath());
     setSpeechBubbleContent(frame.getDialogue());
     this.currentFrameIndex = idx;
+  }
+
+  protected void playFlashbackStartAnimation(Runnable onComplete) {
+    GaussianBlur blur = new GaussianBlur(30);
+    getRootPane().setEffect(blur);
+    getRootPane().setOpacity(0);
+
+    Timeline animation =
+        new Timeline(
+            new KeyFrame(
+                Duration.ZERO,
+                new KeyValue(blur.radiusProperty(), 30),
+                new KeyValue(getRootPane().opacityProperty(), 0)),
+            new KeyFrame(
+                Duration.seconds(1),
+                new KeyValue(blur.radiusProperty(), 0, Interpolator.EASE_OUT),
+                new KeyValue(getRootPane().opacityProperty(), 1.0, Interpolator.EASE_IN)));
+
+    animation.setOnFinished(
+        e -> {
+          getRootPane().setEffect(null);
+          if (onComplete != null) {
+            onComplete.run();
+          }
+        });
+
+    animation.play();
+  }
+
+  protected void playFlashbackEndAnimation(Runnable onComplete) {
+    GaussianBlur blur = new GaussianBlur(0);
+    getRootPane().setEffect(blur);
+    getRootPane().setOpacity(1.0);
+
+    Timeline animation =
+        new Timeline(
+            new KeyFrame(
+                Duration.ZERO,
+                new KeyValue(blur.radiusProperty(), 0),
+                new KeyValue(getRootPane().opacityProperty(), 1.0)),
+            new KeyFrame(
+                Duration.seconds(1),
+                new KeyValue(blur.radiusProperty(), 30, Interpolator.EASE_OUT),
+                new KeyValue(getRootPane().opacityProperty(), 0, Interpolator.EASE_IN)));
+
+    animation.setOnFinished(
+        e -> {
+          getRootPane().setEffect(null);
+          if (onComplete != null) {
+            onComplete.run();
+          }
+        });
+
+    animation.play();
   }
 }

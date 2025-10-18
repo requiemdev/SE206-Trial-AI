@@ -66,5 +66,7 @@
          </children>
       </Pane>
       <fx:include fx:id="timer" layoutX="20.0" layoutY="640.0" source="timer.fxml" />
+            <fx:include fx:id="mute" layoutX="780.0" layoutY="18.0" source="mute.fxml" />
+
    </children>
 </Pane>
