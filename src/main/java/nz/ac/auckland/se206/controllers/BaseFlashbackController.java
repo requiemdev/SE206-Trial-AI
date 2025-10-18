@@ -203,6 +203,7 @@ public abstract class BaseFlashbackController {
           event -> {
             App.playSoundEffect(SoundEffect.BUTTON_PRESS);
             if (currentFrameIndex == flashbackSequence.getFrames().size() - 1) {
+              nextFrameButton.setDisable(true);
 
               playFlashbackEndAnimation(
                   () -> {
