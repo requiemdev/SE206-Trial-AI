@@ -21,6 +21,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -200,7 +201,17 @@ public abstract class BaseFlashbackController {
     if (nextFrameButton != null) {
       nextFrameButton.setOnAction(
           event -> {
-            this.setFlashbackFrame(this.currentFrameIndex + 1);
+            App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+            if (currentFrameIndex == flashbackSequence.getFrames().size() - 1) {
+
+              playFlashbackEndAnimation(
+                  () -> {
+                    this.setFlashbackFrame(this.currentFrameIndex + 1);
+                    playFlashbackStartAnimation(null);
+                  });
+            } else {
+              this.setFlashbackFrame(this.currentFrameIndex + 1);
+            }
           });
 
       nextFrameButton.setFocusTraversable(true);
@@ -250,6 +261,7 @@ public abstract class BaseFlashbackController {
     iconContainer.setOnMouseClicked(
         event -> {
           System.out.println("Character icon clicked at: " + event.getX() + ", " + event.getY());
+          App.playSoundEffect(SoundEffect.BUTTON_PRESS);
           littleGuyClicked(event);
         });
 
@@ -333,7 +345,11 @@ public abstract class BaseFlashbackController {
     // Add close button to top right to close chat
     Button closeButton = new Button("✖");
     closeButton.getStyleClass().add("close-button");
-    closeButton.setOnAction(event -> hideChatRequest());
+    closeButton.setOnAction(
+        event -> {
+          hideChatRequest();
+          App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+        });
     closeButton.setLayoutX(chatOuterVbox.getPrefWidth() - 40);
     closeButton.setLayoutY(5);
     closeButton.setStyle("-fx-font-size: 12px;");
@@ -354,6 +370,10 @@ public abstract class BaseFlashbackController {
             + "-fx-background-radius: 12px;");
 
     getRootPane().getChildren().add(chatOuterPane);
+    playFlashbackStartAnimation(
+        () -> {
+          System.out.println("Flashback animation complete");
+        });
   }
 
   private void sendMessage() {
@@ -548,6 +568,7 @@ public abstract class BaseFlashbackController {
   public void returnToMainScene() {
     try {
       TextToSpeech.stopSpeaking();
+      App.playSoundEffect(SoundEffect.BUTTON_PRESS);
       App.setRoot("room");
     } catch (IOException e) {
       throw new RuntimeException(e);
@@ -677,5 +698,59 @@ public abstract class BaseFlashbackController {
     setImage(frame.getImagePath());
     setSpeechBubbleContent(frame.getDialogue());
     this.currentFrameIndex = idx;
+  }
+
+  protected void playFlashbackStartAnimation(Runnable onComplete) {
+    GaussianBlur blur = new GaussianBlur(30);
+    getRootPane().setEffect(blur);
+    getRootPane().setOpacity(0);
+
+    Timeline animation =
+        new Timeline(
+            new KeyFrame(
+                Duration.ZERO,
+                new KeyValue(blur.radiusProperty(), 30),
+                new KeyValue(getRootPane().opacityProperty(), 0)),
+            new KeyFrame(
+                Duration.seconds(1),
+                new KeyValue(blur.radiusProperty(), 0, Interpolator.EASE_OUT),
+                new KeyValue(getRootPane().opacityProperty(), 1.0, Interpolator.EASE_IN)));
+
+    animation.setOnFinished(
+        e -> {
+          getRootPane().setEffect(null);
+          if (onComplete != null) {
+            onComplete.run();
+          }
+        });
+
+    animation.play();
+  }
+
+  protected void playFlashbackEndAnimation(Runnable onComplete) {
+    GaussianBlur blur = new GaussianBlur(0);
+    getRootPane().setEffect(blur);
+    getRootPane().setOpacity(1.0);
+
+    Timeline animation =
+        new Timeline(
+            new KeyFrame(
+                Duration.ZERO,
+                new KeyValue(blur.radiusProperty(), 0),
+                new KeyValue(getRootPane().opacityProperty(), 1.0)),
+            new KeyFrame(
+                Duration.seconds(1),
+                new KeyValue(blur.radiusProperty(), 30, Interpolator.EASE_OUT),
+                new KeyValue(getRootPane().opacityProperty(), 0, Interpolator.EASE_IN)));
+
+    animation.setOnFinished(
+        e -> {
+          getRootPane().setEffect(null);
+          if (onComplete != null) {
+            onComplete.run();
+          }
+        });
+
+    animation.play();
   }
 }

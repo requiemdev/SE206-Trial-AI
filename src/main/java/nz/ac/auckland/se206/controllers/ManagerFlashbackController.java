@@ -122,6 +122,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       return;
     }
 
+    playPageFlipSound();
+
     leaveButton.setDisable(true);
 
     this.setInteracted(true);

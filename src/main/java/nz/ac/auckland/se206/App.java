@@ -10,6 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import nz.ac.auckland.se206.controllers.Axel7FlashbackController;
@@ -62,6 +63,7 @@ public class App extends Application {
     if (rootLookup.containsKey(fxml)) {
       Parent root = rootLookup.get(fxml);
       scene.setRoot(root);
+      scene.setFill(Color.web("#1e293b"));
     } else {
       FXMLLoader loader = loadFxml(fxml);
       Parent root = loader.load();
@@ -70,6 +72,7 @@ public class App extends Application {
       }
       rootLookup.put(fxml, root);
       scene.setRoot(root);
+      scene.setFill(Color.web("#1e293b"));
     }
   }
 
@@ -134,6 +137,7 @@ public class App extends Application {
       TextToSpeech.stopSpeaking();
       Parent cachedRoot = rootLookup.get("room");
       scene.setRoot(cachedRoot);
+      scene.setFill(Color.web("#1e293b"));
       roomController.configureForcedGuess();
     } catch (Exception e) {
       throw new RuntimeException("Failed to open room scene", e);
@@ -213,6 +217,7 @@ public class App extends Application {
     Parent root = createStartingRoot();
 
     scene = new Scene(root);
+    scene.setFill(Color.web("#1e293b"));
     stage.setScene(scene);
     stage.show();
     root.requestFocus();

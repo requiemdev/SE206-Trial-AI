@@ -71,7 +71,10 @@ public class SoundEffectPlayer {
   }
 
   public void stopCurrentSoundEffect() {
-    currentMediaPlayer.stop();
-    currentMediaPlayer.dispose();
+    if (currentMediaPlayer != null) {
+      currentMediaPlayer.stop();
+      currentMediaPlayer.dispose();
+      currentMediaPlayer = null;
+    }
   }
 }
