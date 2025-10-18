@@ -16,7 +16,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 import javax.json.Json;
 import javax.json.JsonObject;
@@ -29,6 +28,7 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer.SoundEffect;
 
 /**
  * Controller class for the room view. Handles user interactions within the room where the user can
@@ -112,6 +112,7 @@ public class RoomController {
               if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
                 return;
               }
+              App.playSoundEffect(SoundEffect.SEND);
               submitGuess(false);
             }
           });
@@ -152,6 +153,7 @@ public class RoomController {
   @FXML
   public void closeInstructions() {
     if (!escapedInstructions) {
+      App.playSoundEffect(SoundEffect.BUTTON_PRESS);
       popup.setVisible(false);
       escapedInstructions = true;
     }
@@ -294,6 +296,7 @@ public class RoomController {
       return;
     }
     Rectangle clickedRectangle = (Rectangle) event.getSource();
+    App.playSoundEffect(SoundEffect.FLASHBACK);
     if (clickedRectangle.getId().equals("rectControlPanel")) {
       App.openEnviroguardFlashback(event);
     } else if (clickedRectangle.getId().equals("rectRobot")) {
@@ -326,12 +329,14 @@ public class RoomController {
     App.getGameData().startVerdictTimer();
 
     guessButton.setText("Submit Guess!");
-    guessButton.setOnMouseClicked(evt -> {
-      if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
-        return;
-      }
-      submitGuess(false);
-    });
+    guessButton.setOnMouseClicked(
+        evt -> {
+          if (!guessYesButton.isSelected() && !guessNoButton.isSelected()) {
+            return;
+          }
+          App.playSoundEffect(SoundEffect.SEND);
+          submitGuess(false);
+        });
   }
 
   public void updateGuessButtonState() {
@@ -357,5 +362,10 @@ public class RoomController {
             e.printStackTrace();
           }
         });
+  }
+
+  @FXML
+  private void playToggleSoundEffect() {
+    App.playSoundEffect(SoundEffect.BUTTON_PRESS);
   }
 }

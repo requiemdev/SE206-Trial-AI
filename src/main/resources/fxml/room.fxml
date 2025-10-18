@@ -70,8 +70,8 @@
                   <Font size="20.0" />
                </font>
             </TextArea>
-            <ToggleButton id="verdictButton" fx:id="guessYesButton" layoutX="58.0" layoutY="101.0" mnemonicParsing="false" prefHeight="126.0" prefWidth="179.0" styleClass="neon-primary" text="Yes" />
-            <ToggleButton id="verdictButton" fx:id="guessNoButton" layoutX="414.0" layoutY="102.0" mnemonicParsing="false" prefHeight="126.0" prefWidth="179.0" styleClass="neon-secondary" text="No" />
+            <ToggleButton id="verdictButton" fx:id="guessYesButton" layoutX="58.0" layoutY="101.0" mnemonicParsing="false" onAction="#playToggleSoundEffect" prefHeight="126.0" prefWidth="179.0" styleClass="neon-primary" text="Yes" />
+            <ToggleButton id="verdictButton" fx:id="guessNoButton" layoutX="414.0" layoutY="102.0" mnemonicParsing="false" onAction="#playToggleSoundEffect" prefHeight="126.0" prefWidth="179.0" styleClass="neon-secondary" text="No" />
          </children>
       </Pane>
    </children>

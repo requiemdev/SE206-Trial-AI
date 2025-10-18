@@ -12,7 +12,8 @@ public class SoundEffectPlayer {
     BUTTON_PRESS,
     GRAPH,
     SEND,
-    NOTIFICATION
+    NOTIFICATION,
+    FLASHBACK
   }
 
   private static final boolean SFX_ENABLED = true;
@@ -72,6 +73,9 @@ public class SoundEffectPlayer {
         break;
       case NOTIFICATION:
         url = "notification";
+        break;
+      case FLASHBACK:
+        url = "flashback";
         break;
       default:
         return null;
