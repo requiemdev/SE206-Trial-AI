@@ -232,6 +232,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    blurArea.requestFocus();
+
     Thread thread =
         new Thread(
             () -> {

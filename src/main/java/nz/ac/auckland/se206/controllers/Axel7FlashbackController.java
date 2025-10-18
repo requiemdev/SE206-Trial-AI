@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
-
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -151,7 +150,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
       firstInit = false;
 
-       // Glow effect for slider thumb
+      // Glow effect for slider thumb
       timeControl
           .sceneProperty()
           .addListener(
@@ -172,6 +171,11 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       blurArea.setFocusTraversable(true);
 
       blurArea.setVisible(false);
+
+      Platform.runLater(
+          () -> {
+            rootPane.requestFocus();
+          });
 
       addChatMessage("Axel-7", lines.get(0) + " " + lines.get(1) + " " + lines.get(2));
 
@@ -363,9 +367,10 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   private void unblurFlashback() {
     blurArea.setEffect(null);
   }
+
   private DropShadow glowEffect;
   private Timeline glowTimeline;
-  
+
   protected void setupIdleGlow(Node thumb) {
     glowEffect = new DropShadow();
     glowEffect.setColor(Color.LIGHTGOLDENRODYELLOW);
@@ -437,6 +442,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    blurArea.requestFocus();
+    System.out.println("Set visible!");
     Thread thread =
         new Thread(
             () -> {
