@@ -8,7 +8,8 @@ public class SoundEffectPlayer {
 
   public enum SoundEffect {
     PAGE_FLIP,
-    BUTTON_PRESS
+    BUTTON_PRESS,
+    GRAPH
   }
 
   private static final boolean SFX_ENABLED = true;
@@ -43,13 +44,26 @@ public class SoundEffectPlayer {
   }
 
   private Media getSfxMedia(SoundEffect effect) {
+    String url;
     switch (effect) {
       case PAGE_FLIP:
-        return new Media(getClass().getResource("/sounds/sfx/page_flip.mp3").toExternalForm());
+        url = "page_flip";
+        break;
       case BUTTON_PRESS:
-        return new Media(getClass().getResource("/sounds/sfx/button.mp3").toExternalForm());
+        url = "button";
+        break;
+      case GRAPH:
+        url = "graph";
+        break;
       default:
         return null;
     }
+    return new Media(
+        getClass().getResource(String.format("/sounds/sfx/%s.mp3", url)).toExternalForm());
+  }
+
+  public void stopCurrentSoundEffect() {
+    currentMediaPlayer.stop();
+    currentMediaPlayer.dispose();
   }
 }

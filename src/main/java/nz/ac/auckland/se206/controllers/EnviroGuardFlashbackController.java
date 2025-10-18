@@ -24,6 +24,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer.SoundEffect;
 
 public class EnviroGuardFlashbackController extends BaseFlashbackController {
   private final boolean isFlashbackOver = true;
@@ -196,7 +197,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
         int finalT = t;
         keyFrames[t] =
             new KeyFrame(
-                Duration.millis(300 * (t + 1)),
+                Duration.millis(200 * (t + 1)),
                 actionEvent -> {
                   for (int chemical = 0; chemical < chemicalNames.length; chemical++) {
                     series[chemical]
@@ -212,7 +213,16 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
       // Setup the "animation" to create the chart
       Timeline graphUpdateTimeline = new Timeline(keyFrames);
       graphUpdateTimeline.setCycleCount(1);
+      graphUpdateTimeline.setOnFinished(
+          event -> {
+            Timeline delayStop =
+                new Timeline(
+                    new KeyFrame(Duration.millis(1000), e -> App.stopCurrentSoundEffect()));
+            delayStop.play();
+          });
       graphUpdateTimeline.play();
+
+      App.playSoundEffect(SoundEffect.GRAPH);
     }
   }
 

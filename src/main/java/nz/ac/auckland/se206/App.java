@@ -278,4 +278,8 @@ public class App extends Application {
   public static void playSoundEffect(SoundEffectPlayer.SoundEffect soundEffect) {
     soundEffectPlayer.playSoundEffect(soundEffect);
   }
+
+  public static void stopCurrentSoundEffect() {
+    soundEffectPlayer.stopCurrentSoundEffect();
+  }
 }
