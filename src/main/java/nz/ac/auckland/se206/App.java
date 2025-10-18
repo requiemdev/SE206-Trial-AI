@@ -17,6 +17,7 @@ import nz.ac.auckland.se206.controllers.BaseFlashbackController;
 import nz.ac.auckland.se206.controllers.EnviroGuardFlashbackController;
 import nz.ac.auckland.se206.controllers.ManagerFlashbackController;
 import nz.ac.auckland.se206.controllers.RoomController;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -28,6 +29,7 @@ public class App extends Application {
 
   private static Scene scene;
   private static GameData gameData = new GameData();
+  private static SoundEffectPlayer soundEffectPlayer = new SoundEffectPlayer();
 
   private static boolean gameOver = false;
   private static volatile CountDownLatch awaitingLlmLatch = null;
@@ -271,5 +273,9 @@ public class App extends Application {
 
   public static boolean getGameState() {
     return gameOver;
+  }
+
+  public static void playSoundEffect(SoundEffectPlayer.SoundEffect soundEffect) {
+    soundEffectPlayer.playSoundEffect(soundEffect);
   }
 }

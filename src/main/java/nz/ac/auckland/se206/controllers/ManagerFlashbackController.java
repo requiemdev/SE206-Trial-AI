@@ -3,7 +3,6 @@ package nz.ac.auckland.se206.controllers;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.application.Platform;
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -15,13 +14,12 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Path;
 import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer.SoundEffect;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class ManagerFlashbackController extends BaseFlashbackController {
@@ -185,25 +183,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   }
 
   private void playPageFlipSound() {
-    if (!SFX_ENABLED) return;
-    Task<Void> task =
-        new Task<>() {
-          @Override
-          public Void call() {
-            MediaPlayer currentMediaPlayer =
-                new MediaPlayer(
-                    new Media(getClass().getResource("/sounds/page_flip.mp3").toExternalForm()));
-            currentMediaPlayer.play();
-            currentMediaPlayer.setOnEndOfMedia(
-                () -> {
-                  currentMediaPlayer.dispose();
-                });
-            return null;
-          }
-        };
-    Thread thread = new Thread(task);
-    thread.setDaemon(true);
-    thread.start();
+    App.playSoundEffect(SoundEffect.PAGE_FLIP);
   }
 
   public void closePopup() {
