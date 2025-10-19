@@ -151,7 +151,7 @@ public class RoomController {
   }
 
   @FXML
-  public void closeInstructions() {
+  private void closeInstructions() {
     if (!escapedInstructions) {
       App.playSoundEffect(SoundEffect.BUTTON_PRESS);
       popup.setVisible(false);
@@ -365,7 +365,7 @@ public class RoomController {
   }
 
   @FXML
-  private void playToggleSoundEffect() {
+  private void handleToggleButton() {
     App.playSoundEffect(SoundEffect.BUTTON_PRESS);
   }
 }

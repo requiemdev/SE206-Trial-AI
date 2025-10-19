@@ -24,7 +24,7 @@ public class MuteController {
   }
 
   @FXML
-  private void toggleMute() {
+  private void handleToggleMute() {
     App.toggleMute();
     updateMuteButton();
   }
