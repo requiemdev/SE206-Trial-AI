@@ -96,8 +96,10 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
       if (inPopup) {
+        App.playSoundEffect(SoundEffect.BUTTON_PRESS);
         closePopup();
       } else {
+        App.playSoundEffect(SoundEffect.BUTTON_PRESS);
         returnToMainScene();
       }
     }
@@ -211,6 +213,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     textPopup.setVisible(false);
     this.unblurFlashback();
     leaveButton.setDisable(false);
+    blurArea.requestFocus();
     inPopup = false;
   }
 

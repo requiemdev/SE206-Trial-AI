@@ -32,6 +32,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer.SoundEffect;
 
 public class Axel7FlashbackController extends BaseFlashbackController {
   private static class Point {
@@ -335,6 +336,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
     // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
+      App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+
       returnToMainScene();
     }
   }
