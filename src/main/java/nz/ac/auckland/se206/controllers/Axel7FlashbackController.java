@@ -32,6 +32,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.speech.SoundEffectPlayer.SoundEffect;
 
 public class Axel7FlashbackController extends BaseFlashbackController {
   private static class Point {
@@ -174,6 +175,11 @@ public class Axel7FlashbackController extends BaseFlashbackController {
       blurArea.setFocusTraversable(true);
 
       blurArea.setVisible(false);
+
+      Platform.runLater(
+          () -> {
+            rootPane.requestFocus();
+          });
 
       addChatMessage("Axel-7", lines.get(0) + " " + lines.get(1) + " " + lines.get(2));
 
@@ -333,6 +339,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
     // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
+      App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+
       returnToMainScene();
     }
   }
@@ -377,8 +385,9 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     glowTimeline =
         new Timeline(
             new KeyFrame(Duration.seconds(0), new KeyValue(glowEffect.radiusProperty(), 0)),
+            new KeyFrame(Duration.seconds(1), new KeyValue(glowEffect.radiusProperty(), 20)),
             new KeyFrame(Duration.seconds(1.5), new KeyValue(glowEffect.radiusProperty(), 20)),
-            new KeyFrame(Duration.seconds(3), new KeyValue(glowEffect.radiusProperty(), 0)));
+            new KeyFrame(Duration.seconds(2.5), new KeyValue(glowEffect.radiusProperty(), 0)));
     glowTimeline.setCycleCount(Animation.INDEFINITE);
     glowTimeline.setAutoReverse(true);
 
@@ -437,6 +446,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    blurArea.requestFocus();
+    System.out.println("Set visible!");
     Thread thread =
         new Thread(
             () -> {

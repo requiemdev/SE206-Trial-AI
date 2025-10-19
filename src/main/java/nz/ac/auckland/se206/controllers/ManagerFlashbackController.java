@@ -95,8 +95,10 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
       if (inPopup) {
+        App.playSoundEffect(SoundEffect.BUTTON_PRESS);
         closePopup();
       } else {
+        App.playSoundEffect(SoundEffect.BUTTON_PRESS);
         returnToMainScene();
       }
     }
@@ -130,7 +132,6 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
     // Only show the environmental laws in chat the first time the popup is opened
     if (firstTimeOpeningPopup) {
-
       App.getGameData()
           .addChatEntry(
               "Manager Memory",
@@ -142,6 +143,26 @@ public class ManagerFlashbackController extends BaseFlashbackController {
       openAndCloseSpeechBubble();
       firstTimeOpeningPopup = false;
     }
+
+    // Create close button for the book popup
+    Button closeButton = new Button("✖");
+    closeButton.getStyleClass().add("close-button");
+    closeButton.setOnAction(
+        event -> {
+          closePopup();
+          App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+          // Remove the button after closing
+          textPopup.getChildren().remove(closeButton);
+        });
+
+    // Position at top-right of the book
+    closeButton.setLayoutX(textPopup.getPrefWidth() - 210);
+    closeButton.setLayoutY(145);
+    closeButton.setStyle(
+        "-fx-font-size: 30px; -fx-background-color: transparent; -fx-border-width: 0;");
+    // Add to the textPopup (the book)
+    textPopup.getChildren().add(closeButton);
+    closeButton.toFront(); // Ensure it's on top
 
     // Show the popup
     this.blurFlashback();
@@ -195,12 +216,13 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     textPopup.setVisible(false);
     this.unblurFlashback();
     leaveButton.setDisable(false);
+    blurArea.requestFocus();
     inPopup = false;
   }
 
   @Override
   protected void littleGuyClicked(MouseEvent mouseEvent) {
-    if (isFlashbackOngoing()) {
+    if (isFlashbackOngoing() || inPopup) {
       return;
     }
     showChat();
@@ -222,6 +244,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    blurArea.requestFocus();
+
     Thread thread =
         new Thread(
             () -> {
