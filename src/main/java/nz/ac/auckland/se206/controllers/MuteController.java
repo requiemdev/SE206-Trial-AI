@@ -4,10 +4,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import nz.ac.auckland.se206.App;
 
 public class MuteController {
 
+  @FXML private StackPane muteContainer;
   @FXML private Button muteButton;
   @FXML private ImageView muteIcon;
 
@@ -16,9 +18,10 @@ public class MuteController {
 
   @FXML
   public void initialize() {
-    // Load both PNG images instead
     volumeHighImage = new Image(getClass().getResourceAsStream("/icons/unmuted.png"));
     volumeXmarkImage = new Image(getClass().getResourceAsStream("/icons/muted.png"));
+
+    muteContainer.setUserData(this);
 
     updateMuteButton();
   }
@@ -29,7 +32,7 @@ public class MuteController {
     updateMuteButton();
   }
 
-  private void updateMuteButton() {
+  public void updateMuteButton() {
     if (App.isMuted()) {
       muteIcon.setImage(volumeXmarkImage);
       muteButton.setOpacity(0.5);
@@ -37,5 +40,6 @@ public class MuteController {
       muteIcon.setImage(volumeHighImage);
       muteButton.setOpacity(1.0);
     }
+    System.out.println("Updated!");
   }
 }
