@@ -7,6 +7,8 @@ import javafx.scene.media.MediaPlayer;
 
 public class SoundEffectPlayer {
 
+  private static final boolean SFX_ENABLED = true;
+
   public enum SoundEffect {
     PAGE_FLIP,
     BUTTON_PRESS,
@@ -16,10 +18,8 @@ public class SoundEffectPlayer {
     FLASHBACK
   }
 
-  private static final boolean SFX_ENABLED = true;
   private boolean isMuted = false;
   private MediaPlayer currentMediaPlayer = null;
-
   private final Map<SoundEffect, Media> mediaCache = new HashMap<>();
 
   public SoundEffectPlayer() {
@@ -37,13 +37,17 @@ public class SoundEffectPlayer {
   }
 
   public void playSoundEffect(SoundEffect sfx) {
-    if (!SFX_ENABLED || isMuted) return;
+    if (!SFX_ENABLED || isMuted) {
+      return;
+    }
 
+    // Stop current media player
     if (currentMediaPlayer != null) {
       currentMediaPlayer.stop();
       currentMediaPlayer.dispose();
     }
 
+    // Play new sound effect
     Media media = mediaCache.get(sfx);
     if (media != null) {
       currentMediaPlayer = new MediaPlayer(media);
@@ -58,6 +62,7 @@ public class SoundEffectPlayer {
 
   private Media getSfxMedia(SoundEffect effect) {
     String url;
+    // Determine the file name based on the sound effect
     switch (effect) {
       case PAGE_FLIP:
         url = "page_flip";
@@ -78,6 +83,7 @@ public class SoundEffectPlayer {
         url = "flashback";
         break;
       default:
+        // Do nothing
         return null;
     }
 

@@ -43,7 +43,6 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   private boolean firstInit = true;
   private String environmentalLaws;
   private boolean firstTimeOpeningPopup = true;
-  private static boolean SFX_ENABLED = true;
 
   private int popupPage = 1;
   private List<String> bookLines = new ArrayList<>();
@@ -179,23 +178,27 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
   @FXML
   public void handleBookPreviousButton() {
+    // Go to previous page if not on first page
     if (popupPage > 1) {
       popupPage--;
       popupTextField.setText(bookLines.get(popupPage));
       playPageFlipSound();
       updateButtonVisibility();
     }
+    // Refocus popup to capture key events
     textPopup.requestFocus();
   }
 
   @FXML
   public void handleBookNextButton() {
+    // Go to next page if not on last page
     if (popupPage < bookLines.size() - 1) {
       popupPage++;
       popupTextField.setText(bookLines.get(popupPage));
       updateButtonVisibility();
       playPageFlipSound();
     }
+    // Refocus popup to capture key events
     textPopup.requestFocus();
   }
 
@@ -232,6 +235,12 @@ public class ManagerFlashbackController extends BaseFlashbackController {
   }
 
   @Override
+  protected void hideChatRequest() {
+    hideChat();
+    unblurFlashback();
+  }
+
+  @Override
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
@@ -254,12 +263,6 @@ public class ManagerFlashbackController extends BaseFlashbackController {
             });
     thread.setDaemon(true);
     thread.start();
-  }
-
-  @Override
-  protected void hideChatRequest() {
-    hideChat();
-    unblurFlashback();
   }
 
   @Override
@@ -322,17 +325,17 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     // Add listeners to the width and height properties of the speech bubble
     // So that we can position it correctly once the size is computed
     currentSpeechBubble
-        .widthProperty()
-        .addListener(
-            (observable, oldValue, newValue) -> {
-              Platform.runLater(runAfterSizeComputer);
-            });
-
-    currentSpeechBubble
         .heightProperty()
         .addListener(
             (observable, oldValue, newValue) -> {
               // It may run twice but oh well
+              Platform.runLater(runAfterSizeComputer);
+            });
+
+    currentSpeechBubble
+        .widthProperty()
+        .addListener(
+            (observable, oldValue, newValue) -> {
               Platform.runLater(runAfterSizeComputer);
             });
 

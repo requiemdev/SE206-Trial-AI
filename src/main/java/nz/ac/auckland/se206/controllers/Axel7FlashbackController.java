@@ -130,6 +130,9 @@ public class Axel7FlashbackController extends BaseFlashbackController {
   private List<LogEntry> logEntries = new ArrayList<>();
   private double maxTime = 150.0;
 
+  private DropShadow glowEffect;
+  private Timeline glowTimeline;
+
   @FXML
   public void initialize() {
     if (firstInit) {
@@ -371,9 +374,6 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     blurArea.setEffect(null);
   }
 
-  private DropShadow glowEffect;
-  private Timeline glowTimeline;
-
   protected void setupIdleGlow(Node thumb) {
     glowEffect = new DropShadow();
     glowEffect.setColor(Color.LIGHTGOLDENRODYELLOW);
@@ -385,8 +385,9 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     glowTimeline =
         new Timeline(
             new KeyFrame(Duration.seconds(0), new KeyValue(glowEffect.radiusProperty(), 0)),
+            new KeyFrame(Duration.seconds(1), new KeyValue(glowEffect.radiusProperty(), 20)),
             new KeyFrame(Duration.seconds(1.5), new KeyValue(glowEffect.radiusProperty(), 20)),
-            new KeyFrame(Duration.seconds(3), new KeyValue(glowEffect.radiusProperty(), 0)));
+            new KeyFrame(Duration.seconds(2.5), new KeyValue(glowEffect.radiusProperty(), 0)));
     glowTimeline.setCycleCount(Animation.INDEFINITE);
     glowTimeline.setAutoReverse(true);
 

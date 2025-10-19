@@ -230,6 +230,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
     }
   }
 
+  @FXML
   public void closePopup() {
     lineChartPopup.setVisible(false);
     leaveButton.setDisable(false);
@@ -241,6 +242,11 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
   @Override
   protected Pane getRootPane() {
     return rootPane;
+  }
+
+  @Override
+  protected void setImage(String imagePath) {
+    flashbackImage.setImage(new Image(App.class.getResourceAsStream(imagePath)));
   }
 
   @Override
@@ -257,11 +263,6 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
         showChat();
       }
     }
-  }
-
-  @Override
-  protected void setImage(String imagePath) {
-    flashbackImage.setImage(new Image(App.class.getResourceAsStream(imagePath)));
   }
 
   @Override

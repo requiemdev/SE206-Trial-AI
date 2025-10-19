@@ -378,9 +378,12 @@ public abstract class BaseFlashbackController {
   }
 
   private void sendMessage() {
+    // Get the message from the input field
     String message = chatInputField.getText().trim();
     if (!message.isEmpty() && !awaitingLlmResponse) {
       App.playSoundEffect(SoundEffect.SEND);
+
+      // Add the message to the chat area
       addChatMessage("You", "Player", message);
       chatInputField.clear();
       onQuestionAsked();
@@ -567,6 +570,7 @@ public abstract class BaseFlashbackController {
 
   @FXML
   public void returnToMainScene() {
+    // Stop any ongoing TTS and exit to main room
     try {
       TextToSpeech.stopSpeaking();
       App.playSoundEffect(SoundEffect.BUTTON_PRESS);
@@ -706,6 +710,7 @@ public abstract class BaseFlashbackController {
     getRootPane().setEffect(blur);
     getRootPane().setOpacity(0);
 
+    // Animate to no blur and full opacity
     Timeline animation =
         new Timeline(
             new KeyFrame(
@@ -717,6 +722,7 @@ public abstract class BaseFlashbackController {
                 new KeyValue(blur.radiusProperty(), 0, Interpolator.EASE_OUT),
                 new KeyValue(getRootPane().opacityProperty(), 1.0, Interpolator.EASE_IN)));
 
+    // When animation is complete, remove the blur effect
     animation.setOnFinished(
         e -> {
           getRootPane().setEffect(null);
@@ -725,6 +731,7 @@ public abstract class BaseFlashbackController {
           }
         });
 
+    // Play the start animation
     animation.play();
   }
 
@@ -733,6 +740,7 @@ public abstract class BaseFlashbackController {
     getRootPane().setEffect(blur);
     getRootPane().setOpacity(1.0);
 
+    // Animate to full blur and 0 opacity
     Timeline animation =
         new Timeline(
             new KeyFrame(
@@ -744,6 +752,7 @@ public abstract class BaseFlashbackController {
                 new KeyValue(blur.radiusProperty(), 30, Interpolator.EASE_OUT),
                 new KeyValue(getRootPane().opacityProperty(), 0, Interpolator.EASE_IN)));
 
+    // When animation is complete, remove the blur effect
     animation.setOnFinished(
         e -> {
           getRootPane().setEffect(null);
@@ -752,6 +761,7 @@ public abstract class BaseFlashbackController {
           }
         });
 
+    // Play the end animation
     animation.play();
   }
 }
