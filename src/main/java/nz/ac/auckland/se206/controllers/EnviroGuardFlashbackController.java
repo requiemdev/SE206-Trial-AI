@@ -240,6 +240,11 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
   }
 
   @Override
+  protected void setImage(String imagePath) {
+    flashbackImage.setImage(new Image(App.class.getResourceAsStream(imagePath)));
+  }
+
+  @Override
   protected void littleGuyClicked(MouseEvent mouseEvent) {
     if (isFlashbackOngoing()) {
       return;
@@ -253,11 +258,6 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
         showChat();
       }
     }
-  }
-
-  @Override
-  protected void setImage(String imagePath) {
-    flashbackImage.setImage(new Image(App.class.getResourceAsStream(imagePath)));
   }
 
   @Override
