@@ -44,7 +44,7 @@
                   <Font size="36.0" />
                </font>
             </Label>
-            <Button layoutX="583.0" layoutY="14.0" mnemonicParsing="false" onAction="#closeInstructions" styleClass="close-button" text="✖" />
+            <Button layoutX="583.0" layoutY="14.0" mnemonicParsing="false" onAction="#onCloseInstructions" styleClass="close-button" text="✖" />
          </children>
       </Pane>
       <Button id="guessButton" fx:id="guessButton" layoutX="633.0" layoutY="658.0" mnemonicParsing="false" onMouseClicked="#openGuessPopup" prefHeight="71.0" prefWidth="208.0" styleClass="neon-secondary" text="Talk to all parties first!" textAlignment="CENTER" wrapText="true">
@@ -70,8 +70,8 @@
                   <Font size="20.0" />
                </font>
             </TextArea>
-            <ToggleButton id="verdictButton" fx:id="guessYesButton" layoutX="58.0" layoutY="101.0" mnemonicParsing="false" onAction="#handleToggleButton" prefHeight="126.0" prefWidth="179.0" styleClass="neon-primary" text="Yes" />
-            <ToggleButton id="verdictButton" fx:id="guessNoButton" layoutX="414.0" layoutY="102.0" mnemonicParsing="false" onAction="#handleToggleButton" prefHeight="126.0" prefWidth="179.0" styleClass="neon-secondary" text="No" />
+            <ToggleButton id="verdictButton" fx:id="guessYesButton" layoutX="58.0" layoutY="101.0" mnemonicParsing="false" onAction="#onToggleButtonPress" prefHeight="126.0" prefWidth="179.0" styleClass="neon-primary" text="Yes" />
+            <ToggleButton id="verdictButton" fx:id="guessNoButton" layoutX="414.0" layoutY="102.0" mnemonicParsing="false" onAction="#onToggleButtonPress" prefHeight="126.0" prefWidth="179.0" styleClass="neon-secondary" text="No" />
          </children>
       </Pane>
    </children>

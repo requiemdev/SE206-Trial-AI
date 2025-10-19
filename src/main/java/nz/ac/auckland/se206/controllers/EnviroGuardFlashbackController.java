@@ -230,13 +230,17 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
     }
   }
 
-  @FXML
-  public void closePopup() {
+  private void closePopup() {
     lineChartPopup.setVisible(false);
     leaveButton.setDisable(false);
     this.disableBlur();
     blurArea.requestFocus();
     inPopup = false;
+  }
+
+  @FXML
+  private void onClosePopup() {
+    closePopup();
   }
 
   @Override

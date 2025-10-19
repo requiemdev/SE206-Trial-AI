@@ -212,7 +212,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     App.playSoundEffect(SoundEffect.PAGE_FLIP);
   }
 
-  public void closePopup() {
+  private void closePopup() {
     textPopup.setVisible(false);
     this.unblurFlashback();
     leaveButton.setDisable(false);

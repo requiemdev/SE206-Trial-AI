@@ -45,7 +45,7 @@
                 <NumberAxis side="LEFT" />
               </yAxis>
             </LineChart>
-            <Button layoutX="473.0" layoutY="14.0" mnemonicParsing="false" onAction="#closePopup" styleClass="black-close-button" text="✖" />
+            <Button layoutX="473.0" layoutY="14.0" mnemonicParsing="false" onAction="#onClosePopup" styleClass="black-close-button" text="✖" />
          </children>
       </Pane>
       <Button fx:id="nextButton" layoutX="580.0" layoutY="670.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="120.0" styleClass="neon-secondary" stylesheets="@../css/styles.css" text="Next" textFill="#000000" />

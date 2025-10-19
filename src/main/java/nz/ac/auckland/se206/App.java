@@ -64,6 +64,7 @@ public class App extends Application {
       Parent root = rootLookup.get(fxml);
       scene.setRoot(root);
       scene.setFill(Color.web("#1e293b"));
+      updateMuteButton(root);
     } else {
       FXMLLoader loader = loadFxml(fxml);
       Parent root = loader.load();
@@ -74,6 +75,20 @@ public class App extends Application {
       scene.setRoot(root);
       scene.setFill(Color.web("#1e293b"));
     }
+  }
+
+  private static void updateMuteButton(Parent root) {
+    javafx.application.Platform.runLater(
+        () -> {
+          // Look up the mute container by ID
+          javafx.scene.Node muteNode = root.lookup("#muteContainer");
+          if (muteNode != null
+              && muteNode.getUserData()
+                  instanceof nz.ac.auckland.se206.controllers.MuteController) {
+            ((nz.ac.auckland.se206.controllers.MuteController) muteNode.getUserData())
+                .updateMuteButton();
+          }
+        });
   }
 
   private static void setFlashbackController(String fxml, BaseFlashbackController controller) {

@@ -138,7 +138,7 @@ public class RoomController {
       }
 
       if (!escapedInstructions) {
-        closeInstructions();
+        onCloseInstructions();
       }
     } else if (event.getEventType() == KeyEvent.KEY_PRESSED && event.getCode() == KeyCode.ENTER) {
       if (isGuessing) {
@@ -151,7 +151,7 @@ public class RoomController {
   }
 
   @FXML
-  private void closeInstructions() {
+  private void onCloseInstructions() {
     if (!escapedInstructions) {
       App.playSoundEffect(SoundEffect.BUTTON_PRESS);
       popup.setVisible(false);
@@ -365,7 +365,7 @@ public class RoomController {
   }
 
   @FXML
-  private void handleToggleButton() {
+  private void onToggleButtonPress() {
     App.playSoundEffect(SoundEffect.BUTTON_PRESS);
   }
 }
