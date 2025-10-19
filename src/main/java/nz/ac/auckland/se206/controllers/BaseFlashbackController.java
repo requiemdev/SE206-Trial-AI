@@ -144,18 +144,17 @@ public abstract class BaseFlashbackController {
           currentSpeechBubble.setLayoutY(characterAnchorY - computedHeight - 20);
 
           currentSpeechBubble.setVisible(true);
-
-          System.out.println("Positioning Info:");
-          System.out.println("Character Anchor X: " + characterAnchorX);
-          System.out.println("Character Anchor Y: " + characterAnchorY);
-          System.out.println("Computed Width: " + computedWidth);
-          System.out.println("Computed Height: " + computedHeight);
-          System.out.println("Speech Bubble X: " + currentSpeechBubble.getLayoutX());
-          System.out.println("Speech Bubble Y: " + currentSpeechBubble.getLayoutY());
         };
 
     // Add listeners to the width and height properties of the speech bubble
     // So that we can position it correctly once the size is computed
+    runWhenSpeechBubbleIsPositioned(runAfterSizeComputer);
+
+    // Then, speak the content
+    return speak(content, 3.0);
+  }
+
+  protected void runWhenSpeechBubbleIsPositioned(Runnable runAfterSizeComputer) {
     currentSpeechBubble
         .widthProperty()
         .addListener(
@@ -170,9 +169,6 @@ public abstract class BaseFlashbackController {
               // It may run twice but oh well
               Platform.runLater(runAfterSizeComputer);
             });
-
-    // Then, speak the content
-    return speak(content, 3.0);
   }
 
   protected void closeSpeechBubble() {
