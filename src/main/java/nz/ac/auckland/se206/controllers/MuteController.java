@@ -1,5 +1,6 @@
 package nz.ac.auckland.se206.controllers;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -30,6 +31,19 @@ public class MuteController {
   private void onToggleMute() {
     App.toggleMute();
     updateMuteButton();
+
+    Platform.runLater(
+        () -> {
+          if (muteButton.getScene() != null && muteButton.getScene().getRoot() != null) {
+            javafx.scene.Node blurArea = muteButton.getScene().getRoot().lookup("#blurArea");
+
+            if (blurArea != null && blurArea.isVisible()) {
+              blurArea.requestFocus();
+            } else {
+              muteButton.getScene().getRoot().requestFocus();
+            }
+          }
+        });
   }
 
   public void updateMuteButton() {
