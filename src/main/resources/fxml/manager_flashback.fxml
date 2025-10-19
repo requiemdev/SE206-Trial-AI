@@ -67,7 +67,7 @@
                   <Font name="Times New Roman Bold" size="25.0" />
                </font>
             </Label>
-            <Text fx:id="popupTextField" layoutX="453.0" layoutY="181.822265625" strokeType="OUTSIDE" strokeWidth="0.0" text="1. All manufacturers, by law, are required to minimise their emissions of harmful products in order to protect the environment." wrappingWidth="214.8175048828125" AnchorPane.leftAnchor="453.0" AnchorPane.rightAnchor="189.0" AnchorPane.topAnchor="164.0">
+            <Text fx:id="popupTextField" layoutX="453.0" layoutY="195.822265625" strokeType="OUTSIDE" strokeWidth="0.0" text="1. All manufacturers, by law, are required to minimise their emissions of harmful products in order to protect the environment." wrappingWidth="214.8175048828125" AnchorPane.leftAnchor="453.0" AnchorPane.rightAnchor="189.1824951171875" AnchorPane.topAnchor="178.0">
                <font>
                   <Font name="Times New Roman" size="20.0" />
                </font>

@@ -97,8 +97,12 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
     // Handle escape key to close popups or return to main scene
     if (keyEvent.getCode() == KeyCode.ESCAPE && keyEvent.getEventType() == KeyEvent.KEY_PRESSED) {
       if (inPopup) {
+        App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+
         closePopup();
       } else if (isFlashbackOver) {
+        App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+
         returnToMainScene();
       }
     }
@@ -230,6 +234,7 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
     lineChartPopup.setVisible(false);
     leaveButton.setDisable(false);
     this.disableBlur();
+    blurArea.requestFocus();
     inPopup = false;
   }
 
@@ -263,6 +268,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
   protected void flashbackEnd() {
     flashbackImage.setVisible(false);
     blurArea.setVisible(true);
+    blurArea.requestFocus();
+
     Thread thread =
         new Thread(
             () -> {
