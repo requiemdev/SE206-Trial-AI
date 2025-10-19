@@ -7,8 +7,6 @@ import javafx.scene.media.MediaPlayer;
 
 public class SoundEffectPlayer {
 
-  private static final boolean SFX_ENABLED = true;
-
   public enum SoundEffect {
     PAGE_FLIP,
     BUTTON_PRESS,
@@ -17,6 +15,8 @@ public class SoundEffectPlayer {
     NOTIFICATION,
     FLASHBACK
   }
+
+  private static final boolean SFX_ENABLED = true;
 
   private boolean isMuted = false;
   private MediaPlayer currentMediaPlayer = null;
