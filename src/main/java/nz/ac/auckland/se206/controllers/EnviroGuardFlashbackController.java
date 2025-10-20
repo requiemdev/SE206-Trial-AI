@@ -263,6 +263,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
     if (mouseEvent.getButton() == MouseButton.PRIMARY) {
       if (!inPopup) {
         System.out.println("Opening chat from EnviroGuard Flashback");
+        App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+
         enableBlur();
         showChat();
       }
@@ -296,6 +298,8 @@ public class EnviroGuardFlashbackController extends BaseFlashbackController {
 
   @Override
   protected void hideChatRequest() {
+    App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+
     hideChat();
     disableBlur();
   }
