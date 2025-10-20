@@ -159,7 +159,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     closeButton.setLayoutX(textPopup.getPrefWidth() - 210);
     closeButton.setLayoutY(145);
     closeButton.setStyle(
-        "-fx-font-size: 30px; -fx-background-color: transparent; -fx-border-width: 0;");
+        "-fx-font-size: 30px; -fx-background-color: transparent; -fx-border-width: 0;"
+            + " -fx-text-fill: #000000");
     // Add to the textPopup (the book)
     textPopup.getChildren().add(closeButton);
     closeButton.toFront(); // Ensure it's on top
@@ -225,6 +226,8 @@ public class ManagerFlashbackController extends BaseFlashbackController {
     if (isFlashbackOngoing() || inPopup) {
       return;
     }
+    App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+
     showChat();
     blurFlashback();
   }
@@ -236,6 +239,7 @@ public class ManagerFlashbackController extends BaseFlashbackController {
 
   @Override
   protected void hideChatRequest() {
+    App.playSoundEffect(SoundEffect.BUTTON_PRESS);
     hideChat();
     unblurFlashback();
   }

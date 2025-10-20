@@ -258,7 +258,6 @@ public abstract class BaseFlashbackController {
     iconContainer.setOnMouseClicked(
         event -> {
           System.out.println("Character icon clicked at: " + event.getX() + ", " + event.getY());
-          App.playSoundEffect(SoundEffect.BUTTON_PRESS);
           littleGuyClicked(event);
         });
 

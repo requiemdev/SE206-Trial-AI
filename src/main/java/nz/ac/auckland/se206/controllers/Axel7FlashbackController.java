@@ -433,6 +433,7 @@ public class Axel7FlashbackController extends BaseFlashbackController {
     if (isFlashbackOngoing()) {
       return;
     }
+    App.playSoundEffect(SoundEffect.BUTTON_PRESS);
     showChat();
     blurFlashback();
   }
@@ -469,6 +470,8 @@ public class Axel7FlashbackController extends BaseFlashbackController {
 
   @Override
   protected void hideChatRequest() {
+    App.playSoundEffect(SoundEffect.BUTTON_PRESS);
+
     hideChat();
     unblurFlashback();
   }
